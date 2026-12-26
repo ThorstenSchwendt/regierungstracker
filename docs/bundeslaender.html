@@ -131,11 +131,12 @@ function tile(i, kopf, tabs){
     else if(x.richtung) t += '<p class="trend"><b>'+pfeil(x.richtung)+'</b> <span class="note">seit '+(i.vorPeriode||'?')+'</span></p>'; }
   else { var g = i.typ==='neutral' ? '' : ' pg', s = i.typ==='neutral' ? '' : ' ps'; t += '<p class="pl'+g+'"><b>Platz 1</b> <span class="ln">'+a.name+'</span><br><b>('+fw(i,a.wert)+')</b></p><p class="pl'+s+'"><b>Platz '+z.rang+'</b> <span class="ln">'+z.name+'</span><br><b>('+fw(i,z.wert)+')</b></p>'; }
   t += '<p class="note">Stand: '+periode(i.periode)+(i.typ==="neutral"?', ohne Wertung':'')+'</p>';
-  return t + '<div class="zfoot"><span class="zbg">'+zstBadgeL(i)+(istNeuK(i)?'<span class="zst-b z-neu">Neu</span>':'')+'</span>'+(i.reihe ? '<a class="more" href="bundesland.html?id='+encodeURIComponent(i.id)+(hl?'&hl='+hl:'')+'">Details →</a>' : '<button type="button" class="more bmore" data-id="'+i.id+'">Details →</button>')+'</div></div>';
+  return t + '<div class="zfoot"><span class="zbg">'+zstBadgeL(i)+(istNeuK(i)?'<span class="zst-b z-neu">Neu</span>':'')+'</span>'+'<a class="more" href="bundesland.html?id='+encodeURIComponent(i.id)+(hl?'&hl='+hl:'')+'">Details →</a>'+'</div></div>';
 }
+// Kleines Fenster: nur noch für die Städtegebühren (kein Ländervergleich, daher ohne eigene Detailseite). Alle Kennzahlen öffnen bundesland.html.
 function detail(id){
-  var i = B.indikatoren.filter(function(z){return z.id===id;})[0]; if(!i && id!=="gebuehren") return;
-  var o=document.createElement("div"); o.className="vover"; o.innerHTML='<div class="vbox" role="dialog" aria-modal="true"><button type="button" class="vzu" aria-label="Schließen">✕</button>'+(i ? karte(i) : '<div class="card gebk">'+gebuehrenInhalt()+'</div>')+'</div>';
+  if(id!=="gebuehren") return;
+  var o=document.createElement("div"); o.className="vover"; o.innerHTML='<div class="vbox" role="dialog" aria-modal="true"><button type="button" class="vzu" aria-label="Schließen">✕</button><div class="card gebk">'+gebuehrenInhalt()+'</div></div>';
   o.onclick=function(e){ if(e.target===o||e.target.closest(".vzu")) o.remove(); };
   document.body.appendChild(o);
 }
@@ -284,10 +285,9 @@ function neuesteLeiste(){
   var el=document.getElementById("neu"); if(!el || !B || !B.indikatoren) return;
   var l=B.indikatoren.filter(function(i){return !i.ausgeblendet && i.geaendert;}).sort(function(x,y){ return x.geaendert<y.geaendert?1:x.geaendert>y.geaendert?-1:0; });
   if(!l.length) return;
-  var chips=l.map(function(i){ var href=i.reihe?'bundesland.html?id='+encodeURIComponent(i.id):'#'+i.id;
+  var chips=l.map(function(i){ var href='bundesland.html?id='+encodeURIComponent(i.id);
     return '<a class="chip" role="listitem" href="'+href+'" data-id="'+i.id+'" title="Neue Zahlen am '+datum(i.geaendert)+', Datenstand '+periode(i.periode)+'"><span class="p">'+datum(i.geaendert)+'</span> <b>'+i.name+'</b> <span class="p">('+periode(i.periode)+')</span></a>'; }).join('');
   el.innerHTML='<div class="neu" role="list" aria-label="Zuletzt aktualisiert"><div class="track">'+chips+'<span class="dup" aria-hidden="true">'+chips.replace(/<a /g,'<a tabindex="-1" ')+'</span></div></div>';
-  el.onclick=function(e){ var a=e.target.closest&&e.target.closest("a.chip"); if(a && a.getAttribute("href").charAt(0)==="#"){ e.preventDefault(); detail(a.getAttribute("data-id")); } };
   var tr=el.querySelector(".track");
   if(tr && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)){ tr.style.animationDuration=Math.max(20, Math.round(tr.scrollWidth/2/45))+"s"; tr.classList.add("lauf"); }
   else { el.firstChild.style.overflowX="auto"; }
