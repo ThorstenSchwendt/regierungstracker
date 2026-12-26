@@ -196,7 +196,7 @@ else {
   h += '<div class="leiste"><button class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fbox" aria-label="Kennzahlen filtern"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h5M14 6h7M3 12h9M18 12h3M3 18h3M12 18h9"/><circle cx="11" cy="6" r="2.4"/><circle cx="15" cy="12" r="2.4"/><circle cx="9" cy="18" r="2.4"/></svg><span>Filter</span><i class="fdot" id="fdot" hidden></i></button><div class="fbox bfbox" id="fbox">'
   + '<span class="note fans" role="group" aria-label="Anzeige">Anzeige <button type="button" data-fa="" class="on">Nach Gruppen</button><button type="button" data-fa="__az">Alle (A–Z)</button><button type="button" data-fa="__neu">Neue Daten</button><button type="button" data-fa="__nk" id="fank">Neue Kennzahlen</button><button type="button" data-fa="__pb">Beste Plätze</button><button type="button" data-fa="__ps">Schlechteste Plätze</button><button type="button" data-fa="__vs">Größte Verschiebung</button></span> '
   + '<label class="note">Gruppe <select id="fg"><option value="">alle</option>'+GRUPPEN.map(function(g){ return '<option value="'+g+'">'+g+'</option>'; }).join('')+'</select></label> '
-  + '<label class="note">Wertung <select id="fw"><option value="">alle</option><option value="__bew">mit Wertung</option><option value="__neutral">ohne Wertung</option></select></label> <button type="button" class="csvb" onclick="csvAlleAT()">Daten als CSV</button></div>'
+  + '<label class="note">Wertung <select id="fw"><option value="">alle</option><option value="__bew">mit Wertung</option><option value="__neutral">ohne Wertung</option></select></label> <label class="note">Zuständigkeit des Bundes <select id="fzu"><option value="">alle</option><option value="direkt">direkt</option><option value="teils">teilweise</option>'+(window.ZST==="bund"?'':'<option value="kaum">kaum</option>')+'</select></label> <button type="button" class="csvb" onclick="csvAlleAT()">Daten als CSV</button></div>'
   + '<div class="suche"><input type="search" id="suche" placeholder="Thema suchen" aria-label="Thema suchen" autocomplete="off"></div></div>' + gruppenHtml;
   h += fussnote();
   app.innerHTML = h;
@@ -541,7 +541,9 @@ else {
       var fl = document.querySelector(".suche"); if(fl && (fSt!=="alle"||fRk!=="alle")) fl.scrollIntoView({behavior:"smooth",block:"start"});
     });
   })();
-  var fSt="alle", fRk="alle", fAn="", fWe="", fGrp=""; // Anzeige (""/"__az"/"__neu"), Wertung (""/"__bew"/"__neutral"), Gruppe
+  var fSt="alle", fRk="alle", fAn="", fWe="", fGrp="", fZu=""; // Anzeige (""/"__az"/"__neu"), Wertung (""/"__bew"/"__neutral"), Gruppe, Zuständigkeit des Bundes (""/"direkt"/"teils"/"kaum")
+  var ZU={}; D.indikatoren.concat(versteckt||[]).forEach(function(i){ ZU[i.id]=i.zustaendig; });
+  var zuOk=function(id){ return !fZu || ZU[id]===fZu; };
   var fZ=null;
   function zOff(){ if(!fZ) return; fZ=null; var b=document.querySelector(".avgz"); if(b){ b.classList.remove("on"); b.setAttribute("aria-pressed","false"); } }
   function idVon(w){ var a=w.querySelector('a[href*="id="]'); var m=a && /[?&]id=([^&"]+)/.exec(a.getAttribute("href")); return m ? decodeURIComponent(m[1]) : ""; }
@@ -549,7 +551,7 @@ else {
   function kuerzeMobil(){
     var mq = window.matchMedia && window.matchMedia("(max-width:600px)").matches;
     var q = ((document.getElementById("suche")||{}).value||"").trim();
-    var kurz = mq && !q && fSt==="alle" && fRk==="alle" && !fAn && !fWe && !fGrp && !fZ && !document.querySelector(".gruppe[data-gf]");
+    var kurz = mq && !q && fSt==="alle" && fRk==="alle" && !fAn && !fWe && !fGrp && !fZu && !fZ && !document.querySelector(".gruppe[data-gf]");
     document.body.classList.toggle("kurz", !!kurz);
   }
   (function(){
@@ -573,6 +575,8 @@ else {
     document.querySelectorAll(".vtiles").forEach(function(t){ var n=0; t.querySelectorAll(".vk").forEach(function(k){ var o=!!fZ[idVon(k)]; k.style.display=o?"":"none"; if(o) n++; }); t.hidden = !n; });
     document.querySelectorAll(".gruppe").forEach(function(sc){ sc.style.display = (sc.querySelector(".kw:not([style*='none'])") || sc.querySelector(".vtiles:not([hidden]) .vk:not([style*='none'])")) ? "" : "none"; });
   }
+  // ältere Daten: Kachel passt, wenn sie (oder bei Umschaltern eine Variante) zur gewählten Zuständigkeit gehört
+  function vkZu(k){ if(!fZu) return true; var v=k.querySelectorAll("[data-v]"); return v.length ? Array.prototype.some.call(v,function(x){ return zuOk(x.getAttribute("data-v")); }) : zuOk(idVon(k)); }
   function filtere(){ kuerzeMobil();
     if(fZ){ filtereZ(); return; }
     var q = (document.getElementById("suche").value||"").trim().toLowerCase(), av = fSt==="ausgebl", fs = fWe==="__neutral" ? "neutral" : fSt, mitW = fWe==="__bew" && fSt==="alle";
@@ -583,9 +587,9 @@ else {
       if(av){ w.style.display = "none"; return; }
       var gm = !!(q && sec && (sec.getAttribute("data-g")||"").toLowerCase().indexOf(q)>=0); // Suche nennt den Bereich: ganzen Bereich zeigen
       w.style.display = (passt && (!q || gm || w.getAttribute("data-n").indexOf(q)>=0)) ? "" : "none";
-      var vars = w.querySelectorAll(".var"); if(!vars.length) return;
+      var vars = w.querySelectorAll(".var"); if(!vars.length){ if(fZu && !zuOk(idVon(w))) w.style.display = "none"; return; }
       // Passende Variante: 1. Treffer der Suche (nach Name), 2. Wertungsfilter, 3. zuletzt gewählte (Standard: erste)
-      var okF = function(v){ return okS(v.getAttribute("data-b").split(" ")) && (fRk==="alle" || v.getAttribute("data-r").split(" ").indexOf(fRk)>=0); }, zeige = null;
+      var okF = function(v){ return zuOk(v.getAttribute("data-v")) && okS(v.getAttribute("data-b").split(" ")) && (fRk==="alle" || v.getAttribute("data-r").split(" ").indexOf(fRk)>=0); }, zeige = null;
       if(q) vars.forEach(function(v){ if(!zeige && okF(v) && v.getAttribute("data-n").indexOf(q)>=0) zeige = v; });
       if(!zeige){
         var cur = w.querySelector(".var:not([style*='none'])");
@@ -593,7 +597,7 @@ else {
         if(cur && okF(cur) && !q) zeige = cur;
         if(!zeige && sel) vars.forEach(function(v){ if(!zeige && v.getAttribute("data-v")===sel && okF(v)) zeige = v; });
         if(!zeige) vars.forEach(function(v){ if(!zeige && okF(v)) zeige = v; });
-        if(!zeige) zeige = vars[0];
+        if(!zeige){ if(fZu) w.style.display = "none"; zeige = vars[0]; }
       }
       vars.forEach(function(v){ v.style.display = v===zeige ? "" : "none"; });
       // Umschalter: bei aktivem Wertungsfilter nur die passenden Varianten anbieten
@@ -607,12 +611,12 @@ else {
     [["pb","__pb"],["ps","__ps"],["nk","__nk"],["vs","__vs"]].forEach(function(x){ var e=document.getElementById(x[0]); if(e) e.style.display = fAn===x[1] && !av && e.querySelector(".kw:not([style*='none'])") ? "" : "none"; });
     document.querySelectorAll(".vtiles").forEach(function(t){
       var btn = t.closest("section").querySelector(".vbtn"), offen = btn && btn.getAttribute("aria-expanded")==="true";
-      var qv = q && fSt==="alle" && fRk==="alle" && !mitW && fs==="alle";
-      t.querySelectorAll(".vk").forEach(function(k){ k.style.display = ((!av && !qv) || !q || k.getAttribute("data-n").indexOf(q)>=0) ? "" : "none"; });
+      var zv = fZu && fSt==="alle" && fRk==="alle" && !mitW && fs==="alle", qv = q && fSt==="alle" && fRk==="alle" && !mitW && fs==="alle";
+      t.querySelectorAll(".vk").forEach(function(k){ k.style.display = ((!av && !qv) || !q || k.getAttribute("data-n").indexOf(q)>=0) && vkZu(k) ? "" : "none"; });
       var gfT = !!t.closest("section").getAttribute("data-gf"); // Gruppen-Badge aktiv (z. B. "ohne Wertung"): ältere Daten zählen in den Badges nicht mit und werden ausgeblendet
-      t.hidden = gfT || !(av || (offen && fSt==="alle" && fRk==="alle" && !mitW && (!q || fWe!=="__neutral")) || (qv && t.querySelector(".vk:not([style*='none'])")));
+      t.hidden = gfT || !(av || (offen && fSt==="alle" && fRk==="alle" && !mitW && (!q || fWe!=="__neutral")) || ((qv || zv) && t.querySelector(".vk:not([style*='none'])")));
     });
-    document.querySelectorAll(".gruppe").forEach(function(s){ var gOk = fAn ? (av && fAn==="__az") : (!fGrp || s.getAttribute("data-g")===fGrp); s.style.display = gOk && (s.querySelector(".kw:not([style*='none'])") || ((av || (q && fSt==="alle" && fRk==="alle")) && s.querySelector(".vtiles:not([hidden]) .vk:not([style*='none'])"))) ? "" : "none"; });
+    document.querySelectorAll(".gruppe").forEach(function(s){ var gOk = fAn ? (av && fAn==="__az") : (!fGrp || s.getAttribute("data-g")===fGrp); s.style.display = gOk && (s.querySelector(".kw:not([style*='none'])") || ((av || ((q || fZu) && fSt==="alle" && fRk==="alle")) && s.querySelector(".vtiles:not([hidden]) .vk:not([style*='none'])"))) ? "" : "none"; });
   }
   window.__st = function(f){
     zOff();
@@ -620,16 +624,17 @@ else {
     document.querySelectorAll(".zb").forEach(function(b){ var k = b.getAttribute("data-fz"), on = k===fSt || k===fRk; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     filtere();
   };
-  var fAnw = function(){ var fd=document.getElementById("fdot"); if(fd) fd.hidden = !(fAn||fWe||fGrp); var sg=document.getElementById("fg"); if(sg) sg.disabled = !!fAn; };
+  var fAnw = function(){ var fd=document.getElementById("fdot"); if(fd) fd.hidden = !(fAn||fWe||fGrp||fZu); var sg=document.getElementById("fg"); if(sg) sg.disabled = !!fAn; };
   document.querySelectorAll(".fans button").forEach(function(b){ b.addEventListener("click", function(){
     fAn=b.getAttribute("data-fa"); document.querySelectorAll(".fans button").forEach(function(x){ x.classList.toggle("on", x===b); });
     zOff(); fAnw(); filtere(); }); });
   document.getElementById("fg").addEventListener("change", function(){ fGrp=this.value; zOff(); fAnw(); filtere(); });
   document.getElementById("fw").addEventListener("change", function(){ fWe=this.value; zOff(); fAnw(); filtere(); });
+  document.getElementById("fzu").addEventListener("change", function(){ fZu=this.value; zOff(); fAnw(); filtere(); });
   var bgOeffnen=function(li){
     var gn=li.getAttribute("data-bg"), sg=document.getElementById("fg");
     if(!sg || !Array.prototype.some.call(sg.options,function(o){ return o.value===gn; })) return;
-    var b0=document.querySelector('.fans button[data-fa=""]'); if(b0) b0.click(); fWe=""; var fwS=document.getElementById("fw"); if(fwS) fwS.value=""; sg.value=gn; fGrp=gn; zOff(); fAnw(); filtere();
+    var b0=document.querySelector('.fans button[data-fa=""]'); if(b0) b0.click(); fWe=""; var fwS=document.getElementById("fw"); if(fwS) fwS.value=""; fZu=""; var fzS=document.getElementById("fzu"); if(fzS) fzS.value=""; sg.value=gn; fGrp=gn; zOff(); fAnw(); filtere();
     setTimeout(function(){ var sec=document.querySelector('section.gruppe[data-g="'+gn.replace(/"/g,'\\"')+'"]'); if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"}); },80);
   };
   // Bereich in „Österreich nach Bereichen“: Tippen klappt direkt darunter die Kennzahlen dieses Bereichs auf (aus der Detailansicht von Österreich im Durchschnittsranking)
