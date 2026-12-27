@@ -19,9 +19,9 @@ const REGIERUNGEN = {
   AT34: { chef: "Markus Wallner", partei: "ÖVP", koalition: ["ÖVP", "FPÖ"], wahl: 2024, naechsteWahl: 2029, seit: "Dezember 2024", vorher: { koalition: ["ÖVP","Grüne"], zeit: "2019–2024" } }
 };
 const GRUPPEN = ["Wirtschaft und Arbeit", "Wohnen und Kosten", "Bevölkerung und Gesellschaft", "Bildung und Forschung", "Gesundheit", "Sicherheit"];
-// Zuständigkeit der Landesregierung je Kennzahl (direkt / teils / kaum), von Hand gesetzt wie bei der Österreich-Seite für den Bund
+// Einfluss der Landesregierung je Kennzahl (direkt / teils / kaum) nach denselben Prüffragen wie in einfluss.js. Dritter Eintrag (optional): was für eine andere Stufe spricht
 const ZUST_LAND = {
-  schulden: ["teils", "Das Land bestimmt seine eigenen Schulden weitgehend selbst, die Gemeinden nur zum Teil. Sie stehen unter Aufsicht des Landes, ihre Einnahmen hängen aber vom Finanzausgleich des Bundes ab."],
+  schulden: ["teils", "Das Land bestimmt seine eigenen Schulden weitgehend selbst, die Gemeinden nur zum Teil. Sie stehen unter Aufsicht des Landes, ihre Einnahmen hängen aber vom Finanzausgleich des Bundes ab.", "Für direkt spricht, dass das Land die Gemeinden beaufsichtigt und in Wien beides eins ist."],
   schuldenLand: ["direkt", "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest."],
   armut: ["teils", "Das Land gestaltet Sozialhilfe, Wohnbeihilfe und Kinderbetreuung, Steuern, Pensionen und Arbeitsmarkt liegen beim Bund."],
   schulabbruch: ["teils", "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund."],
@@ -45,16 +45,16 @@ const ZUST_LAND = {
   altersabhaengigkeit: ["kaum", "Bestimmt überwiegend von Geburten, Lebenserwartung und Wanderung."],
   neet: ["teils", "Das Land organisiert Berufsschulen, Lehrlingsförderung und Jugendcoaching mit, das Arbeitsmarktservice ist Bundessache."],
   langzeitarbeitslosigkeit: ["teils", "Das Arbeitsmarktservice ist Bundessache, das Land wirkt über Qualifizierung und Standortförderung mit."],
-  erneuerbare: ["kaum", "Bestimmt überwiegend von Geografie (Wasserkraft, Wald), Siedlungsstruktur und Bundesrecht, das Land fördert Ausbau und Heizungstausch mit."],
+  erneuerbare: ["kaum", "Bestimmt überwiegend von Geografie (Wasserkraft, Wald), Siedlungsstruktur und Bundesrecht, das Land fördert Ausbau und Heizungstausch mit.", "Für teils spricht, dass das Land Flächen für Windkraft und Photovoltaik festlegt."],
   beschaeftigung5564: ["teils", "Das Pensionsrecht ist Bundessache, das Land wirkt über Wirtschaftsförderung und Qualifizierung mit."],
   naechtigungen: ["kaum", "Bestimmt überwiegend von Landschaft, Lage und Nachfrage der Gäste, das Land fördert Tourismusmarketing und Infrastruktur."],
   teilzeit: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
   beschaeftigungsluecke: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
-  vif: ["direkt", "Kindergärten sind Landessache, die Länder regeln Öffnungszeiten, Gebühren und Förderung. Betrieben werden sie meist von den Gemeinden, der Bund zahlt beim Ausbau mit."],
-  bodenverbrauch: ["direkt", "Raumordnung ist Landessache. Die Widmung machen die Gemeinden unter Aufsicht des Landes."],
+  vif: ["direkt", "Kindergärten sind Landessache, die Länder regeln Öffnungszeiten, Gebühren und Förderung. Betrieben werden sie meist von den Gemeinden, der Bund zahlt beim Ausbau mit.", "Für teils spricht, dass die Gemeinden die meisten Einrichtungen betreiben und der Bund mitzahlt."],
+  bodenverbrauch: ["teils", "Raumordnung ist Landessache, die Widmung machen die Gemeinden. Der Bestand ist über Jahrzehnte gewachsen und ändert sich nur langsam."],
   budgetsaldo: ["teils", "Das Land beschließt sein eigenes Budget. Die Einnahmen kommen großteils aus dem Finanzausgleich mit dem Bund, und die Gemeinden entscheiden selbst."],
   parteienfoerderung: ["direkt", "Die Höhe der Landesparteienförderung beschließt der Landtag."],
-  kinderbetreuung: ["direkt", "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit."],
+  kinderbetreuung: ["direkt", "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit.", "Für teils spricht, dass die Gemeinden die meisten Einrichtungen betreiben und der Bund mitzahlt."],
   baubewilligungen: ["teils", "Die Länder regeln Raumordnung, Widmung und Bauordnung und fördern den Wohnbau, die Bewilligung erteilen die Gemeinden."],
   baubewilligungenNeubau: ["teils", "Die Länder regeln Raumordnung, Widmung und Bauordnung und fördern den Wohnbau, die Bewilligung erteilen die Gemeinden."],
   gemeindewohnungen: ["teils", "Gemeindewohnungen gehören den Gemeinden, die Länder regeln Wohnbauförderung und Vergabe mit."],
@@ -66,7 +66,7 @@ const ZUST_LAND = {
   oeffiHaushalte: ["teils", "Die Länder bestellen und finanzieren den regionalen Verkehr über die Verkehrsverbünde mit. Bahn und Bundestickets sind Bundessache, der Anteil hängt auch von Stadt und Land ab."],
   oeffiJahreskarte: ["teils", "Die Länder sind Eigentümer der Verkehrsverbünde und finanzieren sie mit, die Tarife legen sie mit fest. Bahn und Fernverkehr sind Bundessache."],
   strompreis: ["teils", "Die meisten Landesversorger gehören ganz oder mehrheitlich den Ländern (Eigentümer, Dividenden, Aufsichtsrat). Die Tarife legen die Unternehmen selbst fest."],
-  sozialhilfe: ["direkt", "Mindestsicherung und Sozialhilfe regeln und bezahlen die Länder, der Bund gibt nur einen Rahmen vor."],
+  sozialhilfe: ["teils", "Die Länder regeln und bezahlen die Sozialhilfe, der Bund gibt den Rahmen vor. Wie viele sie brauchen, hängt stark von Arbeitsmarkt, Mieten und Zuwanderung ab.", "Für direkt spricht, dass die Länder Höhe und Bedingungen großteils selbst festlegen."],
   raub: ["kaum", "Polizei und Strafrecht sind Bundessache, das Land wirkt nur über Prävention und Sozialpolitik mit."],
   treibhausgase: ["kaum", "Bestimmt überwiegend von der Industriestruktur und großen Anlagen, das Land wirkt über Klimaschutz, Raumordnung und Förderungen mit."],
   treibhausgaseRueckgang: ["teils", "Das Land wirkt über Klimaschutz, Heizungstausch und Verkehr mit, große Industrieanlagen und Bundesrecht bestimmen einen großen Teil."],
@@ -534,7 +534,7 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   }
   try { for (const r of await handIndikatoren({ TEST, BASE, parse })) { ergebnis.push(r); console.log(`OK  Bundesland ${r.name}: ${r.periode}, ${r.anzahl} Länder, Platz 1 ${r.laender[0].name}`); } }
   catch (e) { console.error("FEHLER Bundesland Handdaten: " + e.message); }
-  ergebnis.forEach(i => { const z = ZUST_LAND[i.id]; i.zustaendig = z ? z[0] : "teils"; i.zustaendigText = z ? z[1] : ""; if (!z) console.log(`   KEINE Zuständigkeit gesetzt (teils): ${i.id}`); });
+  ergebnis.forEach(i => { const z = ZUST_LAND[i.id]; i.zustaendig = z ? z[0] : "teils"; i.zustaendigText = z ? z[1] : ""; i.zustaendigGegen = z && z[2] || ""; if (!z) console.log(`   KEIN Einfluss gesetzt (teils): ${i.id}`); });
   ergebnis.forEach(i => { i.ausgeblendet = +String(i.periode).slice(0, 4) < MIN_JAHR; if (i.ausgeblendet) console.log(`   AUSGEBLENDET Bundesland: ${i.name} (jüngste Daten: ${i.periode})`); });
   // Gesamtbild: durchschnittlicher Platz über alle gewerteten Kennzahlen, und wie viele Kennzahlen sich verbessert/verschlechtert haben
   // Ähnliche Kennzahlen zählen in der Wertung zusammen als eine (Mittel der Plätze), wie auf der Startseite

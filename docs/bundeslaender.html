@@ -17,7 +17,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=3caee498">
+<link rel="stylesheet" href="style.css?v=b9932ea9">
 </head>
 <body>
 <main>
@@ -35,7 +35,7 @@
 <script src="bl-karte.js"></script>
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js"></script>
-<script src="common.js?v=4b399d50"></script>
+<script src="common.js?v=23c418e5"></script>
 <script src="bl-common.js?v=2abbe594"></script>
 <script src="bl-karte-ui.js"></script>
 <script>
@@ -159,7 +159,7 @@ function filterBar(){
    + '<div class="suche"><input type="search" id="suche" placeholder="Thema suchen" aria-label="Thema suchen" autocomplete="off" value="'+FQ.replace(/"/g,"&quot;")+'"></div>'
    + '<div class="fbox bfbox'+(FOFF?" offen":"")+'" id="fbox"><span class="note fans" role="group" aria-label="Anzeige">Anzeige <button type="button" data-fa="" class="'+(FANS===""?"on":"")+'">Nach Gruppen</button><button type="button" data-fa="az" class="'+(FANS==="az"?"on":"")+'">Alle (A–Z)</button><button type="button" data-fa="nd" class="'+(FANS==="nd"?"on":"")+'">Neue Daten <span class="note">('+B.indikatoren.filter(function(i){ return !i.ausgeblendet && istNeuD(i); }).length+')</span></button><button type="button" data-fa="neu" class="'+(FANS==="neu"?"on":"")+'">Neue Kennzahlen <span class="note">('+B.indikatoren.filter(function(i){ return !i.ausgeblendet && istNeuBL(i); }).length+')</span></button></span> <label class="note">Gruppe <select id="fg"><option value="">alle</option>'+B.gruppen.map(function(g){return o(g,g,FG);}).join("")+'</select></label> '
    + '<label class="note">Wertung <select id="fw">'+o("","alle",FW)+o("mit","mit Wertung",FW)+o("ohne","ohne Wertung",FW)+'</select></label> '
-   + '<label class="note">Zuständigkeit des Landes <select id="fz">'+o("","alle",FZ)+o("direkt","direkt",FZ)+o("teils","teilweise",FZ)+o("kaum","kaum",FZ)+'</select></label> '
+   + '<label class="note">Einfluss des Landes <select id="fz">'+o("","alle",FZ)+o("direkt","direkt",FZ)+o("teils","teilweise",FZ)+o("kaum","kaum",FZ)+'</select></label> '
    + '<label class="note hlw">Bundesland hervorheben <select id="hl"><option value="">keines</option>'+B.laender.map(function(l){ return '<option value="'+l.code+'"'+(hl===l.code?" selected":"")+'>'+l.name+'</option>'; }).join("")+'</select></label> <button type="button" class="csvb" onclick="csvAlleBL()">Daten als CSV</button></div>';
 }
 function nrm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss'); }

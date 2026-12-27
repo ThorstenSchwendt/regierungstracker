@@ -16,7 +16,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=3caee498">
+<link rel="stylesheet" href="style.css?v=b9932ea9">
 </head>
 <body>
 <main>
@@ -27,7 +27,7 @@
 <script src="bl-karte.js"></script>
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js"></script>
-<script src="common.js?v=4b399d50"></script>
+<script src="common.js?v=23c418e5"></script>
 <script src="bl-common.js?v=2abbe594"></script>
 <script src="bl-karte-mini.js"></script>
 <script>
@@ -48,7 +48,7 @@ function seite(){
     if(x.urteil) h += '<p class="trend '+urteilCls(x.urteil)+'"><b>'+pfeil(x.richtung)+' Trend: '+trendWort(x.urteil)+'</b> <span class="note">(seit '+(i.vorPeriode||'?')+', von '+fw(i,x.wertVor)+' auf '+fw(i,x.wert)+')</span></p>'; }
   else { h += '<div class="rank">Platz 1 <small>'+a.name+'</small></div><p class="note"><b>'+a.name+' ('+fw(i,a.wert)+')</b>, letzter Platz: '+z.name+' ('+fw(i,z.wert)+')</p>'; }
   h += '<p class="note">Stand: '+periode(i.periode)+(i.vorPeriode?' (Vergleich mit '+i.vorPeriode+')':'')+'. Einheit: '+i.einheit+'. '+i.rangText+'.'+'</p>';
-  if(i.zustaendig && window.ZST_L[i.zustaendig]) h += '<p class="note"><b>Zuständigkeit der Landesregierung: '+window.ZST_L[i.zustaendig][0].replace("Land: ","")+'.</b> '+(i.zustaendigText||window.ZST_L[i.zustaendig][1])+'</p>';
+  h += einflussZeile(i, true);
   if(i.erklaerung && blKurz(i.erklaerung).length < i.erklaerung.length-20) h += '<details class="blmehr"><summary>Mehr zu dieser Kennzahl</summary><p class="note">'+i.erklaerung+'</p></details>';
   h += '<div class="leiste"><label class="note" for="hl">Bundesland hervorheben: </label><select id="hl"><option value="">keines</option>'+B.laender.map(function(l){ return '<option value="'+l.code+'"'+(hl===l.code?" selected":"")+'>'+l.name+'</option>'; }).join("")+'</select></div></div>';
   var km = window.blKarteKennzahl ? blKarteKennzahl(i, hl) : null; if(km) h += km;

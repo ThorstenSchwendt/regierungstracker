@@ -266,7 +266,17 @@ function startPlatz(i){ var s=i.seitStart; return (i.typ==="neutral" && !(i.rang
   if(document.body) start(); else document.addEventListener("DOMContentLoaded",start);
 })();
 
-// Zuständigkeit des Bundes je Kennzahl (Feld "zustaendig" aus update.js, Regel siehe Methodik)
+// Zeile „Einfluss des Bundes / des Landes“ auf den Detailseiten: Stufe, Begründung, Kennzeichen „strittig“ und Link „Einstufung anzweifeln“ (öffnet eine E-Mail)
+window.KONTAKT_MAIL = "thorsten.schwendt@hotmail.com"; // gleiche Adresse wie im Impressum
+window.einflussZeile = function(i, bl){
+  var z = i && i.zustaendig, t = (bl ? window.ZST_L : window.ZST_TEXT)[z]; if(!t) return "";
+  var w = {direkt:"direkt",teils:"teils",kaum:"kaum"}[z];
+  var url = (window.SEITE_URL||"")+(bl ? "bundesland.html" : "indikator.html")+"?id="+encodeURIComponent(i.id);
+  var body = "Kennzahl: "+i.name+"\nSeite: "+url+"\nEinfluss "+(bl?"des Landes":"des Bundes")+" laut Seite: "+w+"\n\nMeine Einstufung (direkt, teils oder kaum):\n\nBegründung, am besten mit Quelle:\n";
+  return '<div class="einfl"><p class="note"><b>Einfluss '+(bl?"des Landes":"des Bundes")+': '+w+'.</b> <span>'+(i.zustaendigText||t[1])+'</span>'
+    + (i.zustaendigGegen ? ' <span class="nw"><span class="strit">strittig</span>'+infoIcon(i.zustaendigGegen)+'</span>' : '')+'</p>'
+    + '<p class="note einfm"><a href="mailto:'+window.KONTAKT_MAIL+'?subject='+encodeURIComponent("Einstufung anzweifeln: "+i.name+(bl?" (Bundesländer)":""))+'&amp;body='+encodeURIComponent(body)+'">Einstufung anzweifeln</a></p></div>'; };
+// Einfluss des Bundes je Kennzahl (Feld "zustaendig" aus einfluss.js, Prüffragen siehe Methodik)
 window.ZST_TEXT={direkt:["Bund: direkt","Der Bund legt diese Größe selbst fest (Budget, Steuern, Pensionssystem, Bundesjustiz)."],teils:["Bund: teils","Der Bund setzt den Rahmen. Länder, EU, Wirtschaft und Gesellschaft wirken wesentlich mit."],kaum:["Bund: kaum","Bestimmt überwiegend von Weltwirtschaft, Demografie, Verhalten oder wirkt erst nach Jahren."]};
 window.zstBadge=function(i){ var z=i&&i.zustaendig, t=window.ZST_TEXT[z]; return t ? '<span class="zst-b z-'+z+'" title="'+t[1]+'">'+t[0]+'</span>' : ''; };
 

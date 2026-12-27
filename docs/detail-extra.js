@@ -71,7 +71,7 @@
       // Hinweise aus der Hauptkarte in den Profi-Bereich
       if(!app.querySelector(".profihinw")){
         var ps = Array.prototype.slice.call(main.querySelectorAll(":scope > p.note, :scope > p.altdaten, :scope > p.umfr, :scope > .umfr"));
-        ps = ps.filter(function(p){ return !/^(Stand|As of):/.test(p.textContent.trim()) && !/Zuständigkeit|Federal responsibility/.test(p.textContent); });
+        ps = ps.filter(function(p){ return !/^(Stand|As of):/.test(p.textContent.trim()); });
         if(ps.length){ var hc = document.createElement("div"); hc.className = "card profihinw"; hc.innerHTML = '<h2>Zu dieser Kennzahl</h2>';
           // Kurz und für alle oben: die ersten Hinweise bis ca. 300 Zeichen; längere technische Hinweise bleiben im Profi-Bereich
           var len = 0, rest = []; ps.forEach(function(p, k){ var l = p.textContent.trim().length; if(k===0 || len + l <= 300){ hc.appendChild(p); len += l; } else rest.push(p); });

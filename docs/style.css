@@ -1240,3 +1240,6 @@ svg.spk.tv{display:block;width:100%;max-width:220px;height:34px}svg.spk.tv polyl
 /* Handy: „Meine Sicht“ so breit wie das blaue Fenster, mehr Platz für Text */
 @media(max-width:700px){.hero{--hp:18px}.hero .sichtbox{margin-left:calc(-1*var(--hp));margin-right:calc(-1*var(--hp));border-left:0;border-right:0;border-radius:0}}
 @media(max-width:380px){.hero{--hp:12px}}
+
+/* Einfluss des Bundes / des Landes auf den Detailseiten */
+.einfl .einfm{margin-top:-4px}.einfl .einfm a{display:inline-block;padding:4px 0}.nw{white-space:nowrap}.strit{display:inline-block;border:1px dashed var(--mut);border-radius:999px;padding:0 8px;font-size:.78rem;font-weight:600;color:var(--ink)}

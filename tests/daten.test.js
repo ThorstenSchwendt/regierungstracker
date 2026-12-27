@@ -14,6 +14,8 @@ d.indikatoren.forEach(i => {
   if (o && o.rang != null && i.anzahlLaender) ok(o.rang >= 1 && o.rang <= i.anzahlLaender, `${i.id}: Platz ${o.rang} außerhalb 1..${i.anzahlLaender}`);
   if (i.beste && i.beste.rank != null) ok(i.beste.rank === 1, `${i.id}: beste Platzierung hat Rang ${i.beste.rank}`);
 });
+const { KARTE } = require("../einfluss.js");
+ids.forEach(id => ok(KARTE[id], `${id}: kein Eintrag in einfluss.js`));
 ok(ids.size > 100, `zu wenige Kennzahlen: ${ids.size}`);
 if (fehler.length) { console.error("FEHLER:\n- " + fehler.join("\n- ")); process.exit(1); }
 console.log(`OK: ${ids.size} Kennzahlen geprüft`);

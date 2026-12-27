@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=3caee498">
+<link rel="stylesheet" href="style.css?v=b9932ea9">
 </head>
 <body>
 <main>
@@ -27,7 +27,7 @@
 <script src="bl-daten.js"></script>
 <script src="aenderungen.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=4b399d50"></script>
+<script src="common.js?v=23c418e5"></script>
 <script>
 var app = document.getElementById("app");
 if(!D){ app.innerHTML = '<p class="warn">Keine Daten gefunden.</p>'; }
@@ -96,7 +96,7 @@ else {
     + '<p><b>Seit Regierungsantritt.</b> Verglichen wird das neueste Jahr mit einem Bezugsjahr: bei Antritt im ersten Halbjahr das Jahr davor, bei Antritt im zweiten Halbjahr das Antrittsjahr, weil es großteils noch die Vorgängerregierung betrifft. Bei Landesregierungen müssen mindestens zwei Jahre dazwischen liegen, sonst steht „zu kurz“, beim Vergleich mit der Bundesregierung mindestens eines. Es zählt der Wechsel der Koalition, nicht der Landeshauptperson. Wirtschaftsleistung und Einkommen fehlen hier, weil sie ohne Abzug der Teuerung überall steigen. Im Gesamtbild gilt der Pokal für die ersten drei Plätze, bei gleichem Durchschnitt teilen sich Länder Platz und Pokal.</p>'
     + '<p>Der <b>Trend</b> vergleicht den jüngsten Wert mit dem von vor fünf Jahren, für alle Länder im selben Zeitraum, unabhängig davon, wann die jeweilige Landesregierung ins Amt kam. Als Schwelle gilt wie bei den EU-Werten 3 % des österreichischen Werts, die Bevölkerung wird ohne Wertung nach Prozent verglichen.</p>'
     + '<p>Das <b>Gesamtbild</b> ist der Durchschnitt der Plätze über alle Kennzahlen mit Wertung, jeder zählt gleich viel. Es ist eine Zusammenfassung, kein Urteil über eine Landesregierung. Die Landesregierungen sind von Hand gepflegt und dienen nur der Information.</p>'
-    + '<p>Bei jeder Kennzahl steht, wie weit die <b>Landesregierung</b> sie beeinflussen kann: <b>Land: direkt</b> (das Land legt die Größe weitgehend selbst fest, etwa die Landesfinanzen), <b>Land: teils</b> (das Land setzt einen Teil des Rahmens, zum Beispiel bei Pflichtschulen, Spitälern, Wohnbauförderung oder Sozialhilfe) und <b>Land: kaum</b> (Struktur, Bevölkerung, Bundesrecht oder Weltwirtschaft bestimmen den Wert, zum Beispiel Lebenserwartung, Wirtschaftsleistung oder Straftaten). Die Einordnung ist eine Entscheidung dieser Seite und kann strittig sein. Sie sagt nur, wie viel Spielraum ein Land hat, nicht, ob eine Entwicklung gut oder schlecht ist.</p>'
+    + '<p>Bei jeder Kennzahl steht, wie weit die <b>Landesregierung</b> sie beeinflussen kann: <b>Land: direkt</b> (das Land legt die Größe weitgehend selbst fest, etwa die Landesfinanzen), <b>Land: teils</b> (das Land setzt einen Teil des Rahmens, zum Beispiel bei Pflichtschulen, Spitälern, Wohnbauförderung oder Sozialhilfe) und <b>Land: kaum</b> (Struktur, Bevölkerung, Bundesrecht oder Weltwirtschaft bestimmen den Wert, zum Beispiel Lebenserwartung, Wirtschaftsleistung oder Straftaten). Die Prüffragen dazu stehen unter „Einfluss des Bundes und der Länder“.</p>'
     + (window.BL ? (function(){ var I=BL.indikatoren.filter(function(i){ return !i.ausgeblendet; }), g=I.filter(function(i){ return i.typ&&i.typ!=='neutral'; }).length, an=I.filter(function(i){ return i.zustaendig; });
         return '<p><b>Was gewertet wird.</b> Von '+I.length+' Kennzahlen sind '+g+' gewertet, '+(I.length-g)+' stehen ohne Wertung. Ohne Wertung bleibt, was Struktur oder Größe beschreibt oder wo die gewünschte Richtung Ansichtssache ist (zum Beispiel Wirtschaftsleistung pro Kopf, Bevölkerung, Preise und Gebühren). Nur die gewerteten zählen im Gesamtbild und bei „besser/schlechter“. Kennzahlen mit Daten vor 2024 sind ausgeblendet.</p>'
           + '<p><b>Datenjahre.</b> Die Kennzahlen haben unterschiedliche Stände, meist 2024 oder 2025. Die genaue Spanne steht unter dem Gesamtbild. Der Fünfjahresvergleich nimmt je Kennzahl den jüngsten Stand und den Stand fünf Jahre davor, daher können einzelne Kennzahlen einen anderen Zeitraum abdecken als andere. Bei Kennzahlen, die sich gleichmäßig entwickeln und von Jahr zu Jahr kaum schwanken, wird stattdessen der Vorjahreswert genommen (derzeit die Beschäftigung der 55- bis 64-Jährigen). Bei Kennzahlen, die stark springen (etwa Arbeitslosigkeit oder Verkehrstote), wäre ein Jahresvergleich Zufall, dort bleibt es bei fünf Jahren.</p>'
@@ -139,11 +139,14 @@ else {
       + '<p><b>Ohne Wertung, zählen nicht im Ranking ('+ohne.length+'):</b> Bei diesen Kennzahlen ist die gewünschte Richtung Ansichtssache oder sie beschreiben nur einen Zustand. Sie erscheinen mit Zahl und Trend, aber ohne „besser“ oder „schlechter“. Enthalten sind auch ausgeblendete Kennzahlen (Daten vor 2025), deshalb ist die Zahl höher als bei den Zählern auf der Startseite.</p>'+li(ohne); })();
   h += '</div>';
   (function(){ var Z=D.indikatoren.filter(function(i){ return i.zustaendig; }), g=function(z){ return Z.filter(function(i){ return i.zustaendig===z; }); };
-    var li=function(a){ return '<ul>'+a.map(function(i){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+i.name+'</a></li>'; }).join('')+'</ul>'; };
-    h += '<div class="card" id="zustaendigkeit"><h2>Zuständigkeit des Bundes</h2>'
-      + '<p>Der Name „Regierungstracker“ verspricht keine Schuldzuweisung. Viele Kennzahlen bewegen sich unabhängig von der Regierung, andere hängen direkt an ihren Entscheidungen. Damit das klar ist, hat jede Kennzahl ein Kennzeichen. Es folgt einer festen Regel und wird nicht je nach Ergebnis angepasst.</p>'
-      + '<p><b>Bund: direkt:</b> Der Bund legt die Größe selbst fest, etwa über Budget, Steuern, Pensionssystem oder die Bundesjustiz. <b>Bund: teils:</b> Der Bund setzt den Rahmen, aber Länder, EU, Wirtschaft und Gesellschaft wirken wesentlich mit (zum Beispiel Arbeitsmarkt, Wohnen, Bildung, Gesundheit, Sicherheit, Energie). <b>Bund: kaum:</b> Die Kennzahl wird überwiegend von Weltwirtschaft, Demografie oder Verhalten bestimmt oder zeigt Wirkungen erst nach vielen Jahren (zum Beispiel Wirtschaftswachstum, Zinsen, Lebenserwartung, PISA, Vermögen).</p>'
-      + '<p>Die Einordnung ist eine Entscheidung dieser Seite und kann strittig sein. Sie sagt nur, wie viel Spielraum der Bund hat, nicht, ob eine Entwicklung gut oder schlecht für die Regierung ist. Auf der Startseite lässt sich die Ansicht „Nur mit Zuständigkeit des Bundes“ einschalten, dann fehlen die Kennzahlen mit „kaum“ überall, auch im Ranking. Unter „Filter“ kann man die Liste außerdem nach direkt, teilweise oder kaum eingrenzen. Das ändert nur die Liste, nicht das Ranking.</p>'
+    var li=function(a){ return '<ul>'+a.map(function(i){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+i.name+'</a>'+(i.zustaendigGegen?' (strittig)':'')+'</li>'; }).join('')+'</ul>'; };
+    h += '<div class="card" id="zustaendigkeit"><h2>Einfluss des Bundes und der Länder</h2>'
+      + '<p>Viele Kennzahlen bewegen sich unabhängig von der Regierung, andere hängen direkt an ihren Entscheidungen. Deshalb hat jede Kennzahl eine Stufe. Sie beschreibt den tatsächlichen Einfluss auf die Zahl, nicht die rechtliche Zuständigkeit. Drei Prüffragen entscheiden, immer in dieser Reihenfolge:</p>'
+      + '<ol><li>Legt der Bund den Wert großteils selbst per Gesetz oder Budget fest? Dann <b>direkt</b>.</li><li>Wenn nein: Kann er ihn innerhalb einer Amtszeit (fünf Jahre) spürbar verändern? Dann <b>teils</b>.</li><li>Sonst <b>kaum</b>.</li></ol>'
+      + '<p>Bei den Bundesländern gelten dieselben Fragen für das Land. Ob Österreich bei einer Kennzahl gut oder schlecht liegt, spielt für die Stufe keine Rolle.</p>'
+      + '<p><b>Einschätzung, kein Gutachten.</b> Die Stufen sind mit Hilfe von KI nach diesen Fragen vergeben und bisher nicht von unabhängigen Fachleuten geprüft. Die Begründung steht auf jeder Detailseite. „Strittig“ heißt: Es gibt ein gutes Argument für eine andere Stufe, es steht im i daneben.</p>'
+      + '<p><b>Einstufung anzweifeln.</b> Der Link auf jeder Detailseite öffnet eine E-Mail an den Betreiber. Geändert wird eine Stufe, wenn ein Argument oder eine Quelle zeigt, dass eine der Prüffragen anders zu beantworten ist.</p>'
+      + '<p>Auf der Startseite lässt sich die Ansicht „Nur mit Bundeseinfluss“ einschalten, dann fehlen die Kennzahlen mit „kaum“ überall, auch im Ranking. Unter „Filter“ kann man die Liste außerdem nach direkt, teilweise oder kaum eingrenzen. Das ändert nur die Liste, nicht das Ranking.</p>'
       + '<p><b>Bund: direkt ('+g('direkt').length+'):</b></p>'+li(g('direkt'))+'<p><b>Bund: teils ('+g('teils').length+'):</b></p>'+li(g('teils'))+'<p><b>Bund: kaum ('+g('kaum').length+'):</b></p>'+li(g('kaum'))+'</div>'; })();
 
   var rows = {};

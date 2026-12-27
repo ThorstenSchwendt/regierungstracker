@@ -1686,11 +1686,8 @@ async function berechneOWID(ind) {
   r.quelleName = "V-Dem (Universität Göteborg), über Our World in Data"; r.quelleUrl = "https://ourworldindata.org/grapher/" + ind.slug; r.datensatz = null; r.datensaetze = [];
   return r;
 }
-// Zuständigkeit je Kennzahl (feste Regel, siehe Methodik): "direkt" = der Bund legt die Größe selbst fest (Budget, Steuern, Pensionssystem, Bundesjustiz),
-// "kaum" = bestimmt überwiegend von Weltwirtschaft, Demografie, Verhalten oder wirkt erst nach Jahren, "teils" = alles dazwischen (Bund setzt Rahmen, Länder, EU, Wirtschaft oder Gesellschaft wirken wesentlich mit)
-const ZUSTAENDIG_DIREKT = ["abgabenArbeit", "asylRueckstau", "schulden", "defizit", "staatsquote", "abgabenquote", "vermoegenssteuern", "pensionsausgaben", "ersatzquote", "pensionsantrittsalter", "investitionen", "ausgabenBildung", "ausgabenGesundheit", "ausgabenVerteidigung", "ausgabenSoziales", "gefaengnis", "verfahrensdauer", "egovernment"];
-const ZUSTAENDIG_KAUM = ["lohnanpassungen", "wachstum", "wachstum-pro-kopf", "wachstum-privat", "produktivitaet", "industrie", "exporte", "leistungsbilanz", "zinsen", "kapitalmarkt", "kapitalNichtBoerse", "kapitalGesamt", "aktionaersquote", "nettovermoegen", "nettovermoegenMedian", "vermoegenAlter", "insolvenzenEU", "insolvenzen", "geburtenrate", "bevoelkerung", "durchschnittsalter", "abhaengigkeit", "lebenserwartung", "gesundeJahre", "religion", "pisaLesen", "pisaMathe", "pisaNaturwissenschaft", "rechtsstaat", "regierungswirksamkeit", "mitsprache", "korruptionswahrnehmung", "lebenszufriedenheit", "terror", "sicherheitsgefuehl"];
-const zustaendigVon = id => ZUSTAENDIG_DIREKT.includes(id) ? "direkt" : ZUSTAENDIG_KAUM.includes(id) ? "kaum" : "teils";
+// Einfluss des Bundes je Kennzahl: Stufe, Begründung und Gegenargument stehen in einfluss.js (feste Prüffragen, siehe Methodik)
+const EINFLUSS = require("./einfluss.js").KARTE;
 const HAND_IND = {
   pensionsantrittsalter: { id: "pensionsantrittsalter", name: "Gesetzliches Pensionsantrittsalter", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " Jahre", diffEinheit: "Jahre",
     einheit: "Gesetzliches Regelpensionsalter in Jahren (Männer, Stand 2026)", rangText: "Platz 1 = höchstes Pensionsalter",
@@ -2044,7 +2041,8 @@ async function summeJs(dataset, filter, items, seit) {
       for (const r of [pa, eq]) r.hinweis = ((r.hinweis || "") + t).trim();
     }
   }
-  for (const r of result) r.zustaendig = zustaendigVon(r.id);
+  for (const r of result) { const e = EINFLUSS[r.id]; if (!e) console.log(`   KEIN Einfluss gesetzt (teils): ${r.id}`);
+    r.zustaendig = e ? e.stufe : "teils"; r.zustaendigText = e ? e.text : ""; r.zustaendigGegen = e ? e.gegen : ""; }
   // Wann eine Kennzahl erstmals auf der Seite stand (für den Filter "Neu"): docs/erstmals.json, null = schon vor dem 9.12.2026 da
   { let reg = {}; try { reg = JSON.parse(fs.readFileSync("docs/erstmals.json", "utf8")); } catch (e) {}
     const heute = new Date().toISOString().slice(0, 10); let geaendert = false;

@@ -18,7 +18,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=3caee498">
+<link rel="stylesheet" href="style.css?v=b9932ea9">
 </head>
 <body>
 <main>
@@ -50,7 +50,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=4b399d50"></script>
+<script src="common.js?v=23c418e5"></script>
 <script src="sicht.js"></script>
 <script>
 var app = document.getElementById("app");
@@ -58,7 +58,7 @@ var app = document.getElementById("app");
 var versteckt = [];
 if(D && D.indikatoren){ versteckt = D.indikatoren.filter(function(i){ return i.ausgeblendet; }); D.indikatoren = D.indikatoren.filter(function(i){ return !i.ausgeblendet; });
   var zq=new URLSearchParams(location.search).get("zst"); window.ZST = zq==="bund"||zq==="neu" ? zq : "";
-  window.NEU_TAGE=10; window.istNeu=function(i){ if(!i||!i.seit) return false; return (Date.now()-new Date(i.seit+"T12:00:00Z").getTime())<=window.NEU_TAGE*864e5; }; window.ZST_ALLE = D.indikatoren.length; // Ansicht "nur mit Bund-Zuständigkeit": ohne Kennzahlen, auf die der Bund kaum Einfluss hat
+  window.NEU_TAGE=10; window.istNeu=function(i){ if(!i||!i.seit) return false; return (Date.now()-new Date(i.seit+"T12:00:00Z").getTime())<=window.NEU_TAGE*864e5; }; window.ZST_ALLE = D.indikatoren.length; // Ansicht "nur mit Bundeseinfluss": ohne Kennzahlen, auf die der Bund kaum Einfluss hat
   window.ZST_N={alle:D.indikatoren.length, bund:D.indikatoren.filter(function(i){ return i.zustaendig!=="kaum"; }).length, neu:D.indikatoren.filter(window.istNeu).length};
   if(window.ZST){ var nk=window.ZST==="neu" ? window.istNeu : function(i){ return i.zustaendig!=="kaum"; }; versteckt = versteckt.filter(nk); D.indikatoren = D.indikatoren.filter(nk); }
   window.VERSTECKT = versteckt; }
@@ -196,7 +196,7 @@ else {
   h += '<div class="leiste"><button class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fbox" aria-label="Kennzahlen filtern"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h5M14 6h7M3 12h9M18 12h3M3 18h3M12 18h9"/><circle cx="11" cy="6" r="2.4"/><circle cx="15" cy="12" r="2.4"/><circle cx="9" cy="18" r="2.4"/></svg><span>Filter</span><i class="fdot" id="fdot" hidden></i></button><div class="fbox bfbox" id="fbox">'
   + '<span class="note fans" role="group" aria-label="Anzeige">Anzeige <button type="button" data-fa="" class="on">Nach Gruppen</button><button type="button" data-fa="__az">Alle (A–Z)</button><button type="button" data-fa="__neu">Neue Daten</button><button type="button" data-fa="__nk" id="fank">Neue Kennzahlen</button><button type="button" data-fa="__pb">Beste Plätze</button><button type="button" data-fa="__ps">Schlechteste Plätze</button><button type="button" data-fa="__vs">Größte Verschiebung</button></span> '
   + '<label class="note">Gruppe <select id="fg"><option value="">alle</option>'+GRUPPEN.map(function(g){ return '<option value="'+g+'">'+g+'</option>'; }).join('')+'</select></label> '
-  + '<label class="note">Wertung <select id="fw"><option value="">alle</option><option value="__bew">mit Wertung</option><option value="__neutral">ohne Wertung</option></select></label> <label class="note">Zuständigkeit des Bundes <select id="fzu"><option value="">alle</option><option value="direkt">direkt</option><option value="teils">teilweise</option>'+(window.ZST==="bund"?'':'<option value="kaum">kaum</option>')+'</select></label> <button type="button" class="csvb" onclick="csvAlleAT()">Daten als CSV</button></div>'
+  + '<label class="note">Wertung <select id="fw"><option value="">alle</option><option value="__bew">mit Wertung</option><option value="__neutral">ohne Wertung</option></select></label> <label class="note">Einfluss des Bundes <select id="fzu"><option value="">alle</option><option value="direkt">direkt</option><option value="teils">teilweise</option>'+(window.ZST==="bund"?'':'<option value="kaum">kaum</option>')+'</select></label> <button type="button" class="csvb" onclick="csvAlleAT()">Daten als CSV</button></div>'
   + '<div class="suche"><input type="search" id="suche" placeholder="Thema suchen" aria-label="Thema suchen" autocomplete="off"></div></div>' + gruppenHtml;
   h += fussnote();
   app.innerHTML = h;
@@ -541,7 +541,7 @@ else {
       var fl = document.querySelector(".suche"); if(fl && (fSt!=="alle"||fRk!=="alle")) fl.scrollIntoView({behavior:"smooth",block:"start"});
     });
   })();
-  var fSt="alle", fRk="alle", fAn="", fWe="", fGrp="", fZu=""; // Anzeige (""/"__az"/"__neu"), Wertung (""/"__bew"/"__neutral"), Gruppe, Zuständigkeit des Bundes (""/"direkt"/"teils"/"kaum")
+  var fSt="alle", fRk="alle", fAn="", fWe="", fGrp="", fZu=""; // Anzeige (""/"__az"/"__neu"), Wertung (""/"__bew"/"__neutral"), Gruppe, Einfluss des Bundes (""/"direkt"/"teils"/"kaum")
   var ZU={}; D.indikatoren.concat(versteckt||[]).forEach(function(i){ ZU[i.id]=i.zustaendig; });
   var zuOk=function(id){ return !fZu || ZU[id]===fZu; };
   var fZ=null;
@@ -575,7 +575,7 @@ else {
     document.querySelectorAll(".vtiles").forEach(function(t){ var n=0; t.querySelectorAll(".vk").forEach(function(k){ var o=!!fZ[idVon(k)]; k.style.display=o?"":"none"; if(o) n++; }); t.hidden = !n; });
     document.querySelectorAll(".gruppe").forEach(function(sc){ sc.style.display = (sc.querySelector(".kw:not([style*='none'])") || sc.querySelector(".vtiles:not([hidden]) .vk:not([style*='none'])")) ? "" : "none"; });
   }
-  // ältere Daten: Kachel passt, wenn sie (oder bei Umschaltern eine Variante) zur gewählten Zuständigkeit gehört
+  // ältere Daten: Kachel passt, wenn sie (oder bei Umschaltern eine Variante) zum gewählten Einfluss passt
   function vkZu(k){ if(!fZu) return true; var v=k.querySelectorAll("[data-v]"); return v.length ? Array.prototype.some.call(v,function(x){ return zuOk(x.getAttribute("data-v")); }) : zuOk(idVon(k)); }
   function filtere(){ kuerzeMobil();
     if(fZ){ filtereZ(); return; }
@@ -699,13 +699,13 @@ else {
     var kennz=function(){ nurAT.forEach(function(id){ [].slice.call(document.querySelectorAll('a.tile[href$="id='+encodeURIComponent(id)+'"]')).forEach(function(a){ var t=a.querySelector(".t"); if(t && !t.querySelector(".nurat")) t.insertAdjacentHTML("beforeend",' <span class="nurat">nur Österreich</span>');}); }); };
     var ap2=document.getElementById("app"); if(ap2){ kennz(); new MutationObserver(kennz).observe(ap2,{childList:true,subtree:true}); } })();
 
-// Zuständigkeit (Ansicht + Kennzeichen), "Was sich bewegt hat" und Rätsel des Monats
+// Einfluss des Bundes (Ansicht + Kennzeichen), "Was sich bewegt hat" und Rätsel des Monats
 (function(){
   var ALLE=D.indikatoren.concat(versteckt), M={}; ALLE.forEach(function(i){ M[i.id]=i; });
   var zs=document.getElementById("zst");
   if(zs){ var ZN=window.ZST_N||{alle:0,bund:0,neu:0}, ein=window.ZST==="bund", neuA=window.ZST==="neu", alleA=!window.ZST, n=D.indikatoren.length;
     var setz=function(v){ var u=new URL(location.href); if(v) u.searchParams.set("zst",v); else u.searchParams.delete("zst"); location.href=u.toString(); };
-    zs.innerHTML='<span class="zl">Ansicht:</span><button type="button" data-z=""'+(alleA?' class="on"':'')+'>Alle Kennzahlen <span class="note">('+ZN.alle+')</span></button><button type="button" data-z="bund"'+(ein?' class="on"':'')+'><span class="zn">Nur mit </span>Zuständigkeit <span class="zd">des </span>Bund<span class="zd">es</span> <span class="note">('+ZN.bund+')</span></button><button type="button" data-z="neu"'+(neuA?' class="on"':'')+'>Neue Kennzahlen <span class="note">('+ZN.neu+')</span></button>'+infoIcon("„Bund: direkt“: Der Bund legt die Größe selbst fest, etwa Budget oder Steuern. „Bund: teils“: Er setzt nur den Rahmen. „Bund: kaum“: Weltwirtschaft, Demografie oder Verhalten bestimmen sie. „Nur mit Zuständigkeit des Bundes“ blendet „kaum“ überall aus. Alle Zuordnungen stehen in der Methodik.")+(ein?' <span class="zl">'+n+' von '+(window.ZST_ALLE||n)+' Kennzahlen</span>':'');
+    zs.innerHTML='<span class="zl">Ansicht:</span><button type="button" data-z=""'+(alleA?' class="on"':'')+'>Alle Kennzahlen <span class="note">('+ZN.alle+')</span></button><button type="button" data-z="bund"'+(ein?' class="on"':'')+'>Nur mit Bundeseinfluss <span class="note">('+ZN.bund+')</span></button><button type="button" data-z="neu"'+(neuA?' class="on"':'')+'>Neue Kennzahlen <span class="note">('+ZN.neu+')</span></button>'+infoIcon("„Bund: direkt“: Der Bund legt die Größe selbst fest, etwa Budget oder Steuern. „Bund: teils“: Er setzt nur den Rahmen. „Bund: kaum“: Weltwirtschaft, Demografie oder Verhalten bestimmen sie. „Nur mit Bundeseinfluss“ blendet „kaum“ überall aus. Alle Zuordnungen stehen in der Methodik.")+(ein?' <span class="zl">'+n+' von '+(window.ZST_ALLE||n)+' Kennzahlen</span>':'');
     zs.addEventListener("click",function(e){ var b=e.target.closest("button[data-z]"); if(b) setz(b.getAttribute("data-z")); }); }
   window.VERSTECKT=versteckt; if(window.sichtInit) sichtInit();
   document.addEventListener("click", function(e){ var b=e.target.closest&&e.target.closest(".sichtstern"); if(b){ e.preventDefault(); e.stopPropagation(); if(window.sichtOeffnen) sichtOeffnen(); } }, true);

@@ -48,3 +48,4 @@ Je Datei: Gibt es eine neuere Ausgabe der Quelle? Wenn ja, melden (nicht automat
 ## Ergebnis
 Kurzbericht auf Deutsch: Was ist aktuell, was ist veraltet, was wurde geändert (nur klare Fakten mit zwei Quellen), was braucht eine Entscheidung. Eindeutige Korrekturen direkt auf main, wenn kein Datenlauf läuft. Alles andere nur melden.
 - **Kurzer Link für „Meine Sicht“:** Neue Kennzahlen hinten an `window.SICHT_NR` (docs/common.js) anhängen. Reihenfolge nie ändern, nichts löschen, auch nicht bei entfernten Kennzahlen.
+- **Einfluss des Bundes / der Länder:** Neue Kennzahlen brauchen einen Eintrag in `einfluss.js` (Österreich) oder `ZUST_LAND` in bundeslaender.js, immer nach den drei Prüffragen der Methodik, mit Begründung und, wenn es ein gutes Gegenargument gibt, „strittig“. Englisch in docs/i18n-en.js ergänzen.
