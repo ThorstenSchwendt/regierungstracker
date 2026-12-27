@@ -1,5 +1,5 @@
 {
- "aktualisiert": "2026-12-23",
+ "aktualisiert": "2026-12-27",
  "beispiel": false,
  "quelle": "Eurostat (Regionaldaten, NUTS 2)",
  "jahreTrend": 5,
@@ -876,6 +876,7 @@
    ],
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -1160,6 +1161,7 @@
    },
    "zustaendig": "teils",
    "zustaendigText": "Das Arbeitsmarktservice ist Bundessache, das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -1444,6 +1446,7 @@
    },
    "zustaendig": "teils",
    "zustaendigText": "Das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit, Konjunktur und Bundesgesetze bestimmen den größten Teil.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -1728,6 +1731,7 @@
    },
    "zustaendig": "teils",
    "zustaendigText": "Das Land organisiert Kinderbetreuung und Pflege mit, Steuern, Karenz und Pensionsrecht liegen beim Bund.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -2012,6 +2016,7 @@
    },
    "zustaendig": "teils",
    "zustaendigText": "Das Land fördert Erwachsenenbildung und Qualifizierung mit, die Rahmenbedingungen setzt überwiegend der Bund.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -2296,6 +2301,7 @@
    },
    "zustaendig": "teils",
    "zustaendigText": "Das Pensionsrecht ist Bundessache, das Land wirkt über Wirtschaftsförderung und Qualifizierung mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -2589,6 +2595,7 @@
    },
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Branchenstruktur, Löhnen und Bundesabgaben.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -2813,6 +2820,7 @@
    },
    "zustaendig": "teils",
    "zustaendigText": "Das Land gestaltet Sozialhilfe, Wohnbeihilfe und Kinderbetreuung, Steuern, Pensionen und Arbeitsmarkt liegen beim Bund.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -3097,6 +3105,7 @@
    },
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Alter, Lebensstil, Einkommen und Gesundheitsversorgung über Jahrzehnte.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -3381,6 +3390,7 @@
    },
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Alter, Lebensstil, Einkommen und Gesundheitsversorgung über Jahrzehnte.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -3715,6 +3725,7 @@
    ],
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Geburten, Zuwanderung und Wanderung zwischen den Ländern.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -4049,6 +4060,7 @@
    ],
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Geburten, Zuwanderung und Wanderung zwischen den Ländern.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -4333,6 +4345,7 @@
    },
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Geburten, Lebenserwartung und Wanderung.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -4617,6 +4630,7 @@
    },
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Geburten, Lebenserwartung und Wanderung.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -4901,6 +4915,7 @@
    },
    "zustaendig": "teils",
    "zustaendigText": "Das Land organisiert Berufsschulen, Lehrlingsförderung und Jugendcoaching mit, das Arbeitsmarktservice ist Bundessache.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -5226,6 +5241,7 @@
    ],
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt von Fläche und Besiedlung.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -5510,6 +5526,7 @@
    },
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Verhalten, Altersstruktur und Einkommen.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -5794,6 +5811,7 @@
    },
    "zustaendig": "kaum",
    "zustaendigText": "Universitäten sind Bundessache, die Abschlüsse hängen auch davon ab, wo Menschen studieren und danach leben.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -5969,6 +5987,7 @@
    },
    "zustaendig": "teils",
    "zustaendigText": "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -6193,6 +6212,7 @@
    },
    "zustaendig": "teils",
    "zustaendigText": "Das Land fördert Forschung mit, der größere Teil kommt von Bund und Unternehmen.",
+   "zustaendigGegen": "",
    "ausgeblendet": true,
    "geaendert": "2026-12-01",
    "seit": null
@@ -6477,6 +6497,7 @@
    },
    "zustaendig": "teils",
    "zustaendigText": "Das Land baut und erhält Landesstraßen, Verkehrsrecht und Kontrollen sind Bundessache.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -6761,6 +6782,7 @@
    },
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -7045,6 +7067,7 @@
    },
    "zustaendig": "kaum",
    "zustaendigText": "Sehr kleine Fallzahlen, der Wert schwankt stark von Jahr zu Jahr.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -7259,6 +7282,7 @@
    },
    "zustaendig": "teils",
    "zustaendigText": "Krankenanstalten sind Landessache, Planung und Finanzierung laufen gemeinsam mit dem Bund und den Sozialversicherungen.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -7408,6 +7432,7 @@
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/05/20260528Immobiliendurchschnittspreise2025.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -7557,6 +7582,7 @@
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/05/20260528Immobiliendurchschnittspreise2025.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -7706,6 +7732,7 @@
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/05/20260528Immobiliendurchschnittspreise2025.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -7864,6 +7891,7 @@
    "quelleUrl": "https://www.ksv.at/KSV1870_Insolvenzstatistik_Unternehmen_2025_final",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Konjunktur, Branchenstruktur und Bundesrecht.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -8022,6 +8050,7 @@
    "quelleUrl": "https://www.ksv.at/KSV1870_Insolvenzstatistik_Unternehmen_2025_final",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Konjunktur, Branchenstruktur und Bundesrecht.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -8180,6 +8209,7 @@
    "quelleUrl": "https://www.wko.at/oe/statistik/bundesland/mg-zeitreihe.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Das Land fördert Betriebsansiedlungen und Gründungen, die Branchenstruktur ist historisch gewachsen.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -8338,6 +8368,7 @@
    "quelleUrl": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
    "zustaendig": "kaum",
    "zustaendigText": "Die Polizei ist Bundessache, die Zahlen hängen auch von Lage und Größe des Landes ab.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -8487,6 +8518,7 @@
    "quelleUrl": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
    "zustaendig": "kaum",
    "zustaendigText": "Die Polizei ist Bundessache, die Zahlen hängen auch von der Art der Delikte ab.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -8720,6 +8752,7 @@
    "quelleUrl": "https://www.wko.at/oe/statistik/jahrbuch/am-alq-bl.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Das Arbeitsmarktservice ist Bundessache, das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -8878,6 +8911,7 @@
    "quelleUrl": "https://wko.at/statistik/bundesland/wanderung.pdf",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -9036,6 +9070,7 @@
    "quelleUrl": "https://wko.at/statistik/bundesland/wanderung.pdf",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -9278,6 +9313,7 @@
    "quelleUrl": "https://www.wko.at/oe/statistik/bundesland/mg-zeitreihe.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Das Land fördert Betriebsansiedlungen und Gründungen, die Branchenstruktur ist historisch gewachsen.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -9436,6 +9472,7 @@
    "quelleUrl": "https://www.sozialministerium.gv.at",
    "zustaendig": "teils",
    "zustaendigText": "Krankenanstalten sind Landessache, Planung und Finanzierung laufen gemeinsam mit dem Bund und den Sozialversicherungen.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-01",
    "seit": null
@@ -9585,6 +9622,7 @@
    "quelleUrl": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Landschaft, Lage und Nachfrage der Gäste, das Land fördert Tourismusmarketing und Infrastruktur.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -9734,6 +9772,7 @@
    "quelleUrl": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2eftpt/default/table",
    "zustaendig": "teils",
    "zustaendigText": "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -9883,6 +9922,7 @@
    "quelleUrl": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table",
    "zustaendig": "teils",
    "zustaendigText": "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -10032,6 +10072,7 @@
    "quelleUrl": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gfcf/default/table",
    "zustaendig": "teils",
    "zustaendigText": "Das Land beeinflusst Standort- und Wirtschaftsförderung, Landesinvestitionen und Wohnbau. Konjunktur, Großprojekte und Bundesinvestitionen bestimmen den größeren Teil.",
+   "zustaendigGegen": "",
    "ausgeblendet": true,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -10181,6 +10222,7 @@
    "quelleUrl": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft, das Land wirkt nur über Standortpolitik und Bildung mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -10330,6 +10372,7 @@
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/10/20261008KTHMonitoringbericht2025_26.pdf",
    "zustaendig": "direkt",
    "zustaendigText": "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit.",
+   "zustaendigGegen": "Für teils spricht, dass die Gemeinden die meisten Einrichtungen betreiben und der Bund mitzahlt.",
    "ausgeblendet": false,
    "geaendert": "2026-12-23",
    "seit": null
@@ -10488,6 +10531,7 @@
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/10/20261008KTHMonitoringbericht2025_26.pdf",
    "zustaendig": "direkt",
    "zustaendigText": "Kindergärten sind Landessache, die Länder regeln Öffnungszeiten, Gebühren und Förderung. Betrieben werden sie meist von den Gemeinden, der Bund zahlt beim Ausbau mit.",
+   "zustaendigGegen": "Für teils spricht, dass die Gemeinden die meisten Einrichtungen betreiben und der Bund mitzahlt.",
    "ausgeblendet": false,
    "geaendert": "2026-12-23",
    "seit": "2026-12-23"
@@ -10644,8 +10688,9 @@
    "reihe": null,
    "quelle": "ÖROK, Monitoring von Flächeninanspruchnahme und Versiegelung, Bericht 2025 (Daten: Umweltbundesamt)",
    "quelleUrl": "https://www.oerok.gv.at/fileadmin/user_upload/publikationen/Schriftenreihe/220/OEROK-Monitoring_Bericht_Download.pdf",
-   "zustaendig": "direkt",
-   "zustaendigText": "Raumordnung ist Landessache. Die Widmung machen die Gemeinden unter Aufsicht des Landes.",
+   "zustaendig": "teils",
+   "zustaendigText": "Raumordnung ist Landessache, die Widmung machen die Gemeinden. Der Bestand ist über Jahrzehnte gewachsen und ändert sich nur langsam.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-23",
    "seit": "2026-12-23"
@@ -10804,6 +10849,7 @@
    "quelleUrl": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Das Land beschließt sein eigenes Budget. Die Einnahmen kommen großteils aus dem Finanzausgleich mit dem Bund, und die Gemeinden entscheiden selbst.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-23",
    "seit": "2026-12-23"
@@ -10962,6 +11008,7 @@
    "quelleUrl": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Das Land bestimmt seine eigenen Schulden weitgehend selbst, die Gemeinden nur zum Teil. Sie stehen unter Aufsicht des Landes, ihre Einnahmen hängen aber vom Finanzausgleich des Bundes ab.",
+   "zustaendigGegen": "Für direkt spricht, dass das Land die Gemeinden beaufsichtigt und in Wien beides eins ist.",
    "ausgeblendet": false,
    "geaendert": "2026-12-23",
    "seit": null
@@ -11120,6 +11167,7 @@
    "quelleUrl": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
    "zustaendig": "direkt",
    "zustaendigText": "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-23",
    "seit": "2026-12-17"
@@ -11278,6 +11326,7 @@
    "quelleUrl": "https://www.oe24.at/oesterreich/politik/parteien-kassieren-266-millionen-euro-foerderung/662639328",
    "zustaendig": "direkt",
    "zustaendigText": "Die Höhe der Landesparteienförderung beschließt der Landtag.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-23",
    "seit": "2026-12-23"
@@ -11434,8 +11483,9 @@
    "reihe": null,
    "quelle": "Statistik Austria, Mindestsicherungs- und Sozialhilfestatistik 2024, über WKÖ (Personen in Mindestsicherung/Sozialhilfe)",
    "quelleUrl": "https://www.wko.at/oe/statistik/bundesland/sozialeausgaben.pdf",
-   "zustaendig": "direkt",
-   "zustaendigText": "Mindestsicherung und Sozialhilfe regeln und bezahlen die Länder, der Bund gibt nur einen Rahmen vor.",
+   "zustaendig": "teils",
+   "zustaendigText": "Die Länder regeln und bezahlen die Sozialhilfe, der Bund gibt den Rahmen vor. Wie viele sie brauchen, hängt stark von Arbeitsmarkt, Mieten und Zuwanderung ab.",
+   "zustaendigGegen": "Für direkt spricht, dass die Länder Höhe und Bedingungen großteils selbst festlegen.",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -11594,6 +11644,7 @@
    "quelleUrl": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
    "zustaendig": "kaum",
    "zustaendigText": "Polizei und Strafrecht sind Bundessache, das Land wirkt nur über Prävention und Sozialpolitik mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -11752,6 +11803,7 @@
    "quelleUrl": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273638/NOR40273638.pdf",
    "zustaendig": "kaum",
    "zustaendigText": "Die Netzentgelte legt die E-Control fest, nicht das Land.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -11910,6 +11962,7 @@
    "quelleUrl": "https://www.e-control.at/documents/d/guest/preismonitor_okt_26_neu-cleaned-pdf",
    "zustaendig": "teils",
    "zustaendigText": "Die meisten Landesversorger gehören ganz oder mehrheitlich den Ländern (Eigentümer, Dividenden, Aufsichtsrat). Die Tarife legen die Unternehmen selbst fest.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -12068,6 +12121,7 @@
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/04/20260424Baubewilligungen2025.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Die Länder regeln Raumordnung, Widmung und Bauordnung und fördern den Wohnbau, die Bewilligung erteilen die Gemeinden.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -12226,6 +12280,7 @@
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/04/20260424Baubewilligungen2025.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Die Länder regeln Raumordnung, Widmung und Bauordnung und fördern den Wohnbau, die Bewilligung erteilen die Gemeinden.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -12370,6 +12425,7 @@
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/03/20260313Wohnen2025Q4.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Gemeindewohnungen gehören den Gemeinden, die Länder regeln Wohnbauförderung und Vergabe mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -12528,6 +12584,7 @@
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/03/20260313Wohnen2025Q4.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Die Länder fördern den gemeinnützigen Wohnbau, Gemeinden besitzen Gemeindewohnungen, Genossenschaften sind eigene Unternehmen.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -12686,6 +12743,7 @@
    "quelleUrl": "https://www.oesterreich.gv.at/de/themen/mobilitaet/klimaticket",
    "zustaendig": "teils",
    "zustaendigText": "Die Länder sind Eigentümer der Verkehrsverbünde und finanzieren sie mit, die Tarife legen sie mit fest. Bahn und Fernverkehr sind Bundessache.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -12835,6 +12893,7 @@
    "quelleUrl": "https://www.salzburg24.at/news/oesterreich/platz-2-hinter-wien-salzburg-unter-oesterreichs-oeffi-hochburgen-art-319521",
    "zustaendig": "teils",
    "zustaendigText": "Die Länder bestellen und finanzieren den regionalen Verkehr über die Verkehrsverbünde mit. Bahn und Bundestickets sind Bundessache, der Anteil hängt auch von Stadt und Land ab.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -12984,6 +13043,7 @@
    "quelleUrl": "https://www.sozialministerium.gv.at/dam/jcr:7458c8ce-ad7f-42e0-b44d-03188dcc3a61/Zielsteuerung-Gesundheit%20-%20Monitoringbericht%20mit%20Stichtag%2031.12.2025.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Die Länder tragen die Spitäler und einen Großteil der Versorgung, die Kassenverträge und Gesetze liegen bei Bund und Sozialversicherung.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -13133,6 +13193,7 @@
    "quelleUrl": "https://www.sozialministerium.gv.at/dam/jcr:7458c8ce-ad7f-42e0-b44d-03188dcc3a61/Zielsteuerung-Gesundheit%20-%20Monitoringbericht%20mit%20Stichtag%2031.12.2025.pdf",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Lebensstil, Bildung, Einkommen und Bundesgesetzen. Die Länder wirken über Prävention und Gesundheitsförderung nur teilweise mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-15",
    "seit": "2026-12-15"
@@ -13282,6 +13343,7 @@
    "quelleUrl": "https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep1038.pdf",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von der Industriestruktur und großen Anlagen, das Land wirkt über Klimaschutz, Raumordnung und Förderungen mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -13431,6 +13493,7 @@
    "quelleUrl": "https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep1038.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Das Land wirkt über Klimaschutz, Heizungstausch und Verkehr mit, große Industrieanlagen und Bundesrecht bestimmen einen großen Teil.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -13589,6 +13652,7 @@
    "quelleUrl": "https://www.wko.at/oe/statistik/bundesland/energie-energetendverbr.pdf",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Geografie (Wasserkraft, Wald), Siedlungsstruktur und Bundesrecht, das Land fördert Ausbau und Heizungstausch mit.",
+   "zustaendigGegen": "Für teils spricht, dass das Land Flächen für Windkraft und Photovoltaik festlegt.",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -13738,6 +13802,7 @@
    "quelleUrl": "https://www.iqs.gv.at/ikmplus-prim-beb-2026",
    "zustaendig": "teils",
    "zustaendigText": "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund, die soziale Zusammensetzung der Schüler wirkt stark mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
@@ -13887,6 +13952,7 @@
    "quelleUrl": "https://www.iqs.gv.at/ikmplus-prim-beb-2026",
    "zustaendig": "teils",
    "zustaendigText": "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund, die soziale Zusammensetzung der Schüler wirkt stark mit.",
+   "zustaendigGegen": "",
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
