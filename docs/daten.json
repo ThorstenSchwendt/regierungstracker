@@ -1,6 +1,6 @@
 {
  "beispiel": false,
- "aktualisiert": "2026-12-27",
+ "aktualisiert": "2026-12-28",
  "quelle": "Eurostat",
  "regierung": {
   "name": "Regierung Stocker",
@@ -8501,7 +8501,7 @@
      "eu": 40.6324
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "direkt",
    "zustaendigText": "Steuern und Sozialbeiträge regelt fast vollständig der Bund.",
    "zustaendigGegen": "",
@@ -9981,7 +9981,7 @@
     }
    ],
    "bestandEU": 451.99,
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Geburten, Lebenserwartung und Zuwanderung über viele Jahre.",
    "zustaendigGegen": "",
@@ -20097,7 +20097,7 @@
      "eu": 6.3806
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "teils",
    "zustaendigText": "Mietrecht und Steuern sind Bundessache. Zinsen, Nachfrage und die Wohnbauförderung der Länder wirken stark mit.",
    "zustaendigGegen": "",
@@ -23198,7 +23198,7 @@
     "privat": 0,
     "anteil": 22
    },
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Weltwirtschaft, Exportmärkten, Zinsen und Entscheidungen der Unternehmen.",
    "zustaendigGegen": "Für teils spricht, dass Steuern, Investitionen und Sparpakete das Wachstum mit beeinflussen.",
@@ -31694,7 +31694,7 @@
      "eu": 60
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "direkt",
    "zustaendigText": "Das Pensionsrecht ist Bundessache.",
    "zustaendigGegen": "Alterung und Lohnentwicklung verändern den Wert auch ohne neue Gesetze.",
@@ -37354,7 +37354,7 @@
      "eu": 75.8617
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
    "zustaendigText": "Gewerberecht, Steuern und Bürokratie regelt der Bund. Märkte, Branchen und persönliche Entscheidungen wirken stark mit.",
@@ -41505,7 +41505,7 @@
      "eu": 786.97
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "teils",
    "zustaendigText": "Der Bund finanziert Bahnausbau und Klimaticket. Regionalverkehr bestellen auch die Länder, und die Menschen entscheiden selbst.",
    "zustaendigGegen": "",
@@ -42461,7 +42461,7 @@
      "eu": 17.44
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
    "zustaendigText": "Autobahnen plant und baut die ASFINAG, die dem Bund gehört. Das Netz ist über Jahrzehnte gewachsen und ändert sich nur langsam.",
@@ -43017,7 +43017,7 @@
      "eu": 29565.4358
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Börsen, Unternehmen und Gewohnheiten beim Sparen.",
    "zustaendigGegen": "",
@@ -43572,7 +43572,7 @@
      "eu": 74733.7659
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Börsen, Unternehmen und Gewohnheiten beim Sparen.",
    "zustaendigGegen": "",
@@ -44127,7 +44127,7 @@
      "eu": 104299.2016
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Börsen, Unternehmen und Gewohnheiten beim Sparen.",
    "zustaendigGegen": "",
@@ -61942,7 +61942,7 @@
      "eu": 377.958
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "teils",
    "zustaendigText": "Der Bund wirkt über Steuern, Kreditregeln und Förderungen. Bauordnung und Wohnbauförderung sind Ländersache, Zinsen wirken stark mit.",
    "zustaendigGegen": "",
@@ -78224,7 +78224,7 @@
      "eu": 177.7776
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "teils",
    "zustaendigText": "Asyl- und Fremdenrecht macht der Bund. EU-Regeln, Personenfreizügigkeit und Krisen im Ausland wirken stark mit.",
    "zustaendigGegen": "",
@@ -79897,7 +79897,7 @@
      "eu": 270.33
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "teils",
    "zustaendigText": "Asyl- und Fremdenrecht macht der Bund. EU-Regeln, Personenfreizügigkeit und Krisen im Ausland wirken stark mit.",
    "zustaendigGegen": "",
@@ -81472,7 +81472,7 @@
      "eu": 21.48
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "direkt",
    "zustaendigText": "Asylverfahren führen Bundesbehörden, der Bund bestimmt Personal und Abläufe.",
    "zustaendigGegen": "Die Zahl der neuen Anträge verändert den Wert stark und liegt nur teilweise in der Hand des Bundes.",
@@ -82503,7 +82503,7 @@
      "eu": 101.53
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "nachtrag": {
     "jahr": 2026,
@@ -87606,7 +87606,7 @@
      "eu": 15.59
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "teils",
    "zustaendigText": "Der Bund bestimmt Abgaben, Marktregeln und Förderungen. Großhandelspreise, Netzkosten und Anbieter wirken stark mit.",
    "zustaendigGegen": "",
@@ -91373,7 +91373,7 @@
      "eu": 21.6
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "direkt",
    "zustaendigText": "Steuern und Sozialbeiträge regelt fast vollständig der Bund.",
    "zustaendigGegen": "",
@@ -91933,7 +91933,7 @@
      "eu": 1.05
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "teils",
    "zustaendigText": "Justiz, Gesetze und Ermittlungsbehörden sind Bundessache. Der Index beruht aber auf Einschätzungen und ändert sich langsam.",
    "zustaendigGegen": "Für kaum spricht, dass der Index die Wahrnehmung über viele Jahre misst.",
@@ -92493,7 +92493,7 @@
      "eu": 1.14
     }
    ],
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "teils",
    "zustaendigText": "Die Bundesverwaltung führt der Bund selbst. Der Index bewertet aber auch Länder und Gemeinden und beruht auf Einschätzungen.",
    "zustaendigGegen": "Für kaum spricht, dass der Index die Wahrnehmung über viele Jahre misst.",
@@ -93059,7 +93059,9 @@
    "zustaendigGegen": "Für kaum spricht, dass der Index die Wahrnehmung über viele Jahre misst.",
    "seit": "2026-12-09",
    "erklaerung": "Wie stark Menschen laut Umfragen und Expertenbewertungen bei Wahlen mitbestimmen können und Meinungs-, Vereinigungs- und Medienfreiheit genießen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
-   "gruppe": "Sicherheit und Recht"
+   "gruppe": "Sicherheit und Recht",
+   "veraltet": true,
+   "fehler": "Weltbank HTTP 400"
   },
   {
    "id": "terror",
@@ -93559,7 +93561,7 @@
    "quelle": "Europol, EU Terrorism Situation and Trend Report (TE-SAT) 2025 und 2026",
    "hinweisDaten": "Anzahl der von den Mitgliedstaaten an Europol gemeldeten Anschläge (vollendet, gescheitert und vereitelt) pro Jahr. Länder, die nicht aufgeführt sind, haben keine Anschläge gemeldet (Wert 0).",
    "euGesamt": 45,
-   "geaendert": "2026-12-27",
+   "geaendert": "2026-12-28",
    "zustaendig": "kaum",
    "zustaendigText": "Anschläge sind selten und oft von Ereignissen im Ausland geprägt.",
    "zustaendigGegen": "Für teils spricht, dass Staatsschutz und Polizei Bundessache sind.",
@@ -93823,7 +93825,7 @@
     "richtung": "sinkend",
     "urteil": null
    },
-   "stand": "2026-12-27",
+   "stand": "2026-12-28",
    "quelle": "Statistik Austria, Verbraucherpreisindex (Mikro- und Miniwarenkorb), laut Wirtschaftskammer Österreich",
    "quelleUrl": "https://www.wko.at/statistik/indizes/PreiKoOester.pdf",
    "hinweis": "Der Mikrowarenkorb bildet den täglichen Einkauf ab (etwa 20 Waren und Dienstleistungen wie Brot, Milch, Kaffee, Kraftstoff), der Miniwarenkorb den wöchentlichen Einkauf (etwa 60 Positionen inklusive Haushaltsenergie). Gezeigt wird die Veränderung zum Vorjahresmonat in Prozent. Die Werte werden monatlich aus dem Bericht der Wirtschaftskammer Österreich übernommen, die Statistik Austria als Quelle nennt. Seit 1. Juli 2026 gilt für Grundnahrungsmittel ein Mehrwertsteuersatz von 4,9 statt 10 Prozent, das drückt vor allem den Mikrowarenkorb.",
