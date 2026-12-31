@@ -285,7 +285,7 @@
   sd({"Kennzahlen dieses Bereichs anzeigen":"Show the indicators of this area"});
   SP.unshift([/^(\d+) (?:Platz|Plätze) (besser|schlechter)$/, function(m){ return m[1]+(m[1]==="1"?" place ":" places ")+(m[2]==="besser"?"better":"worse"); }]);
   sd({"Platz unverändert":"rank unchanged"});
-  sd({"Erklärvideo: So funktioniert die Seite (5 Minuten)":"Explainer video: how the site works (5 minutes)","mit Ton und Untertiteln":"with sound and subtitles",
+  sd({"Erklärvideo: So funktioniert die Seite":"Explainer video: how the site works","Kurz erklärt (1 Minute)":"In brief (1 minute)","Im Detail (7 Minuten)":"In detail (7 minutes)","Video wählen":"Choose video","mit Ton und Untertiteln":"with sound and subtitles",
   "Einführung":"Introduction","Die Startseite":"The start page","Bewegungen, Stärken, Schwächen":"Movements, strengths, weaknesses","Durchschnittsranking":"Average ranking","Kennzahlen":"Indicators","Meine Sicht":"My view","Bundesländer":"Federal states","Beschlüsse":"Decisions","Methodik und Quellen":"Methodology and sources"});
   sd({"Meine Sicht als Link sichern":"Save My view as a link","Link kopiert ✓":"Link copied ✓","Noch keine Auswahl getroffen":"No selection made yet",
   "Der Link enthält deine Auswahl. Wer ihn öffnet und bestätigt, bekommt sie in seinem Browser. Der Link wird nirgends gespeichert, du kannst ihn dir zum Beispiel selbst schicken. Der Browser kann gespeicherte Auswahlen jederzeit löschen, mit dem Link stellst du sie wieder her.":"The link contains your selection. Whoever opens it and confirms gets it in their browser. The link is not stored anywhere; you can, for example, send it to yourself. The browser may delete saved selections at any time; with the link you can restore them."});

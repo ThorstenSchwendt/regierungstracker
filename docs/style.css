@@ -1204,7 +1204,7 @@ body.hatdirty .sichtbar{bottom:calc(var(--dh,90px) + 14px)}
 .kw .umsch.umsch.umsch.umsch.zwei.mz:has(>:nth-child(5)):not(:has(>[style*="none"])){grid-template-columns:repeat(6,minmax(0,1fr));width:calc(100% + 30px);margin-right:-30px}
 .kw .umsch.umsch.umsch.umsch.zwei.mz:has(>:nth-child(5)):not(:has(>[style*="none"]))>button{grid-column:span 2;padding-left:2px;padding-right:2px}
 .kw .umsch.umsch.umsch.umsch.zwei.mz:has(>:nth-child(5)):not(:has(>[style*="none"]))>button:nth-child(n+4){grid-column:span 3}
-#erklaervideo video.hoch{aspect-ratio:9/16;max-height:80vh;width:auto;max-width:100%;margin:0 auto}#erklaervideo .vmob{margin:8px 2px 0}
+#erklaervideo video.hoch{aspect-ratio:9/16;max-height:80vh;width:auto;max-width:100%;margin:0 auto}#erklaervideo .erklwahl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}#erklaervideo .erklwahl .csvb{margin:0}#erklaervideo .erklwahl .csvb.on{color:#fff;background:#2f4a94;border-color:var(--eu)}#erklaervideo .erklkap[hidden]{display:none}
 .blmehr{margin:6px 0 10px}.blmehr>summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--eu)}.blmehr p{margin:6px 0 0}
 .zst button .info{margin-left:5px!important;margin-right:-3px}
 /* Lesbarkeit: ausreichende Kontraste (WCAG AA) in beiden Farbmodi */
