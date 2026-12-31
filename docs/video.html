@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b1020"><title>Erklärvideo | Regierungstracker Österreich</title><link rel="icon" href="favicon.svg">
+<!-- Schlichte Videoseite fürs Handy, bewusst ohne style.css und common.js: Auf der großen Startseite hat Safari am iPhone das Video abgelehnt, auf einer kleinen Seite läuft es. -->
+<style>*{box-sizing:border-box}body{margin:0;padding:12px max(14px,env(safe-area-inset-left)) 32px;background:#0b1020;color:#eef2ff;font:16px/1.45 Inter,-apple-system,system-ui,sans-serif}
+a,button{font:inherit;color:#eef2ff}.o{display:flex;gap:8px;align-items:center;margin-bottom:10px}.z{color:#a9bbff;text-decoration:none;padding:8px 0;margin-right:auto}
+.w,.k button{border:1px solid #33406e;border-radius:999px;background:#141c36;padding:8px 13px;text-decoration:none;font-size:.9rem;cursor:pointer}.w.on{background:#2f4a94;border-color:#93acff}
+video{display:block;margin:0 auto;background:#000;border-radius:12px;width:min(100%,calc((100vh - 150px)*9/16));aspect-ratio:9/16}video.q{width:min(100%,calc((100vh - 90px)*16/9));aspect-ratio:16/9}
+.k{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.h{color:#b4bfdf;font-size:.9rem}.h a{color:#a9bbff}:focus-visible{outline:3px solid #93acff;outline-offset:2px}[hidden]{display:none!important}</style></head><body>
+<nav class="o"><a class="z" href="index.html"></a><a class="w" data-w="kurz" href="video.html?v=kurz"></a><a class="w" data-w="detail" href="video.html?v=detail"></a></nav>
+<main><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Erklärvideo</h1><div id="b"></div><p class="h" id="h" hidden></p><div class="k" id="k" hidden></div></main>
+<script>
+(function(){ var STAND="3", KAP=[[0, "Einführung", "Introduction"], [47.5, "Die Startseite", "The start page"], [111.5, "Bewegungen, Stärken, Schwächen", "Movements, strengths, weaknesses"], [142.9, "Durchschnittsranking", "Average ranking"], [219.6, "Kennzahlen", "Indicators"], [314.0, "Meine Sicht", "My view"], [378.1, "Bundesländer", "Federal states"], [408.7, "Beschlüsse", "Decisions"], [432.4, "Methodik und Quellen", "Methodology and sources"]];
+  var en=false; try{ en=localStorage.getItem("lang")==="en"; }catch(e){} if(en){ document.documentElement.lang="en"; document.title="Explainer video | Regierungstracker Österreich"; document.querySelector("h1").textContent="Explainer video"; }
+  var kurz=!/[?&]v=detail/.test(location.search), hoch=window.matchMedia("(orientation:portrait)").matches, k=kurz?"-kurz":"", q="?v="+STAND, datei="erklaervideo"+k+(hoch?"-mobil":"");
+  document.querySelector(".z").textContent=en?"← Back":"← Zurück";
+  document.querySelectorAll(".w").forEach(function(a){ var i=a.dataset.w==="kurz"; a.textContent=i?(en?"In brief":"Kurz"):(en?"In detail":"Im Detail"); if(i===kurz){ a.className="w on"; a.setAttribute("aria-current","page"); } });
+  document.getElementById("b").innerHTML='<video controls playsinline preload="auto"'+(hoch?'':' class="q"')+' poster="'+datei+'-poster.jpg'+q+'"><track kind="subtitles" srclang="de" label="Deutsch" src="untertitel'+k+'-de.vtt'+q+'"><track kind="subtitles" srclang="en" label="English" src="untertitel'+k+'-en.vtt'+q+'"></video>';
+  var v=document.querySelector("video"), h=document.getElementById("h"), kb=document.getElementById("k");
+  v.addEventListener("loadedmetadata",function(){ if(en&&v.textTracks.length>1) v.textTracks[1].mode="showing"; });
+  v.addEventListener("error",function(){ h.innerHTML=(en?'The video is not starting? <a href="'+datei+'.mp4">Open the video file</a>':'Das Video startet nicht? <a href="'+datei+'.mp4">Videodatei direkt öffnen</a>')+" ("+(v.error?v.error.code:0)+")"; h.hidden=false; });
+  v.addEventListener("playing",function(){ h.hidden=true; });
+  v.src=datei+".mp4"+q; var p=v.play(); if(p&&p.catch) p.catch(function(){}); // Verbietet der Browser den Selbststart mit Ton, bleibt der Play-Knopf.
+  if(!kurz){ kb.hidden=false; KAP.forEach(function(x){ var b=document.createElement("button"); b.type="button"; b.textContent=x[en?2:1]; b.onclick=function(){ var g=function(){ v.currentTime=x[0]; }; if(v.readyState>0) g(); else v.addEventListener("loadedmetadata",g,{once:true}); v.play(); window.scrollTo(0,0); }; kb.appendChild(b); }); }
+})();
+</script></body></html>

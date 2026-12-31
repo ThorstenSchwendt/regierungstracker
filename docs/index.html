@@ -18,7 +18,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=033c6d40">
+<link rel="stylesheet" href="style.css?v=f13615b7">
 </head>
 <body>
 <main>
@@ -857,31 +857,22 @@ else {
 })();
 </script>
 <script>
-// Erklärvideo: Ein Tipp auf „Kurz erklärt“ oder „Im Detail“ lädt das Video und startet es sofort, am Handy im Vollbild. Vorher wird nichts geladen.
-// Je eine Fassung im Querformat (PC) und im Hochformat (Handy, "-mobil"). Kapitel nur im ausführlichen Video. VSTAND bei neuen Videodateien erhöhen (gegen alten Browser-Cache).
+// Erklärvideo: Am PC startet ein Klick das Video direkt hier (Querformat). Am Handy öffnet er die schlichte Seite video.html (Hochformat),
+// weil Safari am iPhone das Video auf dieser großen Seite abgelehnt hat. Kapitel nur im ausführlichen Video. VSTAND hier und STAND in video.html bei neuen Videodateien erhöhen.
 var VSTAND="3";
-(function(){ var d=document.getElementById("erklaervideo"); if(!d) return; var v=null, wahl="", uhr=0, box=d.querySelector(".erklvid"), kap=d.querySelector(".erklkap");
+(function(){ var d=document.getElementById("erklaervideo"); if(!d) return; var v=null, wahl="", box=d.querySelector(".erklvid"), kap=d.querySelector(".erklkap");
   function handy(){ return window.matchMedia("(max-width:700px), (max-height:500px) and (pointer:coarse)").matches; }
-  function start(){ var x=v, p;
-    if(handy() && !x.webkitEnterFullscreen && x.requestFullscreen){ try{ var f=x.requestFullscreen(); if(f&&f.catch) f.catch(function(){}); }catch(e){} }
-    p=x.play(); if(p&&p.catch) p.catch(function(){});
-    clearTimeout(uhr); uhr=setTimeout(function(){ if(x===v && x.readyState<2) hilfe(); },7000); }
-  function hilfe(){ var h=d.querySelector(".erklhilfe"); if(h) h.hidden=false; }
+  function start(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
   function lade(){ var en=false; try{ en=localStorage.getItem("lang")==="en"; }catch(e){}
-    var mob=window.matchMedia("(max-width:700px) and (orientation:portrait)").matches, k=wahl==="kurz"?"-kurz":"", datei="erklaervideo"+k+(mob?"-mobil":""), q="?v="+VSTAND;
-    if(v){ v.pause(); v.removeAttribute("src"); v.load(); }
-    // Ohne playsinline am Handy: Das iPhone öffnet das Video dann von selbst im Vollbild.
-    box.innerHTML='<video controls preload="auto"'+(handy()?'':' playsinline')+(mob?' class="hoch" width="1080" height="1920"':' width="1920" height="1080"')+' poster="'+datei+'-poster.jpg'+q+'" src="'+datei+'.mp4'+q+'"><track kind="subtitles" srclang="de" label="Deutsch" src="untertitel'+k+'-de.vtt'+q+'"><track kind="subtitles" srclang="en" label="English" src="untertitel'+k+'-en.vtt'+q+'"></video><p class="note erklhilfe" hidden>'+(en?'The video is not starting? ':'Das Video startet nicht? ')+'<a href="'+datei+'.mp4'+q+'" target="_blank" rel="noopener">'+(en?'Open the video file':'Videodatei direkt öffnen')+'</a><span class="erklnr"></span></p>';
+    var k=wahl==="kurz"?"-kurz":"", datei="erklaervideo"+k, q="?v="+VSTAND;
+    if(v) v.pause();
+    box.innerHTML='<video controls playsinline preload="auto" width="1920" height="1080" poster="'+datei+'-poster.jpg'+q+'" src="'+datei+'.mp4'+q+'"><track kind="subtitles" srclang="de" label="Deutsch" src="untertitel'+k+'-de.vtt'+q+'"><track kind="subtitles" srclang="en" label="English" src="untertitel'+k+'-en.vtt'+q+'"></video><p class="note erklhilfe" hidden><a href="video.html?v='+wahl+'">'+(en?'Open the video on its own page':'Video auf eigener Seite öffnen')+'</a></p>';
     var x=v=box.querySelector("video"); kap.hidden=wahl==="kurz";
-    var ersatz=false;
-    // Lehnt der Browser die Datei beim Streamen ab, wird sie einmal ganz geladen und dann abgespielt. Klappt auch das nicht: Link und Fehlernummer zeigen.
-    x.addEventListener("error", function(){ if(x!==v) return; var c=x.error?x.error.code:0, h=d.querySelector(".erklhilfe"), i=h&&h.querySelector(".erklnr");
-      if(i) i.textContent=" ("+(en?"error ":"Fehler ")+c+(ersatz?"b":"")+")"; if(ersatz){ hilfe(); return; } ersatz=true;
-      fetch(datei+".mp4"+q).then(function(a){ if(!a.ok) throw 0; return a.blob(); }).then(function(b){ if(x!==v) return; x.src=URL.createObjectURL(new Blob([b],{type:"video/mp4"})); var p=x.play(); if(p&&p.catch) p.catch(function(){}); }).catch(function(){ hilfe(); }); });
-    x.addEventListener("playing", function(){ var h=d.querySelector(".erklhilfe"); if(h && x===v) h.hidden=true; });
+    x.addEventListener("error", function(){ if(x===v) d.querySelector(".erklhilfe").hidden=false; });
     x.addEventListener("loadedmetadata", function(){ if(en && x.textTracks.length>1) x.textTracks[1].mode="showing"; }); }
   d.addEventListener("click", function(e){ var w=e.target.closest("button[data-v]");
-    if(w){ if(w.dataset.v!==wahl){ wahl=w.dataset.v; d.querySelectorAll("button[data-v]").forEach(function(b){ b.classList.toggle("on",b===w); }); lade(); } start(); return; }
+    if(w){ if(handy()){ location.href="video.html?v="+w.dataset.v; return; }
+      if(w.dataset.v!==wahl){ wahl=w.dataset.v; d.querySelectorAll("button[data-v]").forEach(function(b){ b.classList.toggle("on",b===w); }); lade(); } start(); return; }
     var b=e.target.closest("button[data-t]"); if(!b||!v) return; var z=parseFloat(b.dataset.t), x=v;
     if(x.readyState>0) x.currentTime=z; else x.addEventListener("loadedmetadata",function(){ x.currentTime=z; },{once:true});
     start(); });
