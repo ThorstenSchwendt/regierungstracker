@@ -18,7 +18,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=70668fc7">
+<link rel="stylesheet" href="style.css?v=62e2723b">
 </head>
 <body>
 <header class="oben" id="oben"><div class="obeni"><a class="marke" href="index.html" title="Zur Startseite"><img src="favicon.svg" alt="" width="28" height="28"><span>Regierungstracker</span> <span class="oe">Österreich</span></a><nav class="obenav" aria-label="Seiten"><a href="index.html" class="on" aria-current="page">Österreich</a><a href="bundeslaender.html">Bundesländer</a><a href="massnahmen.html">Beschlüsse</a></nav><a class="lupe" id="lupe" href="index.html#suche" aria-label="Suchen" title="Suchen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a></div></header>
@@ -50,7 +50,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js?v=aa961a2f"></script>
-<script src="common.js?v=d6b62a79"></script>
+<script src="common.js?v=e20ce783"></script>
 <script src="suche.js?v=37fafb3d"></script>
 <script src="sicht.js?v=ad091ce2"></script>
 <script>
@@ -455,7 +455,7 @@ else {
           return {gn:gn,p:l.filter(function(x){ return r1(x.avg)<r1(l[ix].avg); }).length+1,n:l.length,avg:l[ix].avg,k:l[ix].n,N:g.N,best:sieger,bavg:best.avg}; }).filter(Boolean);
         if(rows.length<3) return; var gsum=rows.reduce(function(a,r){ return a+r.N*window.sichtGew(r.gn); },0)||1, gtxt=function(g){ var w=window.sichtStufe(g); return w===1 ? "" : w===0 ? " (zählt in deiner Sicht nicht)" : w===2 ? " (in deiner Sicht doppelt)" : " (in deiner Sicht halb)"; };
         var inf=infoIcon("Wie das Gesamtranking, aber nur über die Kennzahlen mit Wertung des jeweiligen Bereichs. Gezeigt werden Länder mit Werten für mindestens 60 % davon.");
-        bhHtml='<details class="avgch"><summary><h4>Österreich nach Bereichen'+inf+'</h4></summary><p class="note">Ähnliche Kennzahlen (zum Beispiel Benzin und Diesel) bilden eine Gruppe und zählen als eine. Je mehr Gruppen ein Bereich hat, desto mehr Gewicht hat er im Ranking. Sollen alle Bereiche gleich zählen, geht das oben über den Umschalter.</p><ul class="avgl">'+rows.map(function(r){ var c=r.p<=Math.ceil(r.n/3)?"good":(r.p>r.n-Math.ceil(r.n/3)?"bad":"");
+        bhHtml='<details class="avgch"><summary><h4>Österreich nach Bereichen'+inf+'</h4></summary><p class="note">Ähnliche Kennzahlen (zum Beispiel Benzin und Diesel) bilden eine Gruppe und zählen als eine. Je mehr Gruppen ein Bereich hat, desto mehr Gewicht hat er im Ranking. Sollen alle Bereiche gleich zählen, geht das oben über den Umschalter.</p><p class="note bgleg">Farbe der Platzzahl: <span class="good">grün</span> = oberes Drittel der Länder, <span class="bad">rot</span> = unteres Drittel.</p><ul class="avgl">'+rows.map(function(r){ var c=r.p<=Math.ceil(r.n/3)?"good":(r.p>r.n-Math.ceil(r.n/3)?"bad":"");
           return '<li class="bgk" data-bg="'+r.gn+'" role="button" tabindex="0" aria-expanded="false" title="Kennzahlen dieses Bereichs auf- und zuklappen"><span class="p '+c+'">'+r.p+'</span><span class="n">'+r.gn+'</span><b>Ø '+f(r.avg)+'</b><small>Platz '+r.p+' von '+r.n+' Ländern · '+cnt(r.gn)+'<br><span class="gw">Gewicht im Ranking: '+Math.round(r.N*window.sichtGew(r.gn)/gsum*100)+' %'+gtxt(r.gn)+'</span>'+'<br><span class="gs">🏆 Gruppensieger: '+r.best+' (Ø '+f(r.bavg)+')</span></small></li>'; }).join("")+'</ul></details>'; })();
       var dk=document.createElement("details"); dk.className="sust avgr zuk"; dk.id="durchschnittsranking"; window.AVGPLATZ={platz:atPl, n:L.length, k:N}; (function(){ var q=Object.keys(P).filter(function(k){ return P[k].n>=10; }).map(function(k){ return {code:k,a:P[k].a/P[k].w,b:P[k].b/P[k].w}; }), at=q.filter(function(x){ return x.code==="AT"; })[0]; if(at&&q.length>=20){ window.AVGPLATZ.vgl={n:q.length, k:P.AT.n, heute:q.filter(function(x){ return r1(x.a)<r1(at.a); }).length+1, start:q.filter(function(x){ return r1(x.b)<r1(at.b); }).length+1};
         q.forEach(function(e){ var lx=L.filter(function(y){ return y.code===e.code; })[0]; if(lx){ lx.pHeute=q.filter(function(x){ return r1(x.a)<r1(e.a); }).length+1; lx.pStart=q.filter(function(x){ return r1(x.b)<r1(e.b); }).length+1; } }); } })();
@@ -834,23 +834,7 @@ else {
   })();
 })();
 </script>
-<script>
-// Zurück-Navigation: wieder an die Stelle springen, an der man die Seite verlassen hat
-(function(){
-  try{ history.scrollRestoration="manual"; }catch(e){}
-  var K="idxScrollY", save=function(){ try{ sessionStorage.setItem(K, String(window.pageYOffset||document.documentElement.scrollTop||0)); }catch(e){} };
-  window.addEventListener("pagehide", save);
-  document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("a")) save(); }, true);
-  var nv=(performance.getEntriesByType("navigation")[0]||{}).type, y=0;
-  try{ y=parseInt(sessionStorage.getItem(K)||"0",10)||0; }catch(e){}
-  if(nv!=="back_forward" || !y) return;
-  var n=0, t=setInterval(function(){
-    n++; var maxY=document.documentElement.scrollHeight-window.innerHeight;
-    if(maxY>=y-2 || n>40){ window.scrollTo(0,Math.min(y,Math.max(0,maxY))); if(maxY>=y-2 || n>40) clearInterval(t); }
-  },100);
-  window.addEventListener("load", function(){ setTimeout(function(){ window.scrollTo(0,y); },50); });
-})();
-</script>
+<script src="zustand.js?v=e0d15147"></script>
 <script>
 // Immer sichtbarer „Zuklappen“-Knopf am unteren Rand aufgeklappter langer Abschnitte (Stärken/Schwächen, Durchschnittsranking)
 (function(){

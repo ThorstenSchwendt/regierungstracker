@@ -297,8 +297,8 @@ svg{width:100%;height:auto;display:block}
 .n.vgl{cursor:help}
 
 /* ===== Modernisierung: ruhiger Stil, eine Symbolfarbe, Hero-Karte ===== */
-:root{--ic:#3a5fc8;--bg:#f2f4f9;--line:#dde2ee;--eu:#3a5fc8;--at:#101828}
-@media (prefers-color-scheme:dark){:root{--ic:#93acff;--bg:#0b1222;--card:#141d36;--line:#27345a;--eu:#93acff;--at:#fff}}
+:root{--ic:#3a5fc8;--bg:#f2f4f9;--line:#dde2ee;--eu:#3a5fc8;--at:#c8334a}
+@media (prefers-color-scheme:dark){:root{--ic:#93acff;--bg:#0b1222;--card:#141d36;--line:#27345a;--eu:#93acff;--at:#ff7b8d}}
 .ic,.fbtn svg{color:var(--ic)}
 .info{color:var(--ic);border-color:var(--ic);opacity:.85}
 .info:hover,.info:focus{opacity:1;color:var(--ic);border-color:var(--ic)}
@@ -1273,3 +1273,4 @@ html{--kh:52px;scroll-padding-top:64px}
 @media(max-width:700px){.oben.sucht .marke,.oben.sucht .langsw{display:none}.ksuche{position:static;margin-left:0;max-width:none}.kstreffer{top:100%;max-height:calc(100dvh - 52px);border-radius:0;border-left:0;border-right:0}}
 /* Auswahlfelder: eigener Pfeil mit Abstand zum Rand, überall gleich (auch bei Feldern mit eigenem Stil im HTML) */
 select{-webkit-appearance:none!important;appearance:none!important;padding-right:38px!important;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%237484ad' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 15px center!important;background-size:12px 12px!important}
+.bgleg{margin-top:-4px}.bgleg .good{color:var(--good);font-weight:700}.bgleg .bad{color:var(--bad);font-weight:700}

@@ -249,7 +249,8 @@ function startPlatz(i){ var s=i.seitStart; return (i.typ==="neutral" && !(i.rang
   }
   try {
     document.addEventListener("visibilitychange", function(){ if(document.hidden){ weg = Date.now(); } else if(weg && Date.now()-weg > 5*60*1000){ pruefe(true); } });
-    window.addEventListener("pageshow", function(e){ if(e.persisted) pruefe(true); });
+    var seit = 0; window.addEventListener("pagehide", function(){ seit = Date.now(); });
+    window.addEventListener("pageshow", function(e){ if(e.persisted && Date.now()-seit > 5*60*1000) pruefe(true); }); // kurz zurück: nicht neu laden
     setInterval(function(){ if(!document.hidden) pruefe(false); }, 15*60*1000);
   } catch(e){}
 })();
@@ -541,3 +542,6 @@ window.seoSetzen = function(o){
     if(o.daten){ var s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(o.daten); kopf.appendChild(s); }
   }catch(e){}
 };
+
+// Link „← Überblick“ / „← Bundesländer“: zurück zu genau der Ansicht, die man verlassen hat (siehe zustand.js)
+document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("a.back"); if(a) try{ sessionStorage.setItem("zurueck", String(Date.now())); }catch(x){} });

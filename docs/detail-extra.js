@@ -3,6 +3,8 @@
   if(!window.ind || !document.getElementById("app")) return;
   var app = document.getElementById("app"), i = window.ind;
   var istProfi = !i.art; // alle Standard-Kennzahlen; Sonderseiten (Rating, nur Österreich, Verläufe …) bleiben wie sie sind
+  // Umriss von Malta und Gozo (Natural Earth 1:10 Mio., gemeinfrei), vergrößert und an der richtigen Stelle
+  var MALTA = "M237.7,368.7L238.3,369.8L238.5,371.1L238.2,371.9L237.7,371.6L236.9,372.3L236.8,372.8L236.8,373.5L236,373.2L235.8,373.1L234.4,372.9L232.1,372.3L230.2,371.2L229.4,370L229.3,369.8L228.6,369.4L228.6,369.1L228.6,367.5L228.3,365.5L228.2,364.7L227.7,364.2L228.2,363.6L228.8,363.2L229.4,363.1L230.1,363L230.1,363.4L229.8,363.5L229.4,363.6L228.8,364.2L232.3,364.5L233.1,364.8L234.5,366.1L235.8,366.6L236.1,367L236.1,367.5L236.1,368L236.4,368.1L237.7,368.7ZM224.8,358.5L225.9,358.9L227.4,359.8L228.2,360.8L227.7,361.2L226.9,361.2L225.6,361.8L225,362L224,361.9L223.2,361.6L222.3,361.2L221.7,360.8L221.8,360.2L221.7,359.6L221.5,359.1L222.1,358.9L224.8,358.5Z";
   var KLEIN = { MT:1, LU:1, CY:1 };
   function lerp(a,b,t){ return Math.round(a+(b-a)*t); }
   function mix(c1,c2,t){ return "rgb("+lerp(c1[0],c2[0],t)+","+lerp(c1[1],c2[1],t)+","+lerp(c1[2],c2[2],t)+")"; }
@@ -22,10 +24,10 @@
     Object.keys(K.eu).forEach(function(c){
       var x = by[c], col = x ? farbe(n>1 ? (x.rank-1)/(n-1) : 0, neutral) : "var(--line)";
       var st = KLEIN[c] && c!=="MT" && x ? ' stroke="'+col+'" stroke-width="3"' : '';
-      var d0 = c==="MT" ? "M226.2,366a4,4 0 1,0 8,0a4,4 0 1,0 -8,0Z" : K.eu[c]; // Malta wäre im Maßstab der Karte unsichtbar, deshalb ein Punkt
+      var d0 = c==="MT" ? MALTA : K.eu[c]; // Malta wäre im Maßstab der Karte unsichtbar, deshalb vergrößert
       paths += '<path class="ek" data-c="'+c+'" d="'+d0+'" fill="'+col+'"'+st+(x?' tabindex="0" role="button" aria-label="'+esc(x.name+": Platz "+x.rank+", "+fw(x.value))+'"':'')+'/>';
     });
-    var h = '<div class="card ekarte"><h2>Europakarte'+(typeof infoIcon==="function"?infoIcon('Jedes EU-Land ist nach seinem Platz bei dieser Kennzahl eingefärbt'+(neutral?' (ohne Wertung: dunkler = höherer Platz in der Reihenfolge, nicht „besser“)':' (grün = vorne, rot = hinten)')+'. Ein Tipp auf ein Land zeigt Platz und Wert. Länder außerhalb der EU sind grau.'):'')+'</h2>'
+    var h = '<div class="card ekarte"><h2>Europakarte'+(typeof infoIcon==="function"?infoIcon('Jedes EU-Land ist nach seinem Platz bei dieser Kennzahl eingefärbt'+(neutral?' (ohne Wertung: dunkler = höherer Platz in der Reihenfolge, nicht „besser“)':' (grün = vorne, rot = hinten)')+'. Ein Tipp auf ein Land zeigt Platz und Wert. Länder außerhalb der EU sind grau. Malta ist zur besseren Sichtbarkeit vergrößert.'):'')+'</h2>'
       + '<svg viewBox="0 0 '+K.W+' '+K.H+'" role="group" aria-label="Europakarte mit den EU-Ländern nach Platz" class="eusvg"><g class="ekr">'+rest+'</g><g>'+paths+'</g></svg>'
       + '<div class="ekl"><span>Platz 1</span><i style="background:linear-gradient(90deg,'+farbe(0,neutral)+','+(neutral?'':farbe(.5,neutral)+',')+farbe(1,neutral)+')"></i><span>Platz '+n+'</span></div>'
       + (function(){ var a=L.slice().sort(function(x,y){ return x.rank-y.rank; }), f=a[0], l=a[a.length-1];

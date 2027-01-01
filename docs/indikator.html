@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=70668fc7">
+<link rel="stylesheet" href="style.css?v=62e2723b">
 </head>
 <body>
 <header class="oben" id="oben"><div class="obeni"><a class="marke" href="index.html" title="Zur Startseite"><img src="favicon.svg" alt="" width="28" height="28"><span>Regierungstracker</span> <span class="oe">Österreich</span></a><nav class="obenav" aria-label="Seiten"><a href="index.html" class="on">Österreich</a><a href="bundeslaender.html">Bundesländer</a><a href="massnahmen.html">Beschlüsse</a></nav><a class="lupe" id="lupe" href="index.html#suche" aria-label="Suchen" title="Suchen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a></div></header>
@@ -31,7 +31,7 @@
 <script src="eu-karte.js"></script>
 <script src="i18n.js?v=aa961a2f"></script>
 <script src="suche.js?v=37fafb3d" defer></script>
-<script src="common.js?v=d6b62a79"></script>
+<script src="common.js?v=e20ce783"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -263,7 +263,7 @@ function detailInsolvenz(i){
      + '</div>';
   h += seitAmtKarte(i);
   h += '<div class="card"><h2>Insolvenzen der letzten '+i.anzahlJahre+' Jahre'+infoIcon('Eröffnet: Das Vermögen deckt mindestens die Verfahrenskosten. Nicht eröffnet: Es deckt nicht einmal diese. 2020 und 2021 waren es wegen staatlicher Hilfen deutlich weniger. Die hohen Verbindlichkeiten 2023 und 2024 stammen vor allem von einzelnen Großinsolvenzen.')+'</h2><div class="chartwrap" id="iwrap">'+insolvenzChart(i)+'<div class="tip r" id="itip" style="display:none"></div></div>'
-     + '<p class="note"><span style="color:var(--ic)">■</span> eröffnete Verfahren &nbsp; <span style="color:var(--bar)">■</span> nicht eröffnet (mangels Vermögen). Mit der Maus oder dem Finger über einen Balken fahren zeigt die Werte.</p>'
+     + '<p class="note"><span style="color:var(--at)">■</span> eröffnete Verfahren &nbsp; <span style="color:var(--bar)">■</span> nicht eröffnet (mangels Vermögen). Mit der Maus oder dem Finger über einen Balken fahren zeigt die Werte.</p>'
      + '</div>';
   h += '<div class="card"><h2>Passiva der insolventen Unternehmen'+infoIcon('Passiva sind die Schulden, die insolvente Unternehmen zum Zeitpunkt der Insolvenz hatten, also offene Rechnungen, Kredite und andere Verbindlichkeiten. Einzelne Großinsolvenzen können den Wert stark nach oben treiben, auch wenn es insgesamt nicht mehr Fälle gibt.')+'</h2>'+passivaChart(i)+'<p class="note">Milliarden Euro pro Jahr. Mit dem Finger oder der Maus über einen Balken fahren zeigt den Wert.</p></div>';
   h += '<div class="card"><details><summary><strong>Alle Zahlen als Tabelle</strong></summary><table class="rt"><thead><tr><th>Jahr</th><th>Gesamt</th><th>Eröffnet</th><th>Nicht eröffnet</th><th>Passiva (Mrd. €)</th><th>Dienstnehmer</th></tr></thead><tbody>'
@@ -318,7 +318,7 @@ function detailVerlauf(i){
   var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Parteienförderung pro Jahr in Millionen Euro" style="width:100%;height:auto">';
   for(var v=0; v<=top; v+=50){ o+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+v+'</text>'; }
   J.forEach(function(y,k){ var x=pl+k*bw+bw*0.2, w=bw*0.6, he=(H-pt-pb)*y.gesamt/top;
-    o+='<g><title>'+y.jahr+': '+f(y.gesamt)+' Mio. €</title><rect x="'+x.toFixed(1)+'" y="'+(Y(0)-he).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+he.toFixed(1)+'" fill="var(--ic)"/>'
+    o+='<g><title>'+y.jahr+': '+f(y.gesamt)+' Mio. €</title><rect x="'+x.toFixed(1)+'" y="'+(Y(0)-he).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+he.toFixed(1)+'" fill="var(--at)"/>'
       +'<text x="'+(x+w/2).toFixed(1)+'" y="'+(Y(y.gesamt)-4).toFixed(1)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+f(y.gesamt)+'</text>'
       +'<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+y.jahr+'</text></g>'; });
   h += '<div class="card"><h2>Förderung der letzten '+J.length+' Jahre</h2>'+o+'</svg><p class="note">Millionen Euro pro Jahr, Bund und Länder zusammen.</p></div>';
@@ -335,7 +335,7 @@ function passivaChart(i){
   for(var v=0; v<=top; v+=2){ o+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+v+'</text>'; }
   J.forEach(function(y,k){
     var x=pl+k*bw+bw*0.12, w=bw*0.76, he=(H-pt-pb)*y.passivaMrd/top;
-    o+='<g><title>'+y.jahr+': '+y.passivaMrd.toLocaleString("de-DE",{minimumFractionDigits:1})+' Mrd. €</title><rect x="'+x.toFixed(1)+'" y="'+(Y(0)-he).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+he.toFixed(1)+'" fill="var(--ic)"/></g>';
+    o+='<g><title>'+y.jahr+': '+y.passivaMrd.toLocaleString("de-DE",{minimumFractionDigits:1})+' Mrd. €</title><rect x="'+x.toFixed(1)+'" y="'+(Y(0)-he).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+he.toFixed(1)+'" fill="var(--at)"/></g>';
     if(k%2===0) o+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle" font-size="10" fill="var(--mut)">'+y.jahr+'</text>';
   });
   return o+'</svg>';
@@ -346,7 +346,7 @@ function insolvenzChart(i){
   for(var v=0; v<=top; v+=1000){ out += '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+zahl(v)+'</text>'; }
   J.forEach(function(y,k){
     var x = pl + k*bw + bw*0.12, w = bw*0.76, he = (H-pt-pb)*y.eroeffnet/top, hn = (H-pt-pb)*y.nichtEroeffnet/top, kr = i.krisen[y.jahr];
-    out += '<g data-k="'+k+'"><rect x="'+x.toFixed(1)+'" y="'+(Y(0)-he).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+he.toFixed(1)+'" fill="var(--ic)"/>'
+    out += '<g data-k="'+k+'"><rect x="'+x.toFixed(1)+'" y="'+(Y(0)-he).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+he.toFixed(1)+'" fill="var(--at)"/>'
         + '<rect x="'+x.toFixed(1)+'" y="'+(Y(0)-he-hn).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hn.toFixed(1)+'" fill="var(--bar)"/></g>';
     if(k%2===0 || kr) out += '<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle" font-size="10" fill="var(--mut)">'+y.jahr+'</text>';
     if(kr && (!i.krisen[J[k-1] && J[k-1].jahr] )) out += '<text x="'+(x+w/2).toFixed(1)+'" y="'+(Y(y.gesamt)-6).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">'+kr+'</text>';
@@ -585,6 +585,6 @@ function bindChart(){
   setze(); new MutationObserver(setze).observe(document.getElementById("app"),{childList:true,subtree:true});
 })();
 </script>
-<script src="detail-extra.js"></script>
+<script src="detail-extra.js?v=84913952"></script>
 </body>
 </html>
