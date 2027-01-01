@@ -20,7 +20,7 @@
     // Handy: Kopfzeile verschwindet beim Runterscrollen und kommt beim Hochscrollen zurück. Am PC bleibt sie immer stehen (CSS).
     var k = document.getElementById("oben"), H = document.documentElement, y0 = window.scrollY, weg = false;
     if(k) window.addEventListener("scroll", function(){ var y = Math.max(0, window.scrollY), d = y - y0; if(Math.abs(d) < 8 && y > 60) return; y0 = y;
-      var w = y > 60 && d > 0 && !k.contains(document.activeElement); if(w !== weg){ weg = w; H.classList.toggle("kopfweg", w); } }, {passive:true});
+      var w = y > 60 && d > 0 && !k.contains(document.activeElement) && !k.classList.contains("sucht"); if(w !== weg){ weg = w; H.classList.toggle("kopfweg", w); } }, {passive:true});
   };
   if(document.getElementById("oben")) bauSchalter(); else document.addEventListener("DOMContentLoaded", bauSchalter);
   if(L !== "en") return;
