@@ -530,7 +530,7 @@ window.startRichtung = function(i){
 
 /* Suchmaschinen- und Teilen-Angaben für Seiten, deren Inhalt erst im Browser entsteht (Kennzahl-, Bundesland- und Landesseiten).
    Setzt Canonical-Link, Beschreibung, Open-Graph-Angaben und optional strukturierte Daten (Dataset). Die Seite bleibt bis zum Start auf „noindex“. */
-window.SEITE_URL = "https://thorusmaximus.github.io/oesterreich-eu-vergleich/";
+window.SEITE_URL = "https://thorstenschwendt.github.io/oesterreich-eu-vergleich/";
 window.seoSetzen = function(o){
   try{
     var kopf = document.head, url = window.SEITE_URL + o.pfad;

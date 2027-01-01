@@ -1,6 +1,6 @@
 // Erzeugt docs/sitemap.xml aus daten.json und bl-daten.json (Aufruf: node sitemap.js). Läuft im Workflow nach update.js.
 const fs = require("fs");
-const BASIS = process.env.SEITE_URL || "https://thorusmaximus.github.io/oesterreich-eu-vergleich/";
+const BASIS = process.env.SEITE_URL || "https://thorstenschwendt.github.io/oesterreich-eu-vergleich/";
 const d = JSON.parse(fs.readFileSync("docs/daten.json", "utf8"));
 let bl = null; try { bl = JSON.parse(fs.readFileSync("docs/bl-daten.json", "utf8")); } catch (e) {}
 const stand = d.aktualisiert;
