@@ -139,7 +139,8 @@ window.blGesamtNeu = function(B, erg){
       var R = i.reihe, ia = R.jahre.indexOf(String(basis)), ib = R.jahre.length-1, a = (R.laender[l.code]||[])[ia], b = (R.laender[l.code]||[])[ib];
       if(ia<0 || a==null || b==null || +R.jahre[ib]-basis < minJahre) return;
       bis = Math.max(bis||0, +R.jahre[ib]);
-      var dd = b-a, sw = i.relativ ? Math.abs(a)*0.03 : i.schwelle, up = dd>sw, down = dd<-sw;
+      if(i.regel==="real") for(var yy=+basis+1; yy<=+R.jahre[ib]; yy++) b /= 1+((B.inflation||{})[yy]||0)/100; // Schulden ohne Teuerung
+      var dd = b-a, sw = i.relativ || i.regel==="real" ? Math.abs(a)*0.03 : i.schwelle, up = dd>sw, down = dd<-sw;
       eintr.push({id:i.id, name:i.name, u:(!up && !down) ? "unverändert" : (up===(i.typ==="hoch")) ? "besser" : "schlechter"}); });
     var gs2 = {};
     eintr.forEach(function(e){ var g = einheitVon(e.id), u = e.u, name = e.name;
