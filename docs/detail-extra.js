@@ -38,9 +38,10 @@
   }
   function wire(card){
     var info = card.querySelector(".ekinfo"), by = {}; i.laender.forEach(function(x){ by[x.code]=x; });
-    // Konturen hervorgehobener Länder liegen als eigene Ebene über allen Flächen, sonst überdecken die hellen Ränder der Nachbarn sie
+    // Schraffur hervorgehobener Länder (sehr kleine bekommen stattdessen eine Kontur, dort wäre sie nicht zu erkennen) liegt als eigene Ebene über allen Flächen, sonst überdecken die hellen Ränder der Nachbarn sie
     var svg = card.querySelector(".eusvg"), ebene = document.createElementNS("http://www.w3.org/2000/svg","g"), rand = []; ebene.setAttribute("class","ekum"); svg.appendChild(ebene);
-    function umriss(l){ ebene.textContent = ""; l.forEach(function(e,k){ if(l.indexOf(e)!==k) return; var q = document.createElementNS("http://www.w3.org/2000/svg","path"); q.setAttribute("d", e.getAttribute("d")); ebene.appendChild(q); }); }
+    ebene.insertAdjacentHTML("beforebegin", '<defs><pattern id="ekschr" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(45)"><rect width="1.5" height="4.5" fill="#16203a"/></pattern></defs>');
+    function umriss(l){ ebene.textContent = ""; l.forEach(function(e,k){ if(l.indexOf(e)!==k) return; var q = document.createElementNS("http://www.w3.org/2000/svg","path"); q.setAttribute("d", e.getAttribute("d")); ebene.appendChild(q); var bb = e.getBBox(); if(Math.max(bb.width,bb.height) < 18) q.setAttribute("class","klein"); }); }
     function zeige(c, start){ var x = by[c]; card.querySelectorAll(".ek.sel").forEach(function(e){ e.classList.remove("sel"); }); var el = card.querySelector('.ek[data-c="'+c+'"]'); if(el && !start){ el.classList.add("sel"); umriss([el].concat(rand)); } info.innerHTML = x ? '<b>'+esc(x.name)+'</b>: Platz '+x.rank+' von '+i.laender.length+', Wert '+fw(x.value)+(window.einhAT&&einhAT(i)?' '+einhAT(i):'') : ''; }
     card.querySelectorAll(".ek").forEach(function(e){ var c=e.getAttribute("data-c"); e.addEventListener("click",function(){ zeige(c); }); e.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); zeige(c); } }); });
     zeige("AT", true); // Text zu Österreich, ohne Umrandung
