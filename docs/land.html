@@ -16,7 +16,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=67d3e5d6">
+<link rel="stylesheet" href="style.css?v=d49f37bb">
 </head>
 <body>
 <header class="oben" id="oben"><div class="obeni"><a class="marke" href="index.html" title="Zur Startseite"><img src="favicon.svg" alt="" width="28" height="28"><span>Regierungstracker</span> <span class="oe">Österreich</span></a><nav class="obenav" aria-label="Seiten"><a href="index.html">Österreich</a><a href="bundeslaender.html" class="on">Bundesländer</a><a href="massnahmen.html">Beschlüsse</a></nav><a class="lupe" id="lupe" href="index.html#suche" aria-label="Suchen" title="Suchen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a></div></header>
@@ -30,7 +30,7 @@
 <script src="i18n.js?v=aa961a2f"></script>
 <script src="suche.js?v=37fafb3d" defer></script>
 <script src="common.js?v=1d3ca9c0"></script>
-<script src="bl-common.js?v=97bfb326"></script>
+<script src="bl-common.js?v=ee1317fb"></script>
 <script src="bl-karte-mini.js?v=4d91ad88"></script>
 <script src="land-info.js"></script>
 <script>
@@ -45,7 +45,7 @@ function seite(){
   var gb = B.bilanz.filter(function(b){ return b.code===code; })[0];
   h += '<div class="card"><h2>Landesregierung</h2><p class="regl"><b>'+r.chef+'</b> ('+r.partei+')</p><div class="regk">'+r.koalition.map(pille).join(" ")+'</div>'
     + '<p class="note">Im Amt seit: '+r.seit+(r.vorher ? '. Davor ('+r.vorher.zeit+'): '+r.vorher.koalition.map(pille).join(" ")+(r.vorher.hinweis?' <small>('+r.vorher.hinweis+')</small>':'') : '')+'. Letzte Landtagswahl '+r.wahl+', nächste '+r.naechsteWahl+'.'+(r.hinweis?' '+r.hinweis+'.':'')+'</p>'
-    + (gb ? '<p class="note">Gesamtbild: Platz '+gb.platz+' von '+B.laender.length+' (Ø Platz '+gb.durchschnittsrang.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+' über alle Kennzahlen mit Wertung).</p>' : '')+'</div>';
+    + (gb ? '<p class="note">Gesamtbild: Platz '+gleichZeichen(B.bilanz,'platz',gb.platz)+gb.platz+' von '+B.laender.length+' (Ø Platz '+gb.durchschnittsrang.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+' über alle Kennzahlen mit Wertung).</p>' : '')+'</div>';
   var km = window.blKarteGesamt ? blKarteGesamt(code) : null; if(km) h += km;
   // Stärken und Schwächen: oberste bzw. unterste 3 Plätze unter den Ländern, nur Kennzahlen mit Wertung
   var st=[], sw=[], n=B.laender.length, k=3;

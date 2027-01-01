@@ -17,7 +17,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=67d3e5d6">
+<link rel="stylesheet" href="style.css?v=d49f37bb">
 </head>
 <body>
 <header class="oben" id="oben"><div class="obeni"><a class="marke" href="index.html" title="Zur Startseite"><img src="favicon.svg" alt="" width="28" height="28"><span>Regierungstracker</span> <span class="oe">Österreich</span></a><nav class="obenav" aria-label="Seiten"><a href="index.html">Österreich</a><a href="bundeslaender.html" class="on" aria-current="page">Bundesländer</a><a href="massnahmen.html">Beschlüsse</a></nav><a class="lupe" id="lupe" href="index.html#suche" aria-label="Suchen" title="Suchen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a></div></header>
@@ -37,8 +37,8 @@
 <script src="i18n.js?v=aa961a2f"></script>
 <script src="common.js?v=1d3ca9c0"></script>
 <script src="suche.js?v=37fafb3d"></script>
-<script src="bl-common.js?v=97bfb326"></script>
-<script src="bl-karte-ui.js?v=15dfbeef"></script>
+<script src="bl-common.js?v=ee1317fb"></script>
+<script src="bl-karte-ui.js?v=ff3ea1f5"></script>
 <script>
 // Ganze Landesregierungs-Kachel öffnet die Detailseite (außer Parteien, ⓘ und Links)
 document.addEventListener("click",function(e){ var z=e.target.closest(".regz"); if(!z||e.target.closest("a,button,.info,.ppi,.pt,.popover")) return; var l=z.querySelector("a[href^='land.html']"); if(l) location.href=l.getAttribute("href"); });
@@ -56,7 +56,7 @@ function kopfBL(){
   // Höhe der Wappen = Platz im Gesamtbild (oben Platz 1, unten der letzte; gleicher Platz = gleiche Höhe), Reihenfolge von West nach Ost. Folgt der gewählten Ansicht und „Meine Sicht“
   (function(){ var pl = {}, max = 1; (B.bilanz||[]).forEach(function(b){ pl[b.code] = b.platz; max = Math.max(max, b.platz); }); var K = {Vbg:"AT34",T:"AT33",Sbg:"AT32",Ktn:"AT21",Stmk:"AT22","OÖ":"AT31","NÖ":"AT12",W:"AT13",Bgld:"AT11"}, ok = 0;
     var neu = art.replace(/<path d="M(\d+) (\d+)V[\d.]+" ([^>]*)\/><text x="\d+" y="[\d.]+"([^>]*)>([^<]+)<\/text><g transform="translate\((\d+) \d+\) scale\(\.6\)">/g, function(m, x, boden, st, tst, name, tx){ var q = pl[K[name]]; if(q==null) return m; ok++; var y = max>1 ? 32 + (q-1)/(max-1)*34 : 49, ende = Math.max(+boden, y+40);
-      return '<path d="M'+x+' '+ende+'V'+(y+37.5).toFixed(1)+'" '+st+'/><text x="'+x+'" y="'+(y+35).toFixed(1)+'"'+tst+'>'+q+'. '+name+'</text><g transform="translate('+tx+' '+y.toFixed(1)+') scale(.6)">'; });
+      return '<path d="M'+x+' '+ende+'V'+(y+37.5).toFixed(1)+'" '+st+'/><text x="'+x+'" y="'+(y+35).toFixed(1)+'"'+tst+'>'+((B.bilanz||[]).filter(function(b){ return b.platz===q; }).length>1?'=':'')+q+'. '+name+'</text><g transform="translate('+tx+' '+y.toFixed(1)+') scale(.6)">'; });
     if(ok===9) art = neu.replace(/(<g clip-path="url\(#blsh\)") opacity="\.9"/g,'$1').replace('</svg></div>','<text x="13" y="110" font-size="7.5" style="fill:#c5d0f0;stroke:none">Höhe = Platz im Gesamtbild</text></svg></div>'); })();
   if(new URLSearchParams(location.search).get("bg")==="weg") art = artW;
   return '<section class="hero blhero">'+art+'<p class="frage">Wie stehen die Bundesländer da?</p><p class="sub">Wer liegt vorne, wer holt auf, wer fällt zurück? Platz im Vergleich und Entwicklung in fünf Jahren.</p>'+ansicht()+'</section>'; }
@@ -84,7 +84,7 @@ function gesamt(){
   h += '<div class="gz gzh gzh2" aria-hidden="true"><span></span><span class="note gzo">Ø-Platz</span><span class="note gzp">Platz</span><span class="note gzk">Kennzahlen</span></div>';
   h += B.bilanz.filter(function(b,ix){ return AUF.ges || ix===0; }).map(function(b){ var l = B.laender.filter(function(x){return x.code===b.code})[0];
     var key = "gesamt|"+b.code, klick = !!b.besserListe, offen = klick && SA_OFFEN===key;
-    var z = '<div class="gz'+(klick?" sg":"")+(hl===b.code?" at":"")+'"'+(klick?' data-sa="'+key+'" tabindex="0" role="button" aria-expanded="'+offen+'"':'')+'><span><b>'+b.platz+'.</b> '+pokal(b.platz)+b.name+'</span><span class="note">Ø '+b.durchschnittsrang.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+'</span><span class="note gzpl'+(b.platzVor!=null&&b.platzVor!==b.platz?(b.platzVor>b.platz?' up':' dn'):'')+'">'+(b.platzVor!=null?(b.platzVor===b.platz?'±0':(b.platzVor>b.platz?'▲ ':'▼ ')+Math.abs(b.platzVor-b.platz)):'')+'</span><span class="gzc"><span class="good">'+b.besser+' ↑</span> <span class="bad">'+b.schlechter+' ↓</span></span></div>';
+    var z = '<div class="gz'+(klick?" sg":"")+(hl===b.code?" at":"")+'"'+(klick?' data-sa="'+key+'" tabindex="0" role="button" aria-expanded="'+offen+'"':'')+'><span><b>'+gleichZeichen(B.bilanz,'platz',b.platz)+b.platz+'.</b> '+pokal(b.platz)+b.name+'</span><span class="note">Ø '+b.durchschnittsrang.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+'</span><span class="note gzpl'+(b.platzVor!=null&&b.platzVor!==b.platz?(b.platzVor>b.platz?' up':' dn'):'')+'">'+(b.platzVor!=null?(b.platzVor===b.platz?'±0':(b.platzVor>b.platz?'▲ ':'▼ ')+Math.abs(b.platzVor-b.platz)):'')+'</span><span class="gzc"><span class="good">'+b.besser+' ↑</span> <span class="bad">'+b.schlechter+' ↓</span></span></div>';
     if(offen){ var lk = function(l,t){ return l.length ? l.map(function(i){ return kmLink(i,t); }).join(", ") : "keine"; };
       z += '<p class="note sad"><b>Letzte fünf Jahre, '+b.n+' Kennzahlen ('+b.unveraendert+' unverändert).</b><br><b>Verbessert:</b> '+lk(b.besserListe,"gut")+'<br><b>Verschlechtert:</b> '+lk(b.schlechterListe,"schlecht")+'</p>'; }
     return z;

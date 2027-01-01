@@ -35,7 +35,7 @@ function karte(i, kopf, tabs){
   t += i.laender.map(function(x){
     var tx = vgl(x);
     var pf = x.richtung ? '<span class="ta '+urteilCls(x.urteil)+inf(tx)+'" title="'+(x.urteil?trendWort(x.urteil):"")+'">'+pfeil(x.richtung)+'</span>' : '<span class="ta"></span>';
-    return '<div class="row'+(hl===x.code?" at":"")+'"'+st+'><span>'+x.rang+'. '+x.name+(x.zus?'<small class="note zs">'+x.zus+'</small>':'')+'</span>'+bar(x.wert)+'<span class="n'+inf(tx)+'">'+fw(i,x.wert)+'</span>'+pf+'</div>';
+    return '<div class="row'+(hl===x.code?" at":"")+'"'+st+'><span>'+gleichZeichen(i.laender,'rang',x.rang)+x.rang+'. '+x.name+(x.zus?'<small class="note zs">'+x.zus+'</small>':'')+'</span>'+bar(x.wert)+'<span class="n'+inf(tx)+'">'+fw(i,x.wert)+'</span>'+pf+'</div>';
   }).join("");
   if(i.staedte && i.staedte.length){
     t += '<p class="note stadthead">Zum Vergleich, nicht im Ranking (Städte bzw. Stadtregionen):</p>' + i.staedte.map(function(x){
