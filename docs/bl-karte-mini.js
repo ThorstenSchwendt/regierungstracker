@@ -11,10 +11,10 @@
     var reihe=B.laender.slice().sort(function(x,y){ return (x.code===hl)-(y.code===hl); }); // ausgewähltes Land zuletzt: Rand liegt oben
     reihe.forEach(function(l){ var f=farben[l.code]||{c:GRAU,t:"keine Daten"};
       s+='<path d="'+K.pfade[l.code]+'" data-c="'+l.code+'" class="kmp'+(hl===l.code?' sel':'')+'" fill="'+f.c+'" tabindex="0" role="button" aria-label="'+l.name+': '+f.t+'"></path>'; });
+    s+='<path class="kmum" d="'+(hl&&K.pfade[hl]?window.blUmriss(hl):"")+'"/>'; // Kontur des hervorgehobenen Landes liegt über allen Flächen
     B.laender.forEach(function(l){ var m=LABEL[l.code]||K.mitte[l.code], f=farben[l.code]||{}, hell=f.l!=null && f.l<0.55;
       s+='<text x="'+m[0]+'" y="'+(m[1]+4)+'" class="kmt" text-anchor="middle"'+(hell?' style="fill:#1a202c;stroke:rgba(255,255,255,.85)"':'')+'>'+l.kurz+'</text>'; });
     s+='</svg>';
-    // der ausgewählte Rahmen soll oben liegen: Pfad des hervorgehobenen Landes nochmals anhängen ist nicht nötig, .sel hat dickeren Rand
     return s;
   }
   function karte(titel, info, farben, hl, legende, kopfzeile, fussZeile){
@@ -27,8 +27,8 @@
   function verdrahten(farben){
     var k=document.getElementById("blmk"); if(!k) return;
     var sel=function(code){ var f=farben[code]; if(!f) return;
-      var t1=k.querySelector("text");
-      [].forEach.call(k.querySelectorAll(".kmp"),function(p){ var on=p.getAttribute("data-c")===code; p.classList.toggle("sel",on); if(on && t1) t1.parentNode.insertBefore(p,t1); });
+      [].forEach.call(k.querySelectorAll(".kmp"),function(p){ var on=p.getAttribute("data-c")===code; p.classList.toggle("sel",on); });
+      var um=k.querySelector(".kmum"); if(um) um.setAttribute("d", window.blUmriss(code));
       document.getElementById("blmk-sel").innerHTML=f.text; };
     k.addEventListener("click",function(e){ var p=e.target.closest&&e.target.closest(".kmp"); if(p) sel(p.getAttribute("data-c")); });
     k.addEventListener("keydown",function(e){ if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("kmp")){ e.preventDefault(); sel(e.target.getAttribute("data-c")); } });
