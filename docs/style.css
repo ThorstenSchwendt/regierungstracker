@@ -1275,3 +1275,9 @@ select{-webkit-appearance:none!important;appearance:none!important;padding-right
 .bgleg{margin-top:-4px}.bgleg .good{color:var(--good);font-weight:700}.bgleg .bad{color:var(--bad);font-weight:700}
 .rank small,.tile .r small,.btile .r small{letter-spacing:0}
 @media(max-width:600px){.rank small.lang{display:inline-block;font-size:1.05rem;line-height:1.25;vertical-align:.1em;margin-left:4px}.rank small.lang span{display:block}}
+/* Auswahl-Chips: steht einer allein in der Zeile, ist er nur so lang wie sein Text */
+.umsch.umsch.umsch.umsch:has(>:nth-child(3))>:nth-child(3):last-child,.umsch.umsch.umsch.umsch[data-l="1"]:has(>:nth-child(3))>:nth-child(1){justify-self:start;width:auto;padding-left:16px;padding-right:16px}
+.umsch.umsch.umsch.umsch[data-l="1"]:has(>:nth-child(3))>:nth-child(3):last-child{justify-self:stretch;padding-left:6px;padding-right:6px}
+.tile .r small.lang{display:inline-block;line-height:1.2;vertical-align:-.1em}.tile .r small.lang span{display:block}
+@media(max-width:430px){.kw .umsch.umsch.umsch.umsch>button{padding-left:2px;padding-right:2px}.kw .umsch.umsch.umsch.umsch:has(>:nth-child(3))>:nth-child(3):last-child,.umsch.umsch.umsch.umsch[data-l="1"]:has(>:nth-child(3))>:nth-child(1){padding-left:14px;padding-right:14px}.kw .umsch.umsch.umsch.umsch[data-l="1"]:has(>:nth-child(3))>:nth-child(3):last-child{padding-left:2px;padding-right:2px}}
+.btile .umsch.umsch.umsch.umsch button{hyphens:manual;-webkit-hyphens:manual}@media(max-width:430px){html[lang=en] .kw .umsch.umsch.umsch.umsch.umsch>button{font-size:.6rem}}

@@ -185,7 +185,7 @@ function teilPille(i){
 // Zusammengeführte Kacheln: mehrere Kennzahlen in einer Kachel, mit Umschalter (erster = Standardansicht)
 var PAARE = [
   { ids: ["ungedeckterBedarf","wartezeitVerzicht"], titel: "Verzicht auf Arztbesuch", labels: ["Gesamt","Wartezeit"], suche: "verzicht arztbesuch arzt wartezeit warteliste gesundheit untersuchung" },
-  { ids: ["einkommen","durchschnittseinkommen","kaufkraft"], titel: "Einkommen", labels: ["Median","Durchschnitt","Kaufkraft"], suche: "median durchschnitt einkommen kaufkraft pps" },
+  { ids: ["einkommen","kaufkraft","durchschnittseinkommen"], titel: "Einkommen", labels: ["Median","Kaufkraft","Durchschnitt"], suche: "median durchschnitt einkommen kaufkraft pps" },
   { ids: ["schulden","defizit"], titel: "Staatshaushalt", labels: ["Schulden","Defizit"], suche: "staatshaushalt staatsschulden schuldenstand schulden defizit budgetsaldo budget haushalt" },
   { ids: ["wachstum","industrie"], titel: "Wirtschaftswachstum", labels: ["Gesamt","Industrie"], suche: "wirtschaftswachstum industriewachstum bip industrie" },
   { ids: ["wachstum-pro-kopf","wachstum-privat"], titel: "Wachstum", labels: ["Pro Kopf","Ohne Staat"], suche: "wachstum pro kopf ohne staat privat bip" },
