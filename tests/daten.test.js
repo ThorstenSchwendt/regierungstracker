@@ -8,6 +8,7 @@ const ids = new Set();
 d.indikatoren.forEach(i => {
   ok(!ids.has(i.id), `doppelte id: ${i.id}`); ids.add(i.id);
   const o = i.oesterreich;
+  ok(i.diffEinheit !== "%", `${i.id}: Unterschied zwischen Prozentwerten muss „Prozentpunkte“ heißen`);
   // Ohne Wertung darf nie besser oder schlechter vergeben sein
   if (i.typ === "neutral" && o && o.urteil) ok(!["besser", "schlechter"].includes(o.urteil), `${i.id}: ohne Wertung, aber urteil = ${o.urteil}`);
   if (i.typ === "neutral" && i.seitStart && i.seitStart.urteil && i.art !== "nurAT") ok(!["besser", "schlechter"].includes(i.seitStart.urteil), `${i.id}: ohne Wertung, aber Urteil seit Start = ${i.seitStart.urteil}`);
