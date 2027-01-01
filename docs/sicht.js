@@ -276,7 +276,7 @@ window.sichtInit = function(){
       box.hidden = false; [btn,btn2].forEach(function(x){ if(x){ x.setAttribute("aria-expanded","true"); x.classList.add("on"); } }); render();
       if(!sp.neu) box.querySelectorAll("details").forEach(function(d){ d.open = sp.o.indexOf(dkey(d))>=0; }); }
       if("scrollRestoration" in history) history.scrollRestoration = "manual";
-      [0,150,400,900,1600].forEach(function(ms){ setTimeout(function(){ if(sp.neu && !sp.zu){ var bd = document.getElementById("sichtband"); window.scrollTo(0, Math.max(0, box.getBoundingClientRect().top + window.scrollY - (bd ? bd.offsetHeight : 0) - 8)); } else window.scrollTo(0, sp.y); }, ms); });
+      [0,150,400,900,1600].forEach(function(ms){ setTimeout(function(){ if(sp.neu && !sp.zu){ var bd = document.getElementById("sichtband"); window.scrollTo(0, Math.max(0, box.getBoundingClientRect().top + window.scrollY - (bd ? bd.offsetHeight : 0) - ((document.getElementById("oben")||{}).offsetHeight||0) - 8)); } else window.scrollTo(0, sp.y); }, ms); });
     }
   }catch(err){}
 };

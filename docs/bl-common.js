@@ -155,7 +155,7 @@ window.blGesamtNeu = function(B, erg){
   window.SICHT_BL_N = 0; window.SICHT_BL_X = 0; if(!window.sichtGlobalBLAn()) return;
   var pauseBand = function(){ var mk = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.className = "pause"; b.setAttribute("role","status");
     b.innerHTML = '<span class="bk"><b>Standardansicht</b><span class="bl">: Du siehst gerade die Standardwertung. Deine „Meine Sicht“ ist gespeichert und nur für diesen Besuch ausgeblendet.</span></span><span class="bb"><button type="button" id="sichtbandan">Meine Sicht wieder anzeigen</button> <button type="button" id="sichtbandzu" aria-expanded="true">Einklappen ▴</button></span>';
-    document.body.insertBefore(b, document.body.firstChild);
+    document.body.insertBefore(b, document.querySelector("main") || document.body.firstChild); // unter der Kopfzeile
     var zq = document.getElementById("sichtbandzu"), zu = function(z){ b.classList.toggle("zu", z); zq.textContent = z ? "Mehr anzeigen ▾" : "Einklappen ▴"; zq.setAttribute("aria-expanded", String(!z)); try{ sessionStorage.setItem("sichtbandZu", z ? "1" : ""); }catch(e){} };
     zq.onclick = function(){ zu(!b.classList.contains("zu")); }; try{ if(sessionStorage.getItem("sichtbandZu")==="1") zu(true); }catch(e){}
     document.getElementById("sichtbandan").onclick = function(){ try{ sessionStorage.removeItem("sichtPause"); }catch(e){} location.reload(); }; };
@@ -171,7 +171,7 @@ window.blGesamtNeu = function(B, erg){
   var band = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.setAttribute("role","status");
     var tn = []; if(window.SICHT_BL_N) tn.push(window.SICHT_BL_N+' Kennzahl'+(window.SICHT_BL_N===1?'':'en')+' gewertet'); if(window.SICHT_BL_X) tn.push(window.SICHT_BL_X+' ausgeschlossen');
     b.innerHTML = '<span class="bk"><b>Meine Sicht ist aktiv</b> ('+tn.join(', ')+')<span class="bl">: Plätze, Gesamtbild und Entwicklung seit Antritt enthalten deine eigene Wertung und weichen von der Standardwertung ab. Die Städte-Tabelle bleibt Standard.</span></span><span class="bb"><button type="button" id="sichtbandpause">Standardansicht zeigen</button> <button type="button" id="sichtbandaus">Ausschalten</button> <button type="button" id="sichtbandzu" aria-expanded="true">Einklappen ▴</button></span>';
-    document.body.insertBefore(b, document.body.firstChild);
+    document.body.insertBefore(b, document.querySelector("main") || document.body.firstChild); // unter der Kopfzeile
     var zu = function(z){ b.classList.toggle("zu", z); var q = document.getElementById("sichtbandzu"); if(q){ q.textContent = z ? "Mehr anzeigen ▾" : "Einklappen ▴"; q.setAttribute("aria-expanded", String(!z)); } try{ sessionStorage.setItem("sichtbandZu", z ? "1" : ""); }catch(e){} };
     var zq = document.getElementById("sichtbandzu"); zq.onclick = function(){ zu(!b.classList.contains("zu")); }; try{ if(sessionStorage.getItem("sichtbandZu")==="1") zu(true); }catch(e){}
     document.getElementById("sichtbandpause").onclick = function(){ try{ sessionStorage.setItem("sichtPause","1"); }catch(e){} location.reload(); };

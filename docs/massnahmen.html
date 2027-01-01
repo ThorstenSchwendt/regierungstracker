@@ -17,24 +17,24 @@
 <meta property="og:description" content="Beschlüsse und Vorhaben der Bundesregierung im Überblick.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=b3b7b316">
+<link rel="stylesheet" href="style.css?v=9ea54262">
 </head>
 <body>
+<header class="oben" id="oben"><div class="obeni"><a class="marke" href="index.html" title="Zur Startseite"><img src="favicon.svg" alt="" width="28" height="28"><span>Regierungstracker</span> <span class="oe">Österreich</span></a><nav class="obenav" aria-label="Seiten"><a href="index.html">Österreich</a><a href="bundeslaender.html">Bundesländer</a><a href="massnahmen.html" class="on" aria-current="page">Beschlüsse</a></nav><a class="lupe" id="lupe" href="index.html#suche" aria-label="Suchen" title="Suchen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a></div></header>
 <main class="breit">
-<div class="band" aria-hidden="true"></div>
-<header class="kopf">
-<div class="tit"><h1><a class="home" href="index.html" aria-label="Zur Startseite"><img class="logo" src="favicon.svg" alt="" width="34" height="34"> Regierungstracker Österreich</a></h1>
+<div class="kopf">
+<div class="tit"><h1 class="nurvor">Regierungstracker Österreich</h1>
 <p class="claim">Österreich im EU-Vergleich: Platz unter 27 Ländern und Entwicklung seit dem Amtsantritt.</p></div>
 <div class="tabs seiten seg" role="tablist"><a role="tab" aria-selected="false" href="index.html">Österreich</a><a role="tab" aria-selected="false" href="bundeslaender.html">Bundesländer</a><a role="tab" aria-selected="true" class="on" href="massnahmen.html">Beschlüsse</a></div>
-</header>
+</div>
 <div id="app"><p>Lade Daten …</p></div>
 </main>
 <script src="daten.js"></script>
 <script src="beschluesse.js"></script>
 <script src="kurztitel.js"></script>
 <script src="verknuepfung.js"></script>
-<script src="i18n.js"></script>
-<script src="common.js?v=23c418e5"></script>
+<script src="i18n.js?v=41f45193"></script>
+<script src="common.js?v=35139f87"></script>
 <script>
 var app=document.getElementById("app");
 // Alle Gesetzesbeschlüsse des Nationalrats seit dem Amtsantritt (3.3.2025), ohne Auswahl und ohne Wertung.
@@ -42,7 +42,7 @@ var app=document.getElementById("app");
 var B=window.BESCHLUESSE, AMT="2025-03-03", SEITE=40;
 var ALLE=B?B.liste.filter(function(b){ return b.d>=AMT; }):[];
 ALLE.forEach(function(b){ b.g=b.p.length<5&&!b.ein&&!b.n; });
-var fT="alle", fK="alle", fS="neu", fQ="", fM=SEITE, fA="";
+var fT="alle", fK="alle", fS="neu", fQ=(new URLSearchParams(location.search).get("q")||"").trim().toLowerCase(), fM=SEITE, fA="";
 var KZ=(new URLSearchParams(location.search).get("k")||""), KZN={}; (window.DATEN?DATEN.indikatoren:[]).forEach(function(i){ KZN[i.id]=i.name; }); if(!KZN[KZ]) KZ="";
 function chips(b){ var v=window.verknuepft(b).filter(function(id){ return KZN[id]; }); return v.length?'<p class="note vk">Berührt die Kennzahl: '+v.map(function(id){ return '<a href="indikator.html?id='+encodeURIComponent(id)+'">'+KZN[id]+'</a>'; }).join(" · ")+(window.verknuepftStichwort?' <span class="stw">(Stichwort im Titel: „'+window.verknuepftStichwort(b).join("“, „").replace(/&/g,"&amp;").replace(/</g,"&lt;")+'“)</span>':"")+'</p>':""; }
 var HAT_SN=ALLE.some(function(b){ return b.sn!=null; });
@@ -96,6 +96,7 @@ function seite(){
   document.getElementById("kk").onclick=function(e){ var b=e.target.closest("button"); if(!b) return; var k=b.getAttribute("data-k"); fK=(fK===k?"alle":k); fM=SEITE; this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on",x.getAttribute("data-k")===fK); }); liste(); };
   if(HAT_SN) document.getElementById("so").onchange=function(){ fS=this.value; fM=SEITE; liste(); };
   if(document.getElementById("fa")) document.getElementById("fa").onchange=function(){ fA=this.value; fM=SEITE; liste(); };
+  document.getElementById("sq").value=fQ;
   document.getElementById("sq").oninput=function(){ fQ=this.value.trim().toLowerCase(); fM=SEITE; liste(); };
   document.getElementById("mehr").onclick=function(){ fM+=SEITE; liste(); };
   liste();
