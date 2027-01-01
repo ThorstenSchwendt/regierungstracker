@@ -1284,3 +1284,8 @@ select{-webkit-appearance:none!important;appearance:none!important;padding-right
 .eh{font-size:.72em;font-weight:500;color:var(--mut)}.tve{text-align:right;max-width:220px;font-size:.95rem;line-height:1.2}.btile .pl .eh{font-size:.68em}
 .note>b .eh{font-size:.92em}
 .gz .tie{display:inline-block;width:.68em;margin:0 0 0 -.68em}
+/* Parlament: deckende Farben, damit nichts durch Sockel und Säulen scheint */
+.hero>.heroart.blart.parl{opacity:1;-webkit-mask-image:none;mask-image:none}
+.blart.parl path{fill:#324a86;stroke:#7586b8}
+.blart.parl .fd rect{opacity:1}
+@media(prefers-color-scheme:dark){.blart.parl path{fill:#25355f;stroke:#61719f}}
