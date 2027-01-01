@@ -17,7 +17,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=fdfe9641">
+<link rel="stylesheet" href="style.css?v=67d3e5d6">
 </head>
 <body>
 <header class="oben" id="oben"><div class="obeni"><a class="marke" href="index.html" title="Zur Startseite"><img src="favicon.svg" alt="" width="28" height="28"><span>Regierungstracker</span> <span class="oe">Österreich</span></a><nav class="obenav" aria-label="Seiten"><a href="index.html">Österreich</a><a href="bundeslaender.html" class="on" aria-current="page">Bundesländer</a><a href="massnahmen.html">Beschlüsse</a></nav><a class="lupe" id="lupe" href="index.html#suche" aria-label="Suchen" title="Suchen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a></div></header>
@@ -32,13 +32,13 @@
 </main>
 <script src="bl-daten.js"></script>
 <script src="sicht-bl.js?v=1494af9c"></script>
-<script src="bl-karte.js?v=b38f9e9a"></script>
+<script src="bl-karte.js?v=49823aed"></script>
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js?v=aa961a2f"></script>
-<script src="common.js?v=0b6c297c"></script>
+<script src="common.js?v=1d3ca9c0"></script>
 <script src="suche.js?v=37fafb3d"></script>
 <script src="bl-common.js?v=97bfb326"></script>
-<script src="bl-karte-ui.js?v=bdf0a605"></script>
+<script src="bl-karte-ui.js?v=15dfbeef"></script>
 <script>
 // Ganze Landesregierungs-Kachel öffnet die Detailseite (außer Parteien, ⓘ und Links)
 document.addEventListener("click",function(e){ var z=e.target.closest(".regz"); if(!z||e.target.closest("a,button,.info,.ppi,.pt,.popover")) return; var l=z.querySelector("a[href^='land.html']"); if(l) location.href=l.getAttribute("href"); });
@@ -127,10 +127,10 @@ function tile(i, kopf, tabs){
   var L = i.laender, x = hl ? L.filter(function(z){return z.code===hl;})[0] : null, a = L[0], z = L[L.length-1];
   var t = '<div class="card tile btile" id="f-'+i.id+'"><div class="t">'+(kopf||i.name)+'</div>'+wertStern(i, true)+(tabs?tabs+'<p class="note nm"><b>'+i.name+'</b></p>':'');
   if(x){ var fk = i.typ==='neutral' ? '' : x.rang===1 ? ' pg' : (x.rang===i.anzahl ? ' ps' : '');
-    t += '<div class="r'+fk+'">Platz '+x.rang+' <small>von '+i.anzahl+'</small></div><p class="note">'+x.name+' <b>('+fw(i,x.wert)+')</b></p>';
+    t += '<div class="r'+fk+'">Platz '+x.rang+' <small>von '+i.anzahl+'</small></div><p class="note">'+x.name+' <b>('+fw(i,x.wert)+ehHtml(einhBL(i))+')</b></p>';
     if(x.urteil) t += '<p class="trend '+urteilCls(x.urteil)+'"><b>'+pfeil(x.richtung)+' '+trendWort(x.urteil)+'</b> <span class="note">(seit '+(i.vorPeriode||'?')+')</span></p>';
     else if(x.richtung) t += '<p class="trend"><b>'+pfeil(x.richtung)+'</b> <span class="note">seit '+(i.vorPeriode||'?')+'</span></p>'; }
-  else { var g = i.typ==='neutral' ? '' : ' pg', s = i.typ==='neutral' ? '' : ' ps'; t += '<p class="pl'+g+'"><b>Platz 1</b> <span class="ln">'+a.name+'</span><br><b>('+fw(i,a.wert)+')</b></p><p class="pl'+s+'"><b>Platz '+z.rang+'</b> <span class="ln">'+z.name+'</span><br><b>('+fw(i,z.wert)+')</b></p>'; }
+  else { var g = i.typ==='neutral' ? '' : ' pg', s = i.typ==='neutral' ? '' : ' ps'; t += '<p class="pl'+g+'"><b>Platz 1</b> <span class="ln">'+a.name+'</span><br><b>('+fw(i,a.wert)+ehHtml(einhBL(i))+')</b></p><p class="pl'+s+'"><b>Platz '+z.rang+'</b> <span class="ln">'+z.name+'</span><br><b>('+fw(i,z.wert)+ehHtml(einhBL(i))+')</b></p>'; }
   t += '<p class="note">Stand: '+periode(i.periode)+(i.typ==="neutral"?', ohne Wertung':'')+'</p>';
   return t + '<div class="zfoot"><span class="zbg">'+zstBadgeL(i)+(istNeuK(i)?'<span class="zst-b z-neu">Neu</span>':'')+'</span>'+'<a class="more" href="bundesland.html?id='+encodeURIComponent(i.id)+(hl?'&hl='+hl:'')+'">Details →</a>'+'</div></div>';
 }

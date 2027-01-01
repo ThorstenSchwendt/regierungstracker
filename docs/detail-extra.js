@@ -41,7 +41,7 @@
     // Konturen hervorgehobener Länder liegen als eigene Ebene über allen Flächen, sonst überdecken die hellen Ränder der Nachbarn sie
     var svg = card.querySelector(".eusvg"), ebene = document.createElementNS("http://www.w3.org/2000/svg","g"), rand = []; ebene.setAttribute("class","ekum"); svg.appendChild(ebene);
     function umriss(l){ ebene.textContent = ""; l.forEach(function(e,k){ if(l.indexOf(e)!==k) return; var q = document.createElementNS("http://www.w3.org/2000/svg","path"); q.setAttribute("d", e.getAttribute("d")); ebene.appendChild(q); }); }
-    function zeige(c, start){ var x = by[c]; card.querySelectorAll(".ek.sel").forEach(function(e){ e.classList.remove("sel"); }); var el = card.querySelector('.ek[data-c="'+c+'"]'); if(el && !start){ el.classList.add("sel"); umriss([el].concat(rand)); } info.innerHTML = x ? '<b>'+esc(x.name)+'</b>: Platz '+x.rank+' von '+i.laender.length+', Wert '+fw(x.value) : ''; }
+    function zeige(c, start){ var x = by[c]; card.querySelectorAll(".ek.sel").forEach(function(e){ e.classList.remove("sel"); }); var el = card.querySelector('.ek[data-c="'+c+'"]'); if(el && !start){ el.classList.add("sel"); umriss([el].concat(rand)); } info.innerHTML = x ? '<b>'+esc(x.name)+'</b>: Platz '+x.rank+' von '+i.laender.length+', Wert '+fw(x.value)+(window.einhAT&&einhAT(i)?' '+einhAT(i):'') : ''; }
     card.querySelectorAll(".ek").forEach(function(e){ var c=e.getAttribute("data-c"); e.addEventListener("click",function(){ zeige(c); }); e.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); zeige(c); } }); });
     zeige("AT", true); // Text zu Österreich, ohne Umrandung
     // Erster und letzter Platz: dezent umrandet

@@ -75,7 +75,7 @@
     var u=i.seitStart&&i.seitStart.urteil, ton=(i.typ && i.typ!=="neutral" && !i.trendNeutral) ? (u==="besser"?"good":u==="schlechter"?"bad":"neu") : "neu";
     setzeEinheit(i); var en=false; try{ en=localStorage.getItem("lang")==="en"; }catch(e){}
     var svgT='<svg class="spk tv" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+(en?"Trend since ":"Verlauf seit ")+v[0].t.slice(0,4)+(en?", dashed line: government took office":", gestrichelte Linie: Amtsantritt")+'">'+(s<n-1?'<line x1="'+x(s)+'" x2="'+x(s)+'" y1="1" y2="'+(H-1)+'" class="spka"/>':'')+(s>0?'<polyline points="'+pts(0,s)+'" class="spkb"/>':'')+(s<n-1?'<polyline points="'+pts(s,n-1)+'" class="spkc '+ton+'"/>':'')+'</svg>';
-    return '<div class="spanne tvb">'+svgT+'<div class="spz tvz"><span>'+v[0].t.slice(0,4)+'</span><b>'+window.f(a.wert)+(window.SUF||"")+'</b></div></div>';
+    return '<div class="spanne tvb">'+svgT+'<div class="spz tvz"><span>'+v[0].t.slice(0,4)+'</span><b>'+window.f(a.wert)+(window.SUF||"")+'</b></div>'+(window.einhAT&&einhAT(i)?'<div class="tve">'+ehHtml(einhAT(i))+'</div>':'')+'</div>';
   }
   // Positionsstreifen: wo Österreich zwischen dem ersten und letzten Land liegt, dazu Erster, Letzter und EU-Schnitt
   function spanne(i){

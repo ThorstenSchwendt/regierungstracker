@@ -4,7 +4,7 @@
     if(neutral) return "hsl("+Math.round(214+6*f)+","+Math.round(14+56*f)+"%,"+Math.round(92-58*f)+"%)";
     return "hsl("+Math.round(140*(1-f))+",58%,"+Math.round(f<0.5 ? 24+44*f : 46-12*(f-0.5))+"%)";
   }
-  var LABEL={AT33:[100,179],AT12:[432,108]}, GRAU="#9aa3b5";
+  var GRAU="#9aa3b5";
   function svg(farben, hl){
     var K=window.BLKARTE, B=window.BL;
     var s='<svg class="kmsvg blmk-svg" viewBox="'+K.viewBox+'" role="group" aria-label="Karte der Bundesländer">';
@@ -12,8 +12,7 @@
     reihe.forEach(function(l){ var f=farben[l.code]||{c:GRAU,t:"keine Daten"};
       s+='<path d="'+K.pfade[l.code]+'" data-c="'+l.code+'" class="kmp'+(hl===l.code?' sel':'')+'" fill="'+f.c+'" tabindex="0" role="button" aria-label="'+l.name+': '+f.t+'"></path>'; });
     s+='<path class="kmum" d="'+(hl&&K.pfade[hl]?window.blUmriss(hl):"")+'"/>'; // Kontur des hervorgehobenen Landes liegt über allen Flächen
-    B.laender.forEach(function(l){ var m=LABEL[l.code]||K.mitte[l.code], f=farben[l.code]||{}, hell=f.l!=null && f.l<0.55;
-      s+='<text x="'+m[0]+'" y="'+(m[1]+4)+'" class="kmt" text-anchor="middle"'+(hell?' style="fill:#1a202c;stroke:rgba(255,255,255,.85)"':'')+'>'+l.kurz+'</text>'; });
+    s+=window.blText(B,function(c){ return (farben[c]||{}).c||GRAU; });
     s+='</svg>';
     return s;
   }
@@ -43,7 +42,7 @@
     i.laender.forEach(function(x){ var f;
       if(neutral){ var kl=vs.filter(function(v){ return v<x.wert; }).length, gl=vs.filter(function(v){ return v<=x.wert; }).length; f=vs.length>1 ? ((kl+gl-1)/2)/(vs.length-1) : 0; }
       else f=i.anzahl>1 ? (x.rang-1)/(i.anzahl-1) : 0;
-      var t="Platz "+x.rang+" von "+i.anzahl+": "+fw(i,x.wert);
+      var t="Platz "+x.rang+" von "+i.anzahl+": "+fw(i,x.wert)+(einhBL(i)?" "+einhBL(i):"");
       farben[x.code]={c:hsl(f,neutral), l:f, t:t, text:'<b>'+x.name+'</b>: '+t}; });
     var a=i.laender[0], z=i.laender[i.laender.length-1];
     var fuss='Platz 1: <b>'+a.name+'</b> '+fw(i,a.wert)+' · Letzter: <b>'+z.name+'</b> '+fw(i,z.wert);
