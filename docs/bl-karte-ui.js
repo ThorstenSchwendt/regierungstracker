@@ -69,6 +69,7 @@ function kmSvg() {
   var K = window.BLKARTE, s = '<svg class="kmsvg" viewBox="' + K.viewBox + '" role="group" aria-label="Karte der Bundesländer">';
   B.laender.forEach(function (l) { var f = kmHolen(l.code);
     s += '<path d="' + K.pfade[l.code] + '" data-c="' + l.code + '" class="kmp' + (KM.sel === l.code ? ' sel' : '') + '" fill="' + f.c + '" tabindex="0" role="button" aria-label="' + l.name + ': ' + f.t + '"><title>' + l.name + ': ' + f.t + '</title></path>'; });
+  if (KM.sel && K.pfade[KM.sel]) s += '<path class="kmum" d="' + K.pfade[KM.sel] + '"/>'; // Kontur über den Rändern der Nachbarn
   B.laender.forEach(function (l) { var m = (KM_LABEL[l.code] || K.mitte[l.code]), fl = kmHolen(l.code), hell = fl.l != null && fl.l < 0.55;
     s += '<text x="' + m[0] + '" y="' + (m[1] + 4) + '" class="kmt" text-anchor="middle"' + (hell ? ' style="fill:#1a202c;stroke:rgba(255,255,255,.85)"' : '') + '>' + l.kurz + '</text>'; });
   s += '<text x="199" y="213" text-anchor="middle" class="kmsn">Osttirol</text>';

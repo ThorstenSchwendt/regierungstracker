@@ -38,12 +38,16 @@
   }
   function wire(card){
     var info = card.querySelector(".ekinfo"), by = {}; i.laender.forEach(function(x){ by[x.code]=x; });
-    function zeige(c, start){ var x = by[c]; card.querySelectorAll(".ek.sel").forEach(function(e){ e.classList.remove("sel"); }); var el = card.querySelector('.ek[data-c="'+c+'"]'); if(el && !start) el.classList.add("sel"); info.innerHTML = x ? '<b>'+esc(x.name)+'</b>: Platz '+x.rank+' von '+i.laender.length+', Wert '+fw(x.value) : ''; }
+    // Konturen hervorgehobener Länder liegen als eigene Ebene über allen Flächen, sonst überdecken die hellen Ränder der Nachbarn sie
+    var svg = card.querySelector(".eusvg"), ebene = document.createElementNS("http://www.w3.org/2000/svg","g"), rand = []; ebene.setAttribute("class","ekum"); svg.appendChild(ebene);
+    function umriss(l){ ebene.textContent = ""; l.forEach(function(e,k){ if(l.indexOf(e)!==k) return; var q = document.createElementNS("http://www.w3.org/2000/svg","path"); q.setAttribute("d", e.getAttribute("d")); ebene.appendChild(q); }); }
+    function zeige(c, start){ var x = by[c]; card.querySelectorAll(".ek.sel").forEach(function(e){ e.classList.remove("sel"); }); var el = card.querySelector('.ek[data-c="'+c+'"]'); if(el && !start){ el.classList.add("sel"); umriss([el].concat(rand)); } info.innerHTML = x ? '<b>'+esc(x.name)+'</b>: Platz '+x.rank+' von '+i.laender.length+', Wert '+fw(x.value) : ''; }
     card.querySelectorAll(".ek").forEach(function(e){ var c=e.getAttribute("data-c"); e.addEventListener("click",function(){ zeige(c); }); e.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); zeige(c); } }); });
     zeige("AT", true); // Text zu Österreich, ohne Umrandung
     // Erster und letzter Platz: dezent umrandet
     var srt = i.laender.slice().sort(function(x,y){ return x.rank-y.rank; });
-    [srt[0], srt[srt.length-1]].forEach(function(m){ var el = card.querySelector('.ek[data-c="'+m.code+'"]'); if(el){ el.classList.add("ekr1"); el.parentNode.appendChild(el); } });
+    [srt[0], srt[srt.length-1]].forEach(function(m){ var el = card.querySelector('.ek[data-c="'+m.code+'"]'); if(el) rand.push(el); });
+    umriss(rand);
   }
   var busy = false;
   var obs = new MutationObserver(function(){ lauf(); });

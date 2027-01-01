@@ -863,7 +863,6 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .ekarte .eusvg{width:100%;height:auto;display:block;margin:6px 0 4px}
 .ekarte .ekr path{fill:var(--line);opacity:.55;stroke:var(--card);stroke-width:.5}
 .ekarte .ek{stroke:var(--card);stroke-width:.7;cursor:pointer;outline:none;transition:opacity .15s}
-.ekarte .ek.sel{stroke:var(--ink);stroke-width:2.2}
 .ekarte .ek:focus-visible{stroke:var(--ink);stroke-width:2.2}
 @media(hover:hover){.ekarte .ek:hover{opacity:.82}}
 .ekarte .ekl{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--mut);margin:2px 0 6px}.ekarte .ekl i{flex:1;height:8px;border-radius:5px}
@@ -887,7 +886,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .gruppe>.gh .gi{margin-right:10px}
 
 /* Erster und letzter Platz: dezente Umrandung wie bei Österreich */
-.ekarte .ek.ekr1{stroke:var(--ink);stroke-width:1.5}
+.ekum{pointer-events:none}.ekum path{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}.kmum{pointer-events:none;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
 .ekarte .ekfl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;margin:2px 0 6px}
 .ekarte .ekfl .eus{color:var(--mut)}.ekarte .ekfl .eus b{color:var(--ink)}
 /* Suche auffälliger: Lupe, kräftiger Rand, leichter Schein */
@@ -1274,3 +1273,5 @@ html{--kh:52px;scroll-padding-top:64px}
 /* Auswahlfelder: eigener Pfeil mit Abstand zum Rand, überall gleich (auch bei Feldern mit eigenem Stil im HTML) */
 select{-webkit-appearance:none!important;appearance:none!important;padding-right:38px!important;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%237484ad' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 15px center!important;background-size:12px 12px!important}
 .bgleg{margin-top:-4px}.bgleg .good{color:var(--good);font-weight:700}.bgleg .bad{color:var(--bad);font-weight:700}
+.rank small,.tile .r small,.btile .r small{letter-spacing:0}
+@media(max-width:600px){.rank small.lang{display:inline-block;font-size:1.05rem;line-height:1.25;vertical-align:.1em;margin-left:4px}.rank small.lang span{display:block}}
