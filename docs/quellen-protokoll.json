@@ -1,6 +1,6 @@
 {
- "abgerufen": "2026-12-28T15:35:46.149Z",
- "aktualisiert": "2026-12-28",
+ "abgerufen": "2027-01-01T21:05:14.876Z",
+ "aktualisiert": "2027-01-01",
  "anzahlTabellen": 120,
  "tabellen": [
   {
@@ -847,7 +847,7 @@
    "code": "api.worldbank.org",
    "quelle": "sonstige",
    "anfragen": 3,
-   "fehler": 1,
+   "fehler": 0,
    "eurostatAktualisiert": null
   },
   {
@@ -865,12 +865,5 @@
    "eurostatAktualisiert": null
   }
  ],
- "fehler": [
-  {
-   "id": "mitsprache",
-   "name": "Mitsprache und Medienfreiheit",
-   "fehler": "Weltbank HTTP 400",
-   "veraltet": true
-  }
- ]
+ "fehler": []
 }

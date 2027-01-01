@@ -17,5 +17,14 @@ d.indikatoren.forEach(i => {
 const { KARTE } = require("../einfluss.js");
 ids.forEach(id => ok(KARTE[id], `${id}: kein Eintrag in einfluss.js`));
 ok(ids.size > 100, `zu wenige Kennzahlen: ${ids.size}`);
+// Bundesländer: Verläufe enden mit dem angezeigten Wert, Vergleich über 1 bis 5 Jahre ist in sich stimmig
+const bl = JSON.parse(fs.readFileSync(__dirname + "/../docs/bl-daten.json", "utf8")), { blVergleich } = require("../docs/bl-vergleich.js");
+bl.indikatoren.forEach(i => { const R = i.reihe; if (!R || R.einheitText) return;
+  ok(R.jahre[R.jahre.length - 1] === String(i.periode), `Bundesländer ${i.id}: Verlauf endet ${R.jahre[R.jahre.length - 1]}, Stand ${i.periode}`);
+  i.laender.forEach(z => { const v = (R.laender[z.code] || []).slice(-1)[0]; ok(v != null && Math.abs(v - z.wert) <= Math.pow(10, -i.dez), `Bundesländer ${i.id} ${z.code}: Verlauf ${v}, Wert ${z.wert}`);
+    const k = R.jahre.indexOf(String(i.vorPeriode)); if (k >= 0 && z.wertVor != null && R.laender[z.code][k] != null) ok(Math.abs(R.laender[z.code][k] - z.wertVor) <= Math.pow(10, -i.dez), `Bundesländer ${i.id} ${z.code}: Vorwert ${z.wertVor}, Verlauf ${R.laender[z.code][k]}`); }); });
+for (let n = 1; n <= 5; n++) { const b = JSON.parse(JSON.stringify(bl.bilanz)), v = blVergleich(bl, bl.indikatoren, b, n);
+  ok(v.dabei.length >= 8, `Bundesländer: nur ${v.dabei.length} Kennzahlen im Vergleich über ${n} Jahre`);
+  b.forEach(x => ok(x.besser + x.schlechter + x.unveraendert === x.nVergleich && x.platzVor >= 1 && x.platzJetzt >= 1, `Bundesländer ${x.code}: Vergleich über ${n} Jahre unstimmig`)); }
 if (fehler.length) { console.error("FEHLER:\n- " + fehler.join("\n- ")); process.exit(1); }
 console.log(`OK: ${ids.size} Kennzahlen geprüft`);

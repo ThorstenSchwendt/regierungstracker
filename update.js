@@ -260,7 +260,7 @@ const INDICATORS = [
   { id: "staatsquote", name: "Staatsquote", takt: "jahr", dataset: "gov_10a_main",
     alternativen: [ { dataset: "gov_10a_exp", filter: "unit=PC_GDP&sector=S13&cofog99=TOTAL&na_item=TE" } ],
     filter: "unit=PC_GDP&sector=S13&na_item=TE", // Gesamtausgaben des Staates in % des BIP (gov_10a_main ist aktueller als gov_10a_exp)
-    einheit: "% des BIP: gesamte Staatsausgaben", diffEinheit: "%",
+    einheit: "% des BIP: gesamte Staatsausgaben", diffEinheit: "Prozentpunkte",
     rangText: "Platz 1 = niedrigste Staatsquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)",
     typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, // Trend und Ranking ohne Wertung
     umstritten: true, // Wertung ist politisch umstritten: Hinweis wird angezeigt. typ "neutral" statt "niedrig" schaltet die Wertung ab.
@@ -293,7 +293,7 @@ const INDICATORS = [
   ,{ id: "bevoelkerung", name: "Bevölkerungswachstum", takt: "jahr", dataset: "demo_gind",
     filter: "indic_de=JAN", // Einwohner am 1. Jänner (demo_gind ist aktueller als demo_pjan); daraus wird das Wachstum zum Vorjahr berechnet
     alternativen: [ { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ],
-    wachstum: true, dez: 2, suffix: " %", diffEinheit: "%",
+    wachstum: true, dez: 2, suffix: " %", diffEinheit: "Prozentpunkte",
     einheit: "% Veränderung der Einwohnerzahl (1. Jänner gegenüber 1. Jänner des Vorjahres)", rangText: "Platz 1 = stärkstes Bevölkerungswachstum",
     maxAlter: 26, typ: "neutral", schwelle: 0.15, mock: { base: 5000000, step: 1900000 } }
   ,{ id: "wachstum-pro-kopf", name: "Wachstum pro Kopf", takt: "jahr", dataset: "nama_10_pc",
@@ -362,7 +362,7 @@ const INDICATORS = [
     alternativen: [ { dataset: "prc_hpi_q", filter: "unit=I15_Q&purchase=DW_EXST" } ],
     seitRegierung: true, // gezeigt wird die Preisänderung seit dem Amtsantritt der Regierung (Basis: Quartal des Amtsantritts = 0 %)
     keinStart: true, // der Platz beim Amtsantritt wäre für alle gleich, deshalb kein Vergleich "seit Amtsantritt"
-    maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "%",
+    maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte",
     einheit: "% Preisänderung von Wohnimmobilien seit dem Quartal des Amtsantritts (Preisindex, ohne Inflationsbereinigung)",
     rangText: "Platz 1 = geringster Preisanstieg seit Amtsantritt",
     typ: "neutral", rangNiedrigZuerst: true, umstritten: true,
@@ -400,7 +400,7 @@ const INDICATORS = [
   ,{ id: "wachstum-privat", name: "Wachstum ohne Staat", takt: "quartal", dataset: "namq_10_gdp",
     filter: "unit=CLV_PCH_SM&s_adj=SCA&na_item=B1GQ", // Platzhalter (im Test), echte Berechnung: berechnePrivat()
     privat: true, // BIP-Wachstum minus Beitrag des Staatskonsums (Anteil am BIP x Wachstum des Staatskonsums)
-    einheit: "%: BIP-Wachstum zum Vorjahresquartal minus Wachstumsbeitrag des Staatskonsums (preis- und saisonbereinigt)", suffix: " %", diffEinheit: "%",
+    einheit: "%: BIP-Wachstum zum Vorjahresquartal minus Wachstumsbeitrag des Staatskonsums (preis- und saisonbereinigt)", suffix: " %", diffEinheit: "Prozentpunkte",
     rangText: "Platz 1 = höchstes Wachstum ohne den Beitrag des Staates", maxAlter: 8,
     umstritten: true,
     hinweis: "Die Rechnung ist eine Näherung: Der Beitrag des Staates wird über die Kosten gemessen (Gehälter und Käufe des Staates), nicht über den Nutzen von Schulen, Spitälern oder Polizei. Staatsinvestitionen sind in den Quartalsdaten nicht getrennt ausgewiesen und fehlen deshalb. Pensionen und andere Sozialleistungen zählen nicht als Staatsausgaben im BIP, sie wirken erst über den Konsum der Empfänger.",
@@ -433,7 +433,7 @@ const INDICATORS = [
   ,{ id: "sicherheitsgefuehl", name: "Wahrgenommene Kriminalität im Wohnumfeld", takt: "jahr", dataset: "sdg_16_20",
     umfrage: "Umfragewert: Wie viele Menschen Kriminalität in ihrer Wohngegend als Problem empfinden. Das muss nicht der tatsächlichen Kriminalität entsprechen.",
     filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC", alternativen: [ { dataset: "sdg_16_20", filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC" } ],
-    maxAlter: 48, rueckblick: 3, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 48, rueckblick: 3, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Bevölkerung, der Kriminalität, Gewalt oder Vandalismus in der Wohngegend meldet (Befragung EU-SILC)", rangText: "Platz 1 = geringster Anteil, der Kriminalität in der Gegend meldet",
     hinweis: "Subjektives Empfinden aus einer Haushaltsbefragung, kein Maß für tatsächliche Straftaten. Das Sicherheitsgefühl hängt auch von Medien, Stadtanteil und Erwartungen ab.",
     typ: "niedrig", schwelle: 1, mock: { base: 12, step: 1 } }
@@ -456,31 +456,31 @@ const INDICATORS = [
     typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.1, schwelleFix: true, mock: { base: 61, step: 0.4 } }
   ,{ id: "pensionsausgaben", name: "Pensionsausgaben", takt: "jahr", dataset: "spr_exp_pens",
     filter: "unit=PC_GDP&spdepb=TOTAL&spdepm=TOTAL", absolut: { hochrechnen: true }, alternativen: [ { dataset: "spr_exp_pens", filter: "unit=PC_GDP&spdepb=TOTAL&spdepm=TOTAL" } ],
-    maxAlter: 36, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 20,
+    maxAlter: 36, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Pensionsausgaben in % des BIP", rangText: "Platz 1 = niedrigste Pensionsausgaben (ohne Wertung, ob höhere oder niedrigere Ausgaben besser sind)",
     hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Niedrigere Ausgaben entlasten den Staatshaushalt, höhere Ausgaben können aber auch höhere Pensionen bedeuten. Die Ausgaben hängen außerdem vom Altersaufbau der Bevölkerung ab, und hohe Ausgaben bedeuten nicht automatisch hohe Pensionen.",
     typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, umstritten: true, schwelleFix: true, schwelle: 0.2, mock: { base: 11, step: 0.4 } }
   ,{ id: "ersatzquote", name: "Pensionshöhe (Ersatzquote)", takt: "jahr", dataset: "ilc_pnp3", faktor: 100,
     filter: "sex=T", alternativen: [ { dataset: "ilc_pnp3", filter: "sex=T&indic_il=AGG_RR" }, { dataset: "ilc_pnp3", filter: "sex=T&unit=PC" } ],
-    maxAlter: 26, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 0, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Pensionen (65 bis 74 Jahre) in % der Einkommen der 50- bis 59-Jährigen", rangText: "Platz 1 = höchste Ersatzquote (ohne Wertung)",
     hinweis: "Eine höhere Ersatzquote bedeutet höhere Pensionen im Verhältnis zum früheren Einkommen, kostet das System aber mehr. Ob höhere Pensionen besser sind, hängt davon ab, wie viel Beitragszahler und Staat dafür aufbringen sollen, deshalb steht die Kennzahl ohne Wertung.",
     typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true, mock: { base: 55, step: 3 } }
   ,{ id: "altersarmut", name: "Armutsgefährdung ab 65", takt: "jahr", dataset: "ilc_li02",
     filter: "statinfo=MED_EI&age=Y_GE65&sex=T&unit=PC&rskpovth=B_60", alternativen: [ { dataset: "ilc_li02", filter: "statinfo=MEAN_EI&age=Y_GE65&sex=T&unit=PC&rskpovth=B_60" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Menschen ab 65 mit weniger als 60 % des mittleren Einkommens", rangText: "Platz 1 = niedrigste Armutsgefährdung ab 65",
     hinweis: "Die Armutsgefährdungsschwelle liegt bei 60 % des mittleren Einkommens im jeweiligen Land. Das misst die Ungleichheit im Land, nicht den absoluten Lebensstandard.",
     typ: "niedrig", schwelle: 0.3, mock: { base: 15, step: 1.2 } }
   ,{ id: "teilzeit", name: "Teilzeitquote", takt: "jahr", dataset: "lfsa_eppgan",
     filter: "sex=T&age=Y20-64&unit=PC&citizen=TOTAL", alternativen: [ { dataset: "lfsa_eppgan", filter: "sex=T&age=Y20-64&unit=PC&citizen=TOTAL" }, { dataset: "lfsa_eppgan", filter: "sex=T&age=Y20-64&citizen=TOTAL" }, { dataset: "lfsi_pt_a", filter: "indic_em=PT_PC_EMP&sex=T&age=Y20-64&unit=PC_EMP" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 24,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 24,
     einheit: "Teilzeitbeschäftigte 20 bis 64 Jahre in % aller Erwerbstätigen dieser Altersgruppe", rangText: "Platz 1 = höchste Teilzeitquote",
     hinweis: "Eine hohe Teilzeitquote kann freiwillig gewählt sein (etwa wegen Kinderbetreuung oder Work-Life-Balance) oder an fehlenden Vollzeitstellen liegen. Die Statistik unterscheidet das nicht.",
     typ: "neutral", trendNeutral: true, schwelle: 0.3, schwelleFix: true, mock: { base: 28, step: 0.6 } }
   ,{ id: "beschaeftigung5564", name: "Beschäftigung der 55- bis 64-Jährigen", takt: "jahr", dataset: "lfsi_emp_a",
     filter: "indic_em=EMP_LFS&sex=T&age=Y55-64&unit=PC_POP", alternativen: [ { dataset: "lfsa_ergan", filter: "sex=T&age=Y55-64&unit=PC" }, { dataset: "lfsa_ergan", filter: "sex=T&age=Y55-64" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Erwerbstätige 55 bis 64 Jahre in % der Bevölkerung dieser Altersgruppe", rangText: "Platz 1 = höchste Beschäftigungsquote Älterer",
     typ: "hoch", schwelle: 0.5, schwelleFix: true, mock: { base: 55, step: 1.5 } }
   ,{ id: "durchschnittsalter", name: "Alter der Bevölkerung", takt: "jahr", dataset: "demo_pjanind",
@@ -547,29 +547,29 @@ const INDICATORS = [
     hinweis: "Gezählt werden echte Neugründungen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. Für „Startups“ im engeren Sinn gibt es keine EU-weit vergleichbare Zahl. Die Jahre bis 2020 stammen aus einer früheren Eurostat-Datenreihe mit leicht anderer Abgrenzung (ohne Holdinggesellschaften), im Verlauf kann es deshalb einen kleinen Sprung geben. Die Daten erscheinen mit etwa zwei Jahren Verzögerung. Viele Gründungen sind nicht automatisch gut: Kleine Firmen scheitern häufiger, und in manchen Ländern gründen Menschen aus Mangel an Angestelltenstellen.",
     mock: { base: 9, step: 0.6 } }
   ,{ id: "alNat", name: "Arbeitslosenquote Inländer", takt: "jahr", dataset: "lfsa_urgan",
-    filter: "sex=T&age=Y20-64&unit=PC&citizen=NAT", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20, typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.3, schwelleFix: true,
+    filter: "sex=T&age=Y20-64&unit=PC&citizen=NAT", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20, typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.3, schwelleFix: true,
     einheit: "Arbeitslose Inländer (Staatsbürger des Landes), 20 bis 64 Jahre, in % der Erwerbspersonen", rangText: "Platz 1 = niedrigste Arbeitslosenquote",
     hinweis: "Aufschlüsselung der Arbeitslosenquote, ohne Wertung, weil sie dort schon enthalten ist. Wertest du sie in „Meine Sicht“ selbst, zählt sie mit den anderen Kennzahlen zum Arbeitsmarkt zusammen als eine (Mittel der Plätze). Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stärker. Sie unterscheiden sich von der Arbeitslosenquote des AMS, weil anders gezählt wird. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
     mock: { base: 5, step: 0.3 } }
   ,{ id: "alEU", name: "Arbeitslosenquote EU-Ausländer", takt: "jahr", dataset: "lfsa_urgan",
-    filter: "sex=T&age=Y20-64&unit=PC&citizen=EU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 12, typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
+    filter: "sex=T&age=Y20-64&unit=PC&citizen=EU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 12, typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
     einheit: "Arbeitslose mit Staatsbürgerschaft eines anderen EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Platz 1 = niedrigste Arbeitslosenquote",
     hinweis: "Aufschlüsselung der Arbeitslosenquote, ohne Wertung, weil sie dort schon enthalten ist. Wertest du sie in „Meine Sicht“ selbst, zählt sie mit den anderen Kennzahlen zum Arbeitsmarkt zusammen als eine (Mittel der Plätze). Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppen unterscheiden sich in Alter, Ausbildung und Branche. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
     mock: { base: 7, step: 0.4 } }
   ,{ id: "alNichtEU", name: "Arbeitslosenquote Nicht-EU-Ausländer", takt: "jahr", dataset: "lfsa_urgan",
-    filter: "sex=T&age=Y20-64&unit=PC&citizen=NEU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 15, typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
+    filter: "sex=T&age=Y20-64&unit=PC&citizen=NEU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 15, typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
     einheit: "Arbeitslose mit Staatsbürgerschaft eines Nicht-EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Platz 1 = niedrigste Arbeitslosenquote",
     hinweis: "Aufschlüsselung der Arbeitslosenquote, ohne Wertung, weil sie dort schon enthalten ist. Wertest du sie in „Meine Sicht“ selbst, zählt sie mit den anderen Kennzahlen zum Arbeitsmarkt zusammen als eine (Mittel der Plätze). Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppe umfasst sehr unterschiedliche Personen, etwa Fachkräfte, Studierende und Schutzsuchende. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
     mock: { base: 11, step: 0.6 } }
   ,{ id: "investitionen", name: "Staatsinvestitionen", takt: "jahr", dataset: "gov_10a_main",
     filter: "unit=PC_GDP&sector=S13&na_item=P51G", absolut: { hochrechnen: true }, // Bruttoanlageinvestitionen des Staates (Straßen, Schienen, Gebäude, Netze, Ausrüstung)
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", typ: "neutral", umstritten: true, schwelle: 0.2, schwelleFix: true,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", typ: "neutral", umstritten: true, schwelle: 0.2, schwelleFix: true,
     einheit: "Bruttoanlageinvestitionen des Staates, % des BIP", rangText: "Platz 1 = höchste Staatsinvestitionen im Verhältnis zur Wirtschaftsleistung (ohne Wertung)",
     hinweis: "Gemessen wird, wie viel der Staat (Bund, Länder, Gemeinden und Sozialversicherung) in Anlagen wie Straßen, Schienen, Schulen und Netze investiert. Ausgegliederte Gesellschaften wie die ÖBB zählen teils nicht zum Staat, deshalb sind Vergleiche zwischen Ländern nur grob. Ob mehr Staatsinvestitionen besser sind, hängt auch von der Finanzierung ab, deshalb steht die Kennzahl ohne Wertung.",
     mock: { base: 3, step: 0.2 } }
   ,{ id: "breitband", name: "Gigabit-Anschluss in Unternehmen", takt: "jahr", dataset: "isoc_ci_it_en2",
     filter: "size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_ISPDF_GE1G&unit=PC_ENT",
-    maxAlter: 30, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 18, typ: "hoch", schwelle: 3, ausblenden2025: false,
+    maxAlter: 30, dez: 0, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 18, typ: "hoch", schwelle: 3, ausblenden2025: false,
     einheit: "Unternehmen (ab 10 Beschäftigten), deren schnellster Festnetz-Anschluss mindestens 1 Gigabit pro Sekunde hat, in %", rangText: "Platz 1 = höchster Anteil an Unternehmen mit Gigabit-Anschluss",
     hinweis: "Die Zahl misst den vertraglich gebuchten Anschluss der Unternehmen, nicht die Netzabdeckung im Land. Ein Unternehmen kann ein Gigabit-Netz vor der Tür haben und trotzdem einen langsameren Tarif buchen.",
     mock: { base: 20, step: 2 } }
@@ -583,7 +583,7 @@ const INDICATORS = [
     mock: { base: 800, step: 70 } }
   ,{ id: "oepnv", name: "Anteil öffentlicher Verkehr (Bahn und Bus)", takt: "jahr", dataset: "tran_hv_psmod",
     filter: "unit=PC&vehicle=TRN_BUS_TOT_AVD",
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20, typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true, ausblenden2025: false,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20, typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true, ausblenden2025: false,
     einheit: "Anteil von Bahn und Bus am Personenverkehr (Pkw, Bus, Bahn), in % der Personenkilometer", rangText: "Platz 1 = höchster Anteil von Bahn und Bus",
     hinweis: "Gezählt wird nur der motorisierte Inlandsverkehr mit Pkw, Bus und Bahn nach Personenkilometern. Fuß- und Radverkehr, Straßenbahn und U-Bahn sind nicht enthalten. Ein höherer Anteil ist nicht überall besser: In dünn besiedelten Ländern ist das Auto oft die einzige Möglichkeit.",
     mock: { base: 20, step: 1.5 } }
@@ -622,103 +622,103 @@ const INDICATORS = [
   ,{ id: "armut", name: "Armutsgefährdung", takt: "jahr", dataset: "ilc_li02",
     filter: "statinfo=MED_EI&age=TOTAL&sex=T&unit=PC&rskpovth=B_60",
     alternativen: [ { dataset: "ilc_li02", filter: "statinfo=MEAN_EI&age=TOTAL&sex=T&unit=PC&rskpovth=B_60" }, { dataset: "ilc_li02", filter: "indic_il=LI_R_MD60&age=TOTAL&sex=T&unit=PC" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Menschen mit weniger als 60 % des mittleren Einkommens (nach Sozialleistungen)", rangText: "Platz 1 = niedrigste Armutsgefährdung",
     hinweis: "Die Armutsgefährdungsschwelle liegt bei 60 % des mittleren Einkommens im jeweiligen Land. Das misst die Ungleichheit im Land, nicht den absoluten Lebensstandard.",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.3, mock: { base: 10, step: 1 } }
   ,{ id: "armutTrotzArbeit", name: "Armutsgefährdung trotz Arbeit", takt: "jahr", dataset: "ilc_iw01",
     filter: "wstatus=EMP&sex=T&age=Y18-64&unit=PC", alternativen: [ { dataset: "ilc_iw01", filter: "wstatus=EMP&sex=T&age=Y_GE18&unit=PC" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Erwerbstätigen von 18 bis 64 Jahren mit weniger als 60 % des mittleren Einkommens (nach Sozialleistungen)", rangText: "Platz 1 = geringster Anteil",
     hinweis: "Die Schwelle liegt bei 60 % des mittleren Einkommens im jeweiligen Land. Als erwerbstätig gilt, wer im Einkommensjahr überwiegend gearbeitet hat. Die Stichprobe ist klein, einzelne Jahre schwanken.",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.5, mock: { base: 8, step: 1 } }
   ,{ id: "heizen", name: "Heizen nicht leistbar", takt: "jahr", dataset: "ilc_mdes01",
     filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC", alternativen: [ { dataset: "sdg_07_60", filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Menschen, die ihre Wohnung aus Geldgründen nicht ausreichend warm halten können (Befragung EU-SILC)", rangText: "Platz 1 = geringster Anteil",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.3, mock: { base: 5, step: 1 } }
   ,{ id: "offeneStellen", name: "Offene Stellen", takt: "quartal", dataset: "jvs_q_r21",
     filter: "nace_r2_1=B-T&sizeclas=TOTAL&s_adj=NSA&indic_em=JVR",
-    maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Offene Stellen in % aller Stellen (besetzt und offen), ohne Landwirtschaft, nicht saisonbereinigt", rangText: "Platz 1 = höchster Anteil",
     typ: "neutral", umstritten: true, schwelle: 0.2, mock: { base: 2, step: 0.3 } }
   ,{ id: "ausgrenzung", name: "Armut oder soziale Ausgrenzung", takt: "jahr", dataset: "ilc_peps01n",
     filter: "age=TOTAL&sex=T&unit=PC", absolut: { art: "personen" },
     alternativen: [ { dataset: "ilc_peps01n", filter: "age=TOTAL&sex=T" }, { dataset: "ilc_peps01", filter: "age=TOTAL&sex=T&unit=PC" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Menschen, die von Armut oder sozialer Ausgrenzung bedroht sind (AROPE)", rangText: "Platz 1 = niedrigster Anteil",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.5, mock: { base: 10, step: 1 } }
   ,{ id: "wohnkosten", name: "Wohnkostenbelastung", takt: "jahr", dataset: "ilc_lvho07a",
     filter: "age=TOTAL&sex=T&unit=PC&rskpovth=TOTAL",
     alternativen: [ { dataset: "ilc_lvho07a", filter: "age=TOTAL&sex=T&rskpovth=TOTAL" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Menschen in Haushalten, die mehr als 40 % ihres Einkommens fürs Wohnen ausgeben", rangText: "Platz 1 = geringste Wohnkostenbelastung",
     hinweis: "Gemessen wird nur, wie viele Menschen mehr als 40 % ihres Einkommens fürs Wohnen ausgeben. Das hängt auch davon ab, ob Menschen Eigentümer oder Mieter sind und wie hoch ihr Einkommen ist.",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.5, mock: { base: 10, step: 1 } }
   ,{ id: "eigentumsquote", name: "Eigentumsquote", takt: "jahr", dataset: "ilc_lvho02",
     filter: "unit=PC&tenure=OWN&hhcomp=TOTAL&rskpovth=TOTAL",
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Bevölkerung, der in der eigenen Wohnung oder im eigenen Haus wohnt", rangText: "Platz 1 = höchste Eigentumsquote (ohne Wertung)",
     hinweis: "Eigentum schafft Vermögen und Sicherheit, ein großer Mietmarkt bietet dagegen mehr Flexibilität. Österreich liegt mit seinem großen Miet- und Genossenschaftssektor weit unten. Die Quote bezieht sich auf Personen, die Befragung der EZB zum Nettovermögen (Haushalte) kommt auf andere Werte.",
     ausblenden2025: true,
     typ: "neutral", umstritten: true, trendNeutral: true, schwelleFix: true, schwelle: 0.5, mock: { base: 70, step: 1 } }
   ,{ id: "vermoegenssteuern", name: "Vermögensbezogene Steuern", takt: "jahr", dataset: "gov_10a_taxag",
     filter: "unit=PC_GDP&sector=S13", summeItems: ["D29A", "D59A", "D91"], // Steuern auf Grund und Gebäude (D29A), laufende Steuern auf Vermögen (D59A) und Kapitalsteuern wie Erbschafts- und Schenkungssteuer (D91)
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "% des BIP: Steuern auf Grund und Gebäude, auf Vermögen sowie Erbschafts- und Schenkungssteuern", rangText: "Platz 1 = höchste Steuern auf Vermögen",
     hinweis: "Gezählt werden Grundsteuern, Steuern auf Vermögen und Kapitalsteuern wie die Erbschafts- und Schenkungssteuer, jeweils als Anteil an der Wirtschaftsleistung (BIP). Ob hohe oder niedrige Vermögenssteuern besser sind, ist Ansichtssache, deshalb gibt es keine Wertung. Österreich erhebt weder Vermögen- noch Erbschaftssteuer und hat eine niedrige Grundsteuer.",
     ausblenden2025: true, typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.1, schwelleFix: true, mock: { base: 1, step: 0.1 } }
   ,{ id: "mieten", name: "Mieten", takt: "monat", dataset: "prc_hicp_minr",
     filter: "unit=RCH_A&coicop18=CP041",
     alternativen: [ { dataset: "prc_hicp_minr", filter: "unit=RCH_A&coicop18=CP0411" }, { dataset: "prc_hicp_manr", filter: "unit=RCH_A&coicop=CP041" } ],
-    maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 24,
+    maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 24,
     einheit: "% Veränderung der tatsächlich gezahlten Mieten zum Vorjahresmonat", rangText: "Platz 1 = geringster Mietanstieg",
     hinweis: "Ohne Wertung, weil die Mieten schon in der Inflation stecken. Gemessen wird die Veränderung der tatsächlich gezahlten Mieten, nicht die Höhe. Regulierte Mieten steigen langsamer, was für Mieter günstig ist, aber das Angebot an Wohnungen einschränken kann. Neuvermietungen werden nicht getrennt gezeigt.",
     typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.5, mock: { base: 2, step: 0.4 } }
   ,{ id: "jugendarbeitslosigkeit", name: "Jugendarbeitslosigkeit", takt: "monat", dataset: "une_rt_m",
     filter: "s_adj=SA&age=Y_LT25&unit=PC_ACT&sex=T",
     alternativen: [ { dataset: "une_rt_m", filter: "s_adj=SA&age=Y_LT25&sex=T&unit=PC_ACT" } ],
-    maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "% der Erwerbspersonen unter 25, saisonbereinigt", rangText: "Platz 1 = niedrigste Jugendarbeitslosigkeit",
     hinweis: "Die Quote misst nur junge Menschen, die arbeiten wollen.",
     typ: "niedrig", schwelle: 0.5, mock: { base: 8, step: 1.5 } }
   ,{ id: "schulabbrecher", name: "Frühe Schulabgänger", takt: "jahr", dataset: "edat_lfse_14",
     filter: "age=Y18-24&sex=T&unit=PC&wstatus=POP", // 18- bis 24-Jährige ohne Abschluss über der Pflichtschule, die nicht mehr in Ausbildung sind
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der 18- bis 24-Jährigen, die höchstens die Pflichtschule abgeschlossen haben und nicht mehr in Aus- oder Weiterbildung sind",
     rangText: "Platz 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.5, schwelleFix: true, mock: { base: 8, step: 0.4 } }
   ,{ id: "sekundarabschluss", name: "Abschluss über der Pflichtschule", takt: "jahr", dataset: "edat_lfse_03",
     filter: "age=Y25-64&sex=T&unit=PC&isced11=ED3-8", // mindestens Sekundarstufe II (Matura, Lehre, Fachschule) oder höher
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der 25- bis 64-Jährigen mit mindestens einem Abschluss der Sekundarstufe II (zum Beispiel Lehre, Matura oder Fachschule) oder höher",
     rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 0.5, schwelleFix: true, mock: { base: 85, step: 0.3 } }
   ,{ id: "hochschulabschluss", name: "Anteil mit Hochschulabschluss", takt: "jahr", dataset: "edat_lfse_03",
     filter: "age=Y25-34&sex=T&unit=PC&isced11=ED5-8",
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der 25- bis 34-Jährigen mit einem tertiären Abschluss (Universität, Fachhochschule, Kolleg, Meister- und Werkmeisterschulen zählen je nach Land mit)",
     rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "neutral", rangNiedrigZuerst: false, umstritten: true, schwelle: 1, schwelleFix: true,
     hinweis: "Ohne Wertung: Ein hoher Akademikeranteil ist nicht automatisch besser. In Österreich übernimmt zum Beispiel die Lehre mit dualer Ausbildung einen großen Teil der Berufsbildung, und Fachkräfte mit Lehre sind sehr gefragt. Gezeigt wird nur, wie der Anteil im EU-Vergleich liegt.",
     mock: { base: 40, step: 0.8 } }
   ,{ id: "ungedeckterBedarf", name: "Verzicht auf Arztbesuch", takt: "jahr", dataset: "hlth_silc_08",
     filter: "unit=PC&quant_inc=TOTAL&reason=TXP_TFAR_WLIST&age=Y_GE16&sex=T", // ungedeckter Bedarf an ärztlicher Untersuchung wegen Kosten, Entfernung oder Wartezeit
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Personen ab 16 Jahren, die auf nötige ärztliche Untersuchungen verzichteten, weil sie zu teuer, zu weit entfernt oder die Wartezeit zu lang war",
     rangText: "Platz 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.3, schwelleFix: true,
     hinweis: "Grundlage ist eine Befragung (EU-SILC), die Angaben beruhen auf der Selbsteinschätzung der Befragten.", mock: { base: 2, step: 0.3 } }
   ,{ id: "wartezeitVerzicht", name: "Verzicht wegen Wartezeit", takt: "jahr", dataset: "hlth_silc_08",
     filter: "unit=PC&quant_inc=TOTAL&reason=WLIST&age=Y_GE16&sex=T", // Verzicht auf nötige ärztliche Untersuchung, Hauptgrund Warteliste
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Personen ab 16 Jahren, die auf nötige ärztliche Untersuchungen verzichteten, weil die Wartezeit zu lang war",
     rangText: "Platz 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.3, schwelleFix: true,
     hinweis: "Die Zahl ist ein Teil von „Verzicht auf Arztbesuch“ (Hauptgrund Wartezeit). Beide zählen im Durchschnittsranking zusammen als eine Kennzahl. Grundlage ist eine Befragung (EU-SILC), die Angaben beruhen auf der Selbsteinschätzung. Die Werte sind klein, kleine Unterschiede sind daher kaum aussagekräftig.", mock: { base: 0.5, step: 0.1 } }
   ,{ id: "langzeitAL", name: "Langzeitarbeitslosigkeit", takt: "jahr", dataset: "une_ltu_a",
     filter: "indic_em=LTU&age=Y15-74&sex=T&unit=PC_ACT", // seit mindestens 12 Monaten arbeitslos, in % der Erwerbspersonen
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "% der Erwerbspersonen (15 bis 74 Jahre), die seit mindestens 12 Monaten arbeitslos sind", rangText: "Platz 1 = niedrigster Anteil",
     typ: "niedrig", schwelle: 0.3, schwelleFix: true, ausblenden2025: false,
     hinweis: "Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und unterscheiden sich von den Zahlen des AMS. Langzeitarbeitslos ist, wer seit mindestens zwölf Monaten arbeitslos ist.", mock: { base: 1.5, step: 0.2 } }
@@ -742,19 +742,19 @@ const INDICATORS = [
     hinweis: "Gezählt werden Menschen, die innerhalb von 30 Tagen nach einem Unfall im Straßenverkehr sterben. Die Zahl hängt auch von Verkehrsmenge, Wetter und Straßennetz ab und schwankt von Jahr zu Jahr.", mock: { base: 4.5, step: 0.2 } }
   ,{ id: "leistungsbilanz", name: "Leistungsbilanz", takt: "jahr", dataset: "tipsbp20",
     filter: "unit=PC_GDP&bop_item=CA&sector10=S1&sectpart=S1&stk_flow=BAL&partner=WRL_REST&s_adj=NSA", // Saldo der Leistungsbilanz in % des BIP
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 22,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "Leistungsbilanzsaldo in % der Wirtschaftsleistung", rangText: "Platz 1 = höchster Überschuss",
     typ: "neutral", schwelle: 0.5, schwelleFix: true, ausblenden2025: false,
     hinweis: "Die Leistungsbilanz zeigt, ob ein Land mit dem Ausland mehr einnimmt als es ausgibt (Überschuss) oder umgekehrt (Defizit). Dazu zählen Waren, Dienstleistungen und Einkommen aus dem Ausland. Ein Überschuss ist nicht automatisch besser, ein Defizit nicht automatisch schlechter, deshalb steht die Kennzahl ohne Wertung.", mock: { base: 1, step: 0.5 } }
   ,{ id: "unternehmensinvestitionen", name: "Unternehmensinvestitionen", takt: "jahr", dataset: "tec00132",
     filter: "unit=PC&indic=INV_BSN", // Investitionen der Unternehmen in % des BIP
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 22,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "Investitionen der Unternehmen in % der Wirtschaftsleistung", rangText: "Platz 1 = höchste Investitionsquote",
     typ: "hoch", schwelle: 0.5, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt werden Investitionen der Unternehmen in Maschinen, Gebäude und Ausrüstung im Verhältnis zur Wirtschaftsleistung. Die Quote hängt stark von der Branchenstruktur ab und schwankt mit der Konjunktur.", mock: { base: 14, step: 0.5 } }
   ,{ id: "egovernment", name: "Behördenwege im Internet", takt: "jahr", dataset: "isoc_ciegi_ac",
     filter: "indic_is=I_IUGOV1&unit=PC_IND&ind_type=IND_TOTAL", alternativen: [ { dataset: "isoc_ciegi_ac", filter: "indic_is=I_IUGOV1&unit=PC_IND&ind_type=IND_TOTAL" } ], // Kontakt mit Behörden im Internet in den letzten 12 Monaten (Reihe ab 2022; die ältere Reihe I_IUGOV12 endet 2021)
-    maxAlter: 30, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 22,
+    maxAlter: 30, dez: 0, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "% der 16- bis 74-Jährigen, die in den letzten zwölf Monaten Behörden im Internet genutzt haben", rangText: "Platz 1 = höchster Anteil",
     typ: "hoch", schwelle: 2, schwelleFix: true, ausblenden2025: false,
     hinweis: "Grundlage ist eine Befragung. Gezählt wird, wer im Internet mit Behörden zu tun hatte, etwa für Informationen, Formulare oder Anträge. Eurostat hat die Befragung 2022 umgestellt, die Reihe beginnt deshalb erst 2022. Die Zahl sagt nichts über die Qualität der Angebote.", mock: { base: 65, step: 2 } }
@@ -767,21 +767,21 @@ const INDICATORS = [
   ,{ id: "pisaLesen", name: "PISA Lesen", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=READ&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=READ&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
-    fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "% der 15-Jährigen mit schwachen Leistungen in Lesen (unter Kompetenzstufe 2, PISA)", rangText: "Platz 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Lesen nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 22, step: 1 } }
   ,{ id: "pisaMathe", name: "PISA Mathematik", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=EF461&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=EF461&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
-    fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "% der 15-Jährigen mit schwachen Leistungen in Mathematik (unter Kompetenzstufe 2, PISA)", rangText: "Platz 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Mathematik nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 23, step: 1 } }
   ,{ id: "pisaNaturwissenschaft", name: "PISA Naturwissenschaft", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=SCI&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=SCI&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
-    fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "% der 15-Jährigen mit schwachen Leistungen in Naturwissenschaft (unter Kompetenzstufe 2, PISA)", rangText: "Platz 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Naturwissenschaft nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 20, step: 1 } }
@@ -802,7 +802,7 @@ const INDICATORS = [
     mock: { base: 400, step: 20 } }
   ,{ id: "wohnbauinvestitionen", name: "Investitionen in Wohnbauten", takt: "jahr", dataset: "nama_10_an6",
     filter: "asset10=N111G&unit=PC_GDP", // Investitionen in Wohnbauten in % des BIP
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 22, typ: "neutral", schwelle: 0.2, schwelleFix: true, ausblenden2025: false,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22, typ: "neutral", schwelle: 0.2, schwelleFix: true, ausblenden2025: false,
     einheit: "Bruttoanlageinvestitionen in Wohnbauten in % der Wirtschaftsleistung", rangText: "Platz 1 = höchste Wohnbauinvestitionen (ohne Wertung)",
     hinweis: "Gezählt werden Neubau, Umbau und größere Sanierungen von Wohnungen im Verhältnis zur Wirtschaftsleistung. Ob mehr Wohnbauinvestitionen besser sind, hängt vom Bedarf ab, deshalb steht die Kennzahl ohne Wertung.", mock: { base: 5, step: 0.2 } }
   ,{ id: "krankenhausbetten", name: "Krankenhausbetten", takt: "jahr", dataset: "hlth_rs_bds1",
@@ -813,25 +813,25 @@ const INDICATORS = [
     hinweis: "Viele Betten können für guten Zugang zur Versorgung stehen, aber auch für viele und teure Spitalsaufenthalte. Deshalb steht die Kennzahl ohne Wertung.", mock: { base: 500, step: 20 } }
   ,{ id: "ueberbelegung", name: "Überbelegte Wohnungen", takt: "jahr", dataset: "ilc_lvho05a",
     filter: "unit=PC&rskpovth=TOTAL&age=TOTAL&sex=T", // Anteil der Bevölkerung in überbelegten Wohnungen
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "% der Bevölkerung, die in einer überbelegten Wohnung lebt", rangText: "Platz 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Eine Wohnung gilt als überbelegt, wenn sie nach einer EU-Formel zu wenige Räume für die Haushaltsmitglieder hat (nach Zahl, Alter und Geschlecht der Personen). Grundlage ist eine Befragung (EU-SILC).", mock: { base: 10, step: 1 } }
   ,{ id: "weiterbildung", name: "Weiterbildung Erwachsener", takt: "jahr", dataset: "trng_lfse_01",
     filter: "unit=PC&sex=T&age=Y25-64", // Teilnahme an Aus- und Weiterbildung in den letzten 4 Wochen
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "% der 25- bis 64-Jährigen, die in den letzten vier Wochen an Aus- oder Weiterbildung teilgenommen haben", rangText: "Platz 1 = höchster Anteil",
     typ: "hoch", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Grundlage ist die Arbeitskräfteerhebung (Stichprobe). Gezählt werden auch kurze Kurse und Weiterbildung im Betrieb. Die Zahl sagt nichts über Dauer oder Qualität.", mock: { base: 12, step: 1 } }
   ,{ id: "zinsen", name: "Zinsen auf Staatsanleihen", takt: "monat", dataset: "irt_lt_mcby_m",
     filter: "int_rt=MCBY", // Rendite zehnjähriger Staatsanleihen (Konvergenzkriterium)
-    maxAlter: 4, dez: 2, suffix: " %", diffEinheit: "%", minLaender: 22,
+    maxAlter: 4, dez: 2, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "% Rendite zehnjähriger Staatsanleihen", rangText: "Platz 1 = niedrigste Zinsen",
     typ: "niedrig", schwelle: 0.1, schwelleFix: true,
     hinweis: "Die Zinsen zeigen, was der Staat am Markt für zehnjährige Kredite zahlen muss. Sie hängen auch von der Geldpolitik der Europäischen Zentralbank ab und gelten für alle Euro-Länder gemeinsam. Unterschiede zwischen Ländern zeigen, wie die Märkte das jeweilige Risiko einschätzen.", mock: { base: 3, step: 0.1 } }
   ,{ id: "beschaeftigungsluecke", name: "Beschäftigungslücke Frauen und Männer", takt: "jahr", dataset: "tesem060",
     filter: "indic_em=EMP_LFS&age=Y20-64&unit=PC_POP", // Differenz der Beschäftigungsquoten Männer minus Frauen in Prozentpunkten
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 24,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 24,
     einheit: "Differenz in %, um die die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt", rangText: "Platz 1 = kleinste Lücke",
     typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.05, schwelleFix: true, ausblenden2025: false,
     hinweis: "Die Lücke hat viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen. Deshalb steht sie ohne Wertung. Grundlage ist die Arbeitskräfteerhebung (Stichprobe).", mock: { base: 8, step: 1 } }
@@ -843,13 +843,13 @@ const INDICATORS = [
     hinweis: "Ein niedriger Wert heißt, dass die Wirtschaft aus der eingesetzten Energie mehr Leistung herausholt. Länder mit viel Schwerindustrie haben dabei strukturelle Nachteile, auch ohne dass dort weniger sparsam gewirtschaftet wird.", mock: { base: 120, step: 5 } }
   ,{ id: "kinderbetreuung", name: "Kinderbetreuung unter 3 Jahren", takt: "jahr", dataset: "ilc_caindform25",
     filter: "unit=PC&yn_arope=TOTAL&duration=H_GE25&age=Y_LT3", // Kinder unter 3 Jahren mit mindestens 25 Stunden formaler Betreuung pro Woche
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Kinder unter 3 Jahren, die mindestens 25 Stunden pro Woche formal betreut werden (Krippe, Kindergruppe, Tageseltern)",
     rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true,
     hinweis: "Ohne Wertung, weil politisch umstritten ist, wie viele Kleinkinder außer Haus betreut werden sollen. Grundlage ist eine Befragung (EU-SILC). Gezählt wird nur formale Betreuung ab 25 Wochenstunden, Betreuung durch Verwandte zählt nicht. Das ist ein Messwert für das Angebot und die Nutzung, nicht für die Qualität.", mock: { base: 25, step: 1 } }
   ,{ id: "verguenstigtesWohnen", name: "Mieter mit reduzierter Miete", takt: "jahr", dataset: "ilc_lvho02",
     filter: "unit=PC&tenure=RENT_FR&hhcomp=TOTAL&rskpovth=TOTAL", // Mieter zu reduziertem Preis oder mietfrei
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Bevölkerung, der zur Miete zu einem reduzierten Preis oder mietfrei wohnt (Näherung für geförderte Wohnungen)",
     rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "neutral", schwelle: 0.5, schwelleFix: true,
     hinweis: "Eurostat weist keinen eigenen Anteil geförderter Wohnungen aus. Gezeigt wird der nächstliegende Wert: Mieter, die weniger als den Marktpreis zahlen oder gar keine Miete. Dazu gehören Gemeinde-, Genossenschafts- und geförderte Wohnungen, aber auch mietfreies Wohnen etwa bei Verwandten. Gemeinnützige Wohnungen mit Marktmieten sind nicht enthalten.", mock: { base: 10, step: 1 } }
@@ -860,7 +860,7 @@ const INDICATORS = [
     rangText: "Platz 1 = geringste Sterberate", ausblenden2025: false, typ: "niedrig", schwelle: 5, schwelleFix: true, mock: { base: 150, step: 6 } }
   ,{ id: "digitalkompetenz", name: "Digitale Grundkompetenz", takt: "jahr", dataset: "isoc_sk_dskl_i21",
     filter: "ind_type=IND_TOTAL&indic_is=I_DSK2_BAB&unit=PC_IND", // mindestens grundlegende digitale Fähigkeiten (Erhebung alle 2 Jahre)
-    maxAlter: 36, rueckblick: 2, vorherAuto: true, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 36, rueckblick: 2, vorherAuto: true, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der 16- bis 74-Jährigen mit mindestens grundlegenden digitalen Fähigkeiten (Erhebung alle zwei Jahre)",
     rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 2, schwelleFix: true, mock: { base: 60, step: 3 } }
   ,{ id: "einkommensverhaeltnis", name: "Einkommensverteilung", takt: "jahr", dataset: "ilc_di11",
@@ -872,7 +872,7 @@ const INDICATORS = [
     mock: { base: 4.5, step: 0.15 } }
   ,{ id: "recycling", name: "Recyclingquote", takt: "jahr", dataset: "sdg_11_60",
     filter: "unit=PC",
-    maxAlter: 36, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 36, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil des Siedlungsabfalls (Haushalts- und ähnlicher Abfall), der recycelt oder kompostiert wird",
     rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true,
     hinweis: "Die Länder messen die Recyclingquote nicht ganz einheitlich, Vergleiche sind deshalb nur eine Orientierung.", mock: { base: 45, step: 1.2 } }
@@ -888,7 +888,7 @@ const INDICATORS = [
     rangText: "Platz 1 = höchste Produktivität", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true, mock: { base: 100, step: 4 } }
   ,{ id: "exporte", name: "Exporte", takt: "jahr", dataset: "nama_10_gdp",
     filter: "unit=PC_GDP&na_item=P6", // Exporte von Waren und Dienstleistungen in % der Wirtschaftsleistung
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Exporte von Waren und Dienstleistungen in % der Wirtschaftsleistung (BIP)", rangText: "Platz 1 = höchster Exportanteil",
     ausblenden2025: false, typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true,
     hinweis: "Ohne Wertung: Ein hoher Exportanteil zeigt starke Verflechtung mit dem Ausland, macht ein Land aber auch abhängiger von der Weltwirtschaft. Kleine Länder haben fast immer höhere Anteile als große. Gezeigt wird nur der Vergleich.",
@@ -896,21 +896,21 @@ const INDICATORS = [
   ,{ id: "neet", name: "Junge Menschen ohne Job und Ausbildung", takt: "jahr", dataset: "edat_lfse_20",
     filter: "age=Y15-29&sex=T&unit=PC&wstatus=NEMP",
     alternativen: [ { dataset: "edat_lfse_20", filter: "age=Y15-29&sex=T&wstatus=NEMP" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der 15- bis 29-Jährigen, die weder erwerbstätig sind noch in Ausbildung stehen", rangText: "Platz 1 = geringster Anteil",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.5, mock: { base: 10, step: 1 } }
   ,{ id: "forschung", name: "Forschung und Entwicklung", takt: "jahr", dataset: "rd_e_gerdtot",
     filter: "sectperf=TOTAL&unit=PC_GDP",
     alternativen: [ { dataset: "rd_e_gerdtot", filter: "unit=PC_GDP" }, { dataset: "rd_e_gerdtot", filter: "sectperf=TOTAL&unit=PC_GDP&freq=A" } ],
-    maxAlter: 36, dez: 2, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 36, dez: 2, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Ausgaben für Forschung und Entwicklung in % des BIP", rangText: "Platz 1 = höchste Forschungsquote",
     ausblenden2025: true, absolut: { filter: "sectperf=TOTAL&unit=MIO_EUR", hochrechnen: true },
     typ: "hoch", schwelle: 0.1, mock: { base: 10, step: 1 } }
   ,{ id: "ausgabenBildung", name: "Staatsausgaben Bildung", takt: "jahr", dataset: "gov_10a_exp",
     filter: "unit=PC_GDP&sector=S13&cofog99=GF09&na_item=TE", absolut: { hochrechnen: true },
     alternativen: [ { dataset: "gov_10a_exp", filter: "unit=PC_GDP&cofog99=GF09&na_item=TE&sector=S13&freq=A" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "Staatsausgaben für Bildung in % des BIP", rangText: "Platz 1 = höchste Ausgaben",
     hinweis: "Höhere Ausgaben heißen nicht automatisch bessere Leistungen. Ein Land kann mit geringeren Ausgaben mehr erreichen oder mit höheren weniger.",
     ausblenden2025: true,
@@ -918,7 +918,7 @@ const INDICATORS = [
   ,{ id: "ausgabenGesundheit", name: "Staatsausgaben Gesundheit", takt: "jahr", dataset: "gov_10a_exp",
     filter: "unit=PC_GDP&sector=S13&cofog99=GF07&na_item=TE", absolut: { hochrechnen: true },
     alternativen: [ { dataset: "gov_10a_exp", filter: "unit=PC_GDP&cofog99=GF07&na_item=TE&sector=S13&freq=A" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "Staatsausgaben für Gesundheit in % des BIP", rangText: "Platz 1 = höchste Ausgaben",
     hinweis: "Höhere Ausgaben heißen nicht automatisch bessere Leistungen. Ein Land kann mit geringeren Ausgaben mehr erreichen oder mit höheren weniger.",
     ausblenden2025: true,
@@ -926,7 +926,7 @@ const INDICATORS = [
   ,{ id: "ausgabenVerteidigung", name: "Staatsausgaben Verteidigung", takt: "jahr", dataset: "gov_10a_exp",
     filter: "unit=PC_GDP&sector=S13&cofog99=GF02&na_item=TE", absolut: { hochrechnen: true },
     alternativen: [ { dataset: "gov_10a_exp", filter: "unit=PC_GDP&cofog99=GF02&na_item=TE&sector=S13&freq=A" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "Staatsausgaben für Verteidigung in % des BIP", rangText: "Platz 1 = höchste Ausgaben",
     hinweis: "Höhere Ausgaben heißen nicht automatisch bessere Leistungen. Ein Land kann mit geringeren Ausgaben mehr erreichen oder mit höheren weniger.",
     ausblenden2025: true,
@@ -934,7 +934,7 @@ const INDICATORS = [
   ,{ id: "ausgabenSoziales", name: "Staatsausgaben Soziale Sicherung", takt: "jahr", dataset: "gov_10a_exp",
     filter: "unit=PC_GDP&sector=S13&cofog99=GF10&na_item=TE", absolut: { hochrechnen: true },
     alternativen: [ { dataset: "gov_10a_exp", filter: "unit=PC_GDP&cofog99=GF10&na_item=TE&sector=S13&freq=A" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
     einheit: "Staatsausgaben für soziale Sicherung in % des BIP", rangText: "Platz 1 = höchste Ausgaben",
     hinweis: "Höhere Ausgaben heißen nicht automatisch bessere Leistungen. Ein Land kann mit geringeren Ausgaben mehr erreichen oder mit höheren weniger.",
     ausblenden2025: true,
@@ -942,7 +942,7 @@ const INDICATORS = [
   ,{ id: "genderPayGap", name: "Lohnunterschied Frauen und Männer", takt: "jahr", dataset: "earn_gr_gpgr2",
     filter: "nace_r2=B-S_X_O&unit=PC",
     alternativen: [ { dataset: "earn_gr_gpgr2", filter: "unit=PC" }, { dataset: "earn_gr_gpgr2", filter: "nace_r2=B-S_X_O" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "% Unterschied im durchschnittlichen Stundenverdienst (unbereinigt), Frauen im Vergleich zu Männern", rangText: "Platz 1 = geringster Lohnunterschied",
     hinweis: "Der unbereinigte Wert vergleicht alle Frauen mit allen Männern. Er vergleicht Stundenverdienste und rechnet Unterschiede bei Branche, Beruf, Position und Berufserfahrung nicht heraus.",
     ausblenden2025: true,
@@ -950,7 +950,7 @@ const INDICATORS = [
   ,{ id: "erneuerbare", name: "Anteil erneuerbarer Energie", takt: "jahr", dataset: "nrg_ind_ren",
     filter: "nrg_bal=REN&unit=PC",
     alternativen: [ { dataset: "nrg_ind_ren", filter: "nrg_bal=REN" }, { dataset: "nrg_ind_ren", filter: "nrg_bal=REN&unit=PC&freq=A" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil erneuerbarer Quellen am gesamten Energieverbrauch in %", rangText: "Platz 1 = höchster Anteil erneuerbarer Energie",
         ausblenden2025: true,
     typ: "neutral", trendNeutral: true, schwelle: 0.5, mock: { base: 10, step: 1 } }
@@ -966,7 +966,7 @@ const INDICATORS = [
   ,{ id: "energieabhaengigkeit", name: "Energieabhängigkeit", takt: "jahr", dataset: "nrg_ind_id",
     filter: "siec=TOTAL&unit=PC",
     alternativen: [ { dataset: "nrg_ind_id", filter: "siec=TOTAL" }, { dataset: "nrg_ind_id", filter: "siec=TOTAL&unit=PC&freq=A" } ],
-    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "% des Energiebedarfs, die aus dem Ausland importiert werden", rangText: "Platz 1 = niedrigste Importabhängigkeit", rangNiedrigZuerst: true,
     ausblenden2025: true,
     typ: "niedrig", schwelle: 1, mock: { base: 10, step: 1 } }
@@ -1013,7 +1013,7 @@ const INDICATORS = [
   ,{ id: "gefaengnis", name: "Gefängnisauslastung", takt: "jahr", dataset: "crim_pris_cap",
     filter: "indic_cr=PRIS_ACT_CAP&unit=NR", // Platzhalter (im Test); echte Berechnung: Häftlinge geteilt durch offizielle Haftplätze
     verhaeltnis: { zaehler: "indic_cr=PRIS_ACT_CAP&unit=NR", nenner: "indic_cr=PRIS_OFF_CAP&unit=NR" },
-    maxAlter: 26, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 15,
+    maxAlter: 26, dez: 0, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 15,
     einheit: "% der Haftplätze, die belegt sind (über 100 % = überbelegt)", rangText: "Platz 1 = geringste Auslastung",
     ausblenden2025: true, // Kennzahl verschwindet, solange weder Eurostat noch der Österreich-Nachtrag Daten ab 2025 hat
     typ: "niedrig", schwelle: 2, mock: { base: 70, step: 6 } }
@@ -1693,7 +1693,7 @@ const HAND_IND = {
     einheit: "Gesetzliches Regelpensionsalter in Jahren (Männer, Stand 2026)", rangText: "Platz 1 = höchstes Pensionsalter",
     hinweis: "Verglichen wird das Alter der Männer, weil es in fast allen Ländern auch für Frauen gilt. Ausnahmen stehen in der Länderliste.",
     typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.1, maxAlter: 26, minLaender: 20 },
-  aktionaersquote: { id: "aktionaersquote", name: "Aktionärsquote", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " %", diffEinheit: "%",
+  aktionaersquote: { id: "aktionaersquote", name: "Aktionärsquote", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " %", diffEinheit: "Prozentpunkte",
     einheit: "Anteil der Haushalte mit börsennotierten Aktien in % (Befragung, Welle 2023)", rangText: "Platz 1 = höchster Anteil",
     typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.5, maxAlter: 80, minLaender: 18 },
   nettovermoegen: { id: "nettovermoegen", name: "Nettovermögen (Durchschnitt)", takt: "jahr", pfeilModus: "wert", dez: 0, suffix: " €", diffEinheit: "Euro",

@@ -1,3 +1,6 @@
-{"stand":"2026-12-28","anzahl":3,"eintraege":[{"datum":"2026-12-27","id":"benzin","name":"Benzinpreise","t":"2026-12","alt":164.2,"neu":164,"suffix":" ct"},
+{"stand":"2027-01-01","anzahl":6,"eintraege":[{"datum":"2027-01-01","id":"benzin","name":"Benzinpreise","t":"2026-12","alt":164,"neu":164.3,"suffix":" ct"},
+{"datum":"2027-01-01","id":"diesel","name":"Dieselpreise","t":"2026-12","alt":193.1,"neu":192.6,"suffix":" ct"},
+{"datum":"2027-01-01","id":"heizoel","name":"Heizölpreise","t":"2026-12","alt":158.6,"neu":158.4,"suffix":" ct"},
+{"datum":"2026-12-27","id":"benzin","name":"Benzinpreise","t":"2026-12","alt":164.2,"neu":164,"suffix":" ct"},
 {"datum":"2026-12-27","id":"diesel","name":"Dieselpreise","t":"2026-12","alt":195.1,"neu":193.1,"suffix":" ct"},
 {"datum":"2026-12-27","id":"heizoel","name":"Heizölpreise","t":"2026-12","alt":158.9,"neu":158.6,"suffix":" ct"}]}

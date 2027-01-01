@@ -261,7 +261,7 @@ function auswerten(ind, daten) {
   const ry = jahre.filter(y => +y <= ly && +y >= ly - 10 && LAENDER.filter(l => daten[l.code]?.[y] != null).length >= minL);
   const reihe = ry.length >= 3 ? { jahre: ry, einheitText: ind.wachstumProzent ? (ind.zusEinheit || "Einwohner") : null, laender: Object.fromEntries(LAENDER.map(l => [l.code, ry.map(y => daten[l.code]?.[y] ?? null)])) } : null;
   return { id: ind.id, name: ind.name, gruppe: GRUPPEN[ind.gruppe], typ, dez, suffix: ind.suffix, diffEinheit: ind.diffEinheit, einheit: ind.einheit, rangText: ind.rangText,
-    erklaerung: ind.erklaerung, relativ: !!ind.relativ && !ind.wachstumProzent, ohneTrend: false, trendInfo: ind.wachstumProzent ? "Die Zahl selbst ist die Veränderung von " + vor + " bis " + letzt + ", deshalb gibt es keinen Pfeil." : (ind.trendInfo || null), periode: letzt, vorPeriode: vor, schwelle: ind.relativ ? 3 : schwelle, schwelleArt: ind.relativ ? "Prozent" : "absolut", dataset: ind.dataset,
+    erklaerung: ind.erklaerung, relativ: !!ind.relativ && !ind.wachstumProzent, ohneTrend: false, regel: ind.realInflation ? "real" : ind.gegenSchnitt ? "schnitt" : null, trendInfo: ind.wachstumProzent ? "Die Zahl selbst ist die Veränderung von " + vor + " bis " + letzt + ", deshalb gibt es keinen Pfeil." : (ind.trendInfo || null), periode: letzt, vorPeriode: vor, schwelle: ind.relativ ? 3 : schwelle, schwelleArt: ind.relativ ? "Prozent" : "absolut", dataset: ind.dataset,
     oesterreich: at != null ? { wert: at, wertVor: atVor } : null, anzahl: laender.length, laender, reihe };
 }
 
@@ -280,10 +280,16 @@ function handDaten(werte, jahr, vorjahr, f) { // werte: {code: [aktuell, vorjahr
 }
 async function handIndikatoren(ctx) {
   const fs = require("fs"), raw = JSON.parse(fs.readFileSync(__dirname + "/handdaten-bl.json", "utf8")), out = [];
-  const pop = await einwohner(ctx, ["2023", "2024", "2025"]), pro100k = (code, y, n) => n / pop[y][code] * 1e5;
+  const pop = await einwohner(ctx, ["2020", "2021", "2022", "2023", "2024", "2025"]), pro100k = (code, y, n) => n / pop[y][code] * 1e5;
   const num = x => Math.round(x).toLocaleString("de-DE");
   const mk = (ind, werte, q, f, zus) => { const i = { ...ind, gruppe: ind.gruppe, trendMax: 1, trendMin: 1, minLaender: ind.minLaender || 9, zus };
-    const r = auswerten(i, handDaten(werte, q.jahr, q.vorjahr, f)); r.dataset = "Handdaten"; r.quelle = q.quelle; r.quelleUrl = q.url; r.vorPeriode = q.vorjahr || null; r.ohneTrend = !q.vorjahr; r.schwelleArt = "relativ"; return r; };
+    const r = auswerten(i, handDaten(werte, q.jahr, q.vorjahr, f)); r.dataset = "Handdaten"; r.quelle = q.quelle; r.quelleUrl = q.url; r.vorPeriode = q.vorjahr || null; r.ohneTrend = !q.vorjahr; r.schwelleArt = "relativ";
+    if (q.reihe) { // ältere Jahre (gleiche Umrechnung wie beim aktuellen Wert): Verlauf und Vergleich über mehrere Jahre
+      const ry = [...new Set(LAENDER.flatMap(l => Object.keys(q.reihe[l.code] || {})))].sort(), rw = (c, y) => { const v = q.reihe[c]?.[y], x = v == null ? null : f(c, y, v); return x == null || Number.isNaN(x) ? null : runden(x, i.dez + 2); };
+      const jahre = ry.filter(y => +y <= +q.jahr && LAENDER.filter(l => rw(l.code, y) != null).length >= i.minLaender);
+      if (jahre.length >= 3 && jahre[jahre.length - 1] === String(q.jahr)) r.reihe = { jahre, einheitText: null, laender: Object.fromEntries(LAENDER.map(l => [l.code, jahre.map(y => rw(l.code, y))])) };
+    }
+    return r; };
   const k = raw.kaufpreise, ins = raw.insolvenzen, kr = raw.kriminalitaet, id = (c, y, n) => n;
   const avg = {}; LAENDER.forEach(l => { const w = k.wohnungen[l.code], h = k.haeuser[l.code]; if (w && h) avg[l.code] = [(w[0] + h[0]) / 2, (w[1] + h[1]) / 2]; });
   out.push(mk({ id: "kaufpreise", rangAufsteigend: true, name: "Immobilienpreise", gruppe: 1, dez: 0, suffix: " €/m²", typ: "neutral", diffEinheit: "Euro pro m²", einheit: "Mittel aus dem Medianpreis für Wohnungen und für Häuser, in Euro pro Quadratmeter Wohnfläche (Kaufverträge)", rangText: "Platz 1 = niedrigster Preis",
@@ -302,10 +308,10 @@ async function handIndikatoren(ctx) {
     erklaerung: "Wie viele Unternehmen es pro 1.000 Einwohner gibt, gemessen an den Mitgliedschaften in der Wirtschaftskammer (aktiv und ruhend). Das ist eine Näherung: Freie Berufe und Landwirtschaft fehlen, und manche Unternehmen haben mehrere Mitgliedschaften. Ohne Wertung: Die Höhe hängt von der Wirtschaftsstruktur ab (viele Ein-Personen-Unternehmen oder wenige große), gewertet wird deshalb das Wachstum der Unternehmenszahl, siehe Unternehmenswachstum. Pfeil = Veränderung zum Vorjahr." }, un.werte, un, (code, y, n) => n / pop[y][code] * 1e3,
     (code, y) => num(mitJ(code, y)) + " Mitgliedschaften"));
   out.push(mk({ id: "straftaten", rangAufsteigend: true, name: "Straftaten", gruppe: 5, dez: 0, suffix: "", typ: "neutral", diffEinheit: "pro 100.000 Einwohner", einheit: "Von der Polizei angezeigte Straftaten pro 100.000 Einwohner und Jahr, darunter die Gesamtzahl", rangText: "Platz 1 = wenigste Anzeigen pro Einwohner",
-    erklaerung: "Wie viele Straftaten pro 100.000 Einwohner angezeigt wurden, alle Delikte zusammen. Darunter steht die Gesamtzahl. Ohne Wertung: Angezeigte Straftaten je Einwohner hängen stark von Touristen, Pendlern und dem Anzeigeverhalten ab und sind zwischen Stadt und Land kaum vergleichbar. Pfeil = Veränderung zum Vorjahr." }, kr.anzeigen, kr, pro100k,
+    erklaerung: "Wie viele Straftaten pro 100.000 Einwohner angezeigt wurden, alle Delikte zusammen. Darunter steht die Gesamtzahl. Ohne Wertung: Angezeigte Straftaten je Einwohner hängen stark von Touristen, Pendlern und dem Anzeigeverhalten ab und sind zwischen Stadt und Land kaum vergleichbar. Pfeil = Veränderung zum Vorjahr." }, kr.anzeigen, { ...kr, reihe: kr.reiheAnzeigen }, pro100k,
     (code, y) => num(kr.anzeigen[code][y === kr.jahr ? 0 : 1]) + " Anzeigen"));
   out.push(mk({ id: "aufklaerung", name: "Aufklärungsquote", gruppe: 5, dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte", einheit: "Anteil der angezeigten Straftaten, die die Polizei aufgeklärt hat", rangText: "Platz 1 = höchste Aufklärungsquote",
-    erklaerung: "Wie viele der angezeigten Straftaten aufgeklärt wurden. Gewertet wird: höher ist besser. Pfeil = Veränderung zum Vorjahr." }, kr.aufklaerung, kr, id));
+    erklaerung: "Wie viele der angezeigten Straftaten aufgeklärt wurden. Gewertet wird: höher ist besser. Pfeil = Veränderung zum Vorjahr." }, kr.aufklaerung, { ...kr, reihe: kr.reiheAufklaerung }, id));
   { const i = { id: "arbeitslosigkeitAms", name: "Arbeitslosenquote (AMS)", gruppe: 0, dez: 1, suffix: " %", typ: "niedrig", diffEinheit: "Prozentpunkte", einheit: "Arbeitslose in % der unselbständigen Erwerbspersonen, Jahresdurchschnitt, nationale Definition des AMS", rangText: "Platz 1 = niedrigste Arbeitslosigkeit", trendMax: 1, trendMin: 1, minLaender: 9,
       erklaerung: "Die Arbeitslosenquote, wie sie das AMS meldet und wie sie in den Nachrichten genannt wird. Sie ist höher als die internationale Quote von Eurostat, weil sie anders gezählt wird: Es zählen nur beim AMS vorgemerkte Arbeitslose im Verhältnis zu den unselbständig Beschäftigten plus Arbeitslosen. Sie beruht auf einer Vollerhebung und ist deshalb pro Bundesland verlässlicher als die Stichprobe von Eurostat. Gewertet wird: weniger ist besser. Pfeil = Veränderung zum Vorjahr, im Verlauf siehst du alle Jahre seit 2020." };
     const r = auswerten(i, raw.ams.reihe); r.dataset = "Handdaten"; r.quelle = raw.ams.quelle; r.quelleUrl = raw.ams.url; r.schwelleArt = "relativ"; out.push(r); }
@@ -362,18 +368,19 @@ async function handIndikatoren(ctx) {
         "Wie viel in einem Land im Jahr investiert wird (Maschinen, Anlagen, Gebäude, Bauten, Infrastruktur), im Verhältnis zur Wirtschaftsleistung. Enthalten sind Investitionen von Unternehmen, Staat und Haushalten (zum Beispiel Wohnbau). Ohne Wertung: In Wien ist die Wirtschaftsleistung wegen der Einpendler hoch, das drückt die Quote, und Großprojekte lassen die Quote einzelner Jahre stark schwanken. Pfeil = Veränderung zum Vorjahr.");
     } catch (e) { console.error("   (Investitionsquote: " + e.message + ")"); }
     try { // Wirtschaftsleistung je Erwerbstätigem (Arbeitsortkonzept, Pendlereffekt hebt sich auf): BRP in Mio. Euro durch Erwerbstätige in Tausend
-      const hol2 = async (ds, filter) => { const r = await fetch(`${ctx.BASE}${ds}?format=JSON&lang=EN&${filter}&sinceTimePeriod=2020&${LAENDER.map(l => "geo=" + l.code).join("&")}`); if (!r.ok) throw new Error(`${ds} (${filter}): HTTP ${r.status} ${(await r.text()).slice(0, 300)}`); return ctx.parse(await r.json()); };
-      const bp2 = await hol2("nama_10r_2gdp", "unit=MIO_EUR"), em = await hol2("nama_10r_3empers", "wstatus=EMP&nace_r2=TOTAL&unit=THS");
+      const hol2 = async (ds, filter) => { const r = await fetch(`${ctx.BASE}${ds}?format=JSON&lang=EN&${filter}&sinceTimePeriod=2015&${LAENDER.map(l => "geo=" + l.code).join("&")}`); if (!r.ok) throw new Error(`${ds} (${filter}): HTTP ${r.status} ${(await r.text()).slice(0, 300)}`); return ctx.parse(await r.json()); };
+      const bp2 = await hol2("nama_10r_2gdp", "unit=MIO_EUR"), em = await hol2("nama_10r_3empers", "wstatus=EMP&nace_r2=TOTAL&unit=THS"), br = {};
       const ok2 = y => LAENDER.every(l => bp2[l.code]?.[y] > 0 && em[l.code]?.[y] > 0);
       const ya = ["2025", "2024", "2023", "2022"].find(ok2);
       if (!ya) console.error("   (BIP je Erwerbstätigem: keine Jahre mit Daten für alle Länder)");
       else {
         const yv = String(+ya - 1), je = (c, y) => bp2[c]?.[y] > 0 && em[c]?.[y] > 0 ? bp2[c][y] / em[c][y] * 1000 : null, w = {};
         LAENDER.forEach(l => { w[l.code] = [je(l.code, ya), je(l.code, yv)]; });
+        LAENDER.forEach(l => { br[l.code] = {}; for (let y = +ya - 5; y <= +ya; y++) { const v = je(l.code, String(y)); if (v != null) br[l.code][y] = v; } });
         console.error("   BIP je Erwerbstätigem " + ya + ": " + LAENDER.map(l => l.code + " " + Math.round(w[l.code][0])).join(", "));
         out.push(mk({ id: "bipErwerbstaetige", gegenSchnitt: true, name: "Wirtschaftsleistung je Erwerbstätigem", gruppe: 0, dez: 0, suffix: " €", typ: "hoch", diffEinheit: "Euro", einheit: "Bruttoregionalprodukt in Euro je Erwerbstätigem und Jahr (Arbeitsortkonzept)", rangText: "Platz 1 = höchste Wirtschaftsleistung je Erwerbstätigem",
           erklaerung: "Wie viel Wirtschaftsleistung ein Erwerbstätiger im Land im Jahr erbringt (Produktivität), Bruttoregionalprodukt geteilt durch alle Erwerbstätigen am Arbeitsort. Beide Größen werden dort gezählt, wo gearbeitet wird, der Pendlereffekt hebt sich deshalb weitgehend auf, anders als bei der Wirtschaftsleistung pro Kopf. Gewertet wird: höher ist besser. Der Wert hängt stark von der Branchenstruktur ab (Industrie, Finanzwirtschaft und Energie erzielen mehr als Tourismus) und ist nominal, nicht um Preisunterschiede bereinigt. Pfeil und Farbe zeigen den Vergleich mit dem Schnitt, weil die Werte nominal überall steigen." },
-          w, { quelle: "Eurostat (nama_10r_2gdp durch nama_10r_3empers), Regionale Gesamtrechnungen", url: "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table", jahr: ya, vorjahr: yv }, (c, y, n) => n));
+          w, { quelle: "Eurostat (nama_10r_2gdp durch nama_10r_3empers), Regionale Gesamtrechnungen", url: "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table", jahr: ya, vorjahr: yv, reihe: br }, (c, y, n) => n));
       }
     } catch (e) { console.error("   (BIP je Erwerbstätigem: " + e.message + ")"); }
   }
@@ -394,9 +401,9 @@ async function handIndikatoren(ctx) {
   if (sd) {
     const jeEw = (c, y, n) => n * 1e6 / pop[y][c], gesamt = w => (code, y) => num(w[code][y === sd.jahr ? 0 : 1]) + " Mio. €";
     out.push(mk({ id: "schulden", name: "Schulden pro Einwohner (Land und Gemeinden)", gruppe: 1, dez: 0, suffix: " €", typ: "niedrig", diffEinheit: "Euro", einheit: "Schulden von Land und Gemeinden zu Jahresende in Euro pro Einwohner (ESVG 2010, mit ausgelagerten Einheiten), darunter die Gesamtsumme", rangText: "Platz 1 = niedrigste Schulden pro Einwohner",
-      erklaerung: "Wie viel Schulden Land und Gemeinden zusammen haben, je Einwohner und nach einer einheitlichen europäischen Methode. Ausgelagerte Gesellschaften, die zum Staat zählen, sind enthalten. Für Wien ist beides eins. Darunter steht der gesamte Betrag. Gewertet wird: niedriger ist besser. Pfeil = Veränderung zum Vorjahr." }, sd.landUndGemeinden, sd, jeEw, gesamt(sd.landUndGemeinden)));
+      erklaerung: "Wie viel Schulden Land und Gemeinden zusammen haben, je Einwohner und nach einer einheitlichen europäischen Methode. Ausgelagerte Gesellschaften, die zum Staat zählen, sind enthalten. Für Wien ist beides eins. Darunter steht der gesamte Betrag. Gewertet wird: niedriger ist besser. Pfeil = Veränderung zum Vorjahr." }, sd.landUndGemeinden, { ...sd, reihe: sd.reiheLandUndGemeinden }, jeEw, gesamt(sd.landUndGemeinden)));
     out.push(mk({ id: "schuldenLand", rangAufsteigend: true, name: "Schulden pro Einwohner (nur Land)", gruppe: 1, dez: 0, suffix: " €", typ: "neutral", diffEinheit: "Euro", einheit: "Schulden des Landes ohne Gemeinden zu Jahresende in Euro pro Einwohner (ESVG 2010, mit ausgelagerten Einheiten), darunter die Gesamtsumme", rangText: "Platz 1 = niedrigste Schulden pro Einwohner",
-      erklaerung: "Wie viel Schulden das Land allein hat, je Einwohner, ohne Gemeinden. Ohne Wertung: Aufgaben sind je nach Land anders zwischen Land und Gemeinden verteilt, und in Wien ist beides eins. Gewertet wird deshalb die Variante mit Land und Gemeinden. Es gibt keinen Pfeil, weil hier nur der Wert für 2025 erfasst ist." }, sd.land, { ...sd, vorjahr: null }, jeEw, (code) => num(sd.land[code][0]) + " Mio. €"));
+      erklaerung: "Wie viel Schulden das Land allein hat, je Einwohner, ohne Gemeinden. Ohne Wertung: Aufgaben sind je nach Land anders zwischen Land und Gemeinden verteilt, und in Wien ist beides eins. Gewertet wird deshalb die Variante mit Land und Gemeinden. Pfeil = Veränderung zum Vorjahr." }, sd.land, { ...sd, reihe: sd.reiheLand }, jeEw, gesamt(sd.land)));
   }
   const pf = raw.parteienfoerderung;
   if (pf) out.push(mk({ id: "parteienfoerderung", rangAufsteigend: true, name: "Parteienförderung pro Einwohner", gruppe: 1, dez: 1, suffix: " €", typ: "neutral", diffEinheit: "Euro", einheit: "Förderung des Landes für Parteien und Landtagsklubs in Euro pro Einwohner und Jahr, darunter die Gesamtsumme", rangText: "Platz 1 = niedrigste Förderung je Einwohner",
@@ -437,12 +444,12 @@ async function handIndikatoren(ctx) {
     erklaerung: "Wie viel Prozent der Haushalte mindestens eine Öffi-Jahreskarte haben (zum Beispiel ein Klimaticket oder eine Jahreskarte der Verkehrsverbünde). Die Zahlen stammen aus einer Auswertung des VCÖ vom März 2026 auf Basis von Daten der Statistik Austria, das Erhebungsjahr nennt der VCÖ nicht. Deshalb steht als Stand das Jahr der Veröffentlichung. Ohne Wertung: Der Anteil hängt vor allem davon ab, wie dicht das Angebot ist, ob es in Stadt oder Land geht und wie viele Haushalte ein Auto brauchen." }, oh.werte, oh, (c, y, n) => n));
   const vs = raw.vermeidbareSterblichkeit;
   if (vs) {
-    const vq = { quelle: vs.quelle, url: vs.url, jahr: vs.jahr, vorjahr: vs.vorjahr };
+    const vq = { quelle: vs.quelle, url: vs.url, jahr: vs.jahr, vorjahr: vs.vorjahr }, vr = k => ({ ...vq, reihe: vs[k] });
     const vz = (k) => () => "Österreich: " + num(vs.oesterreich[k][0]);
     out.push(mk({ id: "sterblichkeitBehandelbar", name: "Behandelbare Sterblichkeit", gruppe: 4, dez: 1, suffix: "", typ: "niedrig", diffEinheit: "je 100.000 Einwohner", einheit: "Vorzeitige Todesfälle (unter 75 Jahren) durch behandelbare Krankheiten je 100.000 Einwohner, altersstandardisiert", rangText: "Platz 1 = niedrigste Sterblichkeit",
-      erklaerung: "Wie viele Menschen unter 75 Jahren an Krankheiten sterben, die bei rechtzeitiger und guter medizinischer Behandlung nicht tödlich enden müssten (Definition von OECD und Eurostat), je 100.000 Einwohner, altersstandardisiert, damit unterschiedliche Altersstrukturen der Länder die Reihung nicht verzerren. Niedriger gilt als besser. Das Wetter, der Lebensstil und die soziale Lage der Bevölkerung wirken mit, die Versorgung ist nur ein Teil der Erklärung. Pfeil = Veränderung zum Vorjahr; einzelne Jahre schwanken stark, vor allem in kleinen Ländern." }, vs.behandelbar, vq, (c, y, n) => n));
+      erklaerung: "Wie viele Menschen unter 75 Jahren an Krankheiten sterben, die bei rechtzeitiger und guter medizinischer Behandlung nicht tödlich enden müssten (Definition von OECD und Eurostat), je 100.000 Einwohner, altersstandardisiert, damit unterschiedliche Altersstrukturen der Länder die Reihung nicht verzerren. Niedriger gilt als besser. Das Wetter, der Lebensstil und die soziale Lage der Bevölkerung wirken mit, die Versorgung ist nur ein Teil der Erklärung. Pfeil = Veränderung zum Vorjahr; einzelne Jahre schwanken stark, vor allem in kleinen Ländern." }, vs.behandelbar, vr("reiheBehandelbar"), (c, y, n) => n));
     out.push(mk({ id: "sterblichkeitPraeventabel", name: "Vorbeugbare Sterblichkeit", gruppe: 4, dez: 1, suffix: "", typ: "niedrig", diffEinheit: "je 100.000 Einwohner", einheit: "Vorzeitige Todesfälle (unter 75 Jahren) durch vorbeugbare Ursachen je 100.000 Einwohner, altersstandardisiert", rangText: "Platz 1 = niedrigste Sterblichkeit",
-      erklaerung: "Wie viele Menschen unter 75 Jahren an Ursachen sterben, die sich durch Vorbeugung (Gesundheitsförderung, Rauch- und Alkoholprävention, Verkehrssicherheit, Umwelt) weitgehend vermeiden ließen (Definition von OECD und Eurostat), je 100.000 Einwohner, altersstandardisiert. Niedriger gilt als besser. Stark von Lebensstil, Bildung und Einkommen der Bevölkerung geprägt, die Länder können nur einen Teil beeinflussen. Pfeil = Veränderung zum Vorjahr; einzelne Jahre schwanken, vor allem in kleinen Ländern." }, vs.praeventabel, vq, (c, y, n) => n));
+      erklaerung: "Wie viele Menschen unter 75 Jahren an Ursachen sterben, die sich durch Vorbeugung (Gesundheitsförderung, Rauch- und Alkoholprävention, Verkehrssicherheit, Umwelt) weitgehend vermeiden ließen (Definition von OECD und Eurostat), je 100.000 Einwohner, altersstandardisiert. Niedriger gilt als besser. Stark von Lebensstil, Bildung und Einkommen der Bevölkerung geprägt, die Länder können nur einen Teil beeinflussen. Pfeil = Veränderung zum Vorjahr; einzelne Jahre schwanken, vor allem in kleinen Ländern." }, vs.praeventabel, vr("reihePraeventabel"), (c, y, n) => n));
   }
   const tg = raw.thg;
   if (tg) {
@@ -628,8 +635,11 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   return { bilanz, seitAntritt, seitBund };
   };
   const GA = rechneGesamt(ergebnis), GL = rechneGesamt(ergebnis.filter(i => i.zustaendig !== "kaum"));
+  // Vergleich mit früher: nur Kennzahlen, die für den ganzen Zeitraum Daten haben (dieselbe Rechnung nutzt die Seite, docs/bl-vergleich.js)
+  const { blVergleich } = require("./docs/bl-vergleich.js"), VB = { laender: LAENDER, zusammen: ZUSAMMEN, inflation: INFLATION };
+  blVergleich(VB, ergebnis, GA.bilanz, JAHRE_TREND); blVergleich(VB, ergebnis.filter(i => i.zustaendig !== "kaum"), GL.bilanz, JAHRE_TREND);
   const { bilanz, seitAntritt, seitBund } = GA;
-  return { aktualisiert: new Date().toISOString().slice(0, 10), beispiel: TEST, quelle: "Eurostat (Regionaldaten, NUTS 2)", jahreTrend: JAHRE_TREND, gruppen: GRUPPEN,
+  return { aktualisiert: new Date().toISOString().slice(0, 10), beispiel: TEST, quelle: "Eurostat (Regionaldaten, NUTS 2)", jahreTrend: JAHRE_TREND, inflation: INFLATION, gruppen: GRUPPEN,
     laender: LAENDER.map(l => ({ ...l, regierung: REGIERUNGEN[l.code] })), staedte: STAEDTE, regierungenStand: REGIERUNGEN_STAND, gebuehren: (() => { try { return JSON.parse(require("fs").readFileSync(__dirname + "/handdaten-bl.json", "utf8")).gebuehrenStaedte || null; } catch (e) { return null; } })(), indikatoren: ergebnis, zusammen: ZUSAMMEN, bilanz, staedteBilanz, seitAntritt, seitBund, bilanzLand: GL.bilanz, seitAntrittLand: GL.seitAntritt, seitBundLand: GL.seitBund };
 }
 module.exports = { berechneBundeslaender };

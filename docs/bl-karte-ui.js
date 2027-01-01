@@ -46,14 +46,14 @@ function kmPanel() {
       h += '</p>';
     } else h += '<p class="note">Für diese Kennzahl liegen keine Daten für ' + l.name + ' vor.</p>';
   }
-  if (bi) h += '<p><b>Gesamtbild:</b> Platz ' + gleichZeichen(B.bilanz, 'platz', bi.platz) + bi.platz + ' (Ø ' + bi.durchschnittsrang.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ')' + (bi.platzVor != null ? ', früher Platz ' + bi.platzVor : '') + ', bei ' + bi.besser + ' Kennzahlen besser und bei ' + bi.schlechter + ' schlechter als früher.</p>';
+  if (bi) h += '<p><b>Gesamtbild:</b> Platz ' + gleichZeichen(B.bilanz, 'platz', bi.platz) + bi.platz + ' (Ø ' + bi.durchschnittsrang.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ')' + ', bei ' + bi.besser + ' Kennzahlen besser und bei ' + bi.schlechter + ' schlechter als vor ' + (VGL_N === 1 ? 'einem Jahr' : VGL_N + ' Jahren') + '.</p>';
   var gew = []; B.indikatoren.forEach(function (i) { if (i.ausgeblendet || i.typ === "neutral") return; var x = i.laender.filter(function (z) { return z.code === code; })[0]; if (x && x.rang != null) gew.push({ i: i, x: x }); });
   var st = gew.filter(function (g) { return g.x.rang <= 3; }).sort(function (a, b) { return a.x.rang - b.x.rang; });
   var sc = gew.filter(function (g) { return g.x.rang >= g.i.anzahl - 2; }).sort(function (a, b) { return (b.x.rang - b.i.anzahl) - (a.x.rang - a.i.anzahl); });
   var li = function (a, ton) { return a.length ? '<ul>' + a.map(function (g) { return '<li>' + kmLink(g.i, ton) + ' (Platz ' + g.x.rang + ')</li>'; }).join("") + '</ul>' : '<p class="note">keine</p>'; };
   h += '<div class="kmsw"><div><h4 class="good">Stärken (Platz 1 bis 3)</h4>' + li(st, 'gut') + '</div><div><h4 class="bad">Schwächen (Platz 7 bis 9)</h4>' + li(sc, 'schlecht') + '</div></div>';
-  var bes = gew.filter(function (g) { return g.x.urteil === "besser"; }), sch = gew.filter(function (g) { return g.x.urteil === "schlechter"; });
-  var lj = function (a, ton) { return a.length ? a.map(function (g) { return kmLink(g.i, ton); }).join(", ") : "keine"; };
+  var bes = bi ? bi.besserListe : [], sch = bi ? bi.schlechterListe : []; // gleicher Zeitraum wie im Gesamtbild
+  var lj = function (a, ton) { return a.length ? a.map(function (g) { return kmLink(g, ton); }).join(", ") : "keine"; };
   h += '<p class="note"><b>Verbessert:</b> ' + lj(bes, 'gut') + '<br><b>Verschlechtert:</b> ' + lj(sch, 'schlecht') + '</p>';
   return h;
 }

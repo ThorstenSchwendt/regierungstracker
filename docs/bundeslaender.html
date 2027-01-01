@@ -18,14 +18,14 @@
 <meta property="og:image" content="https://thorstenschwendt.github.io/regierungstracker/vorschau.png?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo Regierungstracker Österreich">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=9f759bf2">
+<link rel="stylesheet" href="style.css?v=79bab8eb">
 </head>
 <body>
 <header class="oben" id="oben"><div class="obeni"><a class="marke" href="index.html" title="Zur Startseite"><img src="favicon.svg" alt="" width="28" height="28"><span>Regierungstracker</span> <span class="oe">Österreich</span></a><nav class="obenav" aria-label="Seiten"><a href="index.html">Österreich</a><a href="bundeslaender.html" class="on" aria-current="page">Bundesländer</a><a href="massnahmen.html">Beschlüsse</a></nav><a class="lupe" id="lupe" href="index.html#suche" aria-label="Suchen" title="Suchen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a></div></header>
 <main>
 <div class="kopf">
 <div class="tit"><h1 class="nurvor">Regierungstracker Österreich</h1>
-<p class="claim">Österreich im EU-Vergleich: Platz unter 27 Ländern und Entwicklung seit dem Amtsantritt.</p></div>
+<p class="claim">Die neun Bundesländer im Vergleich, mit Platz und Entwicklung.</p></div>
 <div class="tabs seiten seg" role="tablist"><a role="tab" aria-selected="false" href="index.html">Österreich</a><a role="tab" aria-selected="true" class="on" href="bundeslaender.html">Bundesländer</a><a role="tab" aria-selected="false" href="massnahmen.html">Beschlüsse</a></div>
 </div>
 <div id="quizmount"></div>
@@ -36,10 +36,11 @@
 <script src="bl-karte.js?v=49823aed"></script>
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js?v=5c927d92"></script>
-<script src="common.js?v=a58fc5b9"></script>
+<script src="common.js?v=010bcbc3"></script>
 <script src="suche.js?v=37fafb3d"></script>
+<script src="bl-vergleich.js?v=7061af5a"></script>
 <script src="bl-common.js?v=ee1317fb"></script>
-<script src="bl-karte-ui.js?v=ff3ea1f5"></script>
+<script src="bl-karte-ui.js?v=941824da"></script>
 <script>
 // Ganze Landesregierungs-Kachel öffnet die Detailseite (außer Parteien, ⓘ und Links)
 document.addEventListener("click",function(e){ var z=e.target.closest(".regz"); if(!z||e.target.closest("a,button,.info,.ppi,.pt,.popover")) return; var l=z.querySelector("a[href^='land.html']"); if(l) location.href=l.getAttribute("href"); });
@@ -60,7 +61,7 @@ function kopfBL(){
       return '<path d="M'+x+' '+ende+'V'+(y+37.5).toFixed(1)+'" '+st+'/><text x="'+x+'" y="'+(y+35).toFixed(1)+'"'+tst+'>'+((B.bilanz||[]).filter(function(b){ return b.platz===q; }).length>1?'=':'')+q+'. '+name+'</text><g transform="translate('+tx+' '+y.toFixed(1)+') scale(.6)">'; });
     if(ok===9) art = neu.replace(/(<g clip-path="url\(#blsh\)") opacity="\.9"/g,'$1').replace('</svg></div>','<text x="13" y="110" font-size="7.5" style="fill:#c5d0f0;stroke:none">Höhe = Platz im Gesamtbild</text></svg></div>'); })();
   if(new URLSearchParams(location.search).get("bg")==="weg") art = artW;
-  return '<section class="hero blhero">'+art+'<p class="frage">Wie stehen die Bundesländer da?</p><p class="sub">Wer liegt vorne, wer holt auf, wer fällt zurück? Platz im Vergleich und Entwicklung in fünf Jahren.</p>'+ansicht()+'</section>'; }
+  return '<section class="hero blhero">'+art+'<p class="frage">Wie stehen die Bundesländer da?</p><p class="sub">Wer liegt vorne, wer holt auf, wer fällt zurück? Platz im Vergleich und Entwicklung über ein bis fünf Jahre.</p>'+ansicht()+'</section>'; }
 function ansicht(){ return '<div class="zst" id="zstl" role="group" aria-label="Ansicht"><span class="zl">Ansicht:</span><button type="button" data-ans=""'+(ZSTL||FANS==="neu"?'':' class="on"')+'>Alle Kennzahlen <span class="note">('+N_ALLE+')</span></button><span class="zwrap"><button type="button" data-ans="land"'+(ZSTL&&FANS!=="neu"?' class="on"':'')+'>Nur mit Landeseinfluss <span class="note">('+N_LAND+')</span>'+infoIcon("Zeigt nur Kennzahlen, die das Land direkt oder teilweise beeinflussen kann.")+'</button></span>'+'<button type="button" data-fa="'+(FANS==="neu"?'':'neu')+'"'+(FANS==="neu"?' class="on"':'')+'>Neu <span class="note">('+(B.indikatoren.filter(function(i){ return !i.ausgeblendet && istNeuBL(i); }).length)+')</span></button>'+'</div>'; }
 var PROPORZ = 'Proporz: Alle Parteien im Landtag ab einer bestimmten Stärke bekommen automatisch Sitze in der Landesregierung, im Verhältnis zu ihrem Wahlergebnis. Es wird keine Koalition verhandelt. In Niederösterreich und Oberösterreich gilt das bis heute, die übrigen Länder haben es abgeschafft.';
 var AUF = {};
@@ -78,21 +79,30 @@ function regierungen(){
 }
 function pokal(p){ if(p>3) return ""; var c=p===1?"#e3b02d":p===2?"#aeb4bd":"#c47a3a", t=p===1?"Gold":p===2?"Silber":"Bronze";
   return '<svg class="pokal" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Pokal '+t+'"><title>Platz '+p+'</title><path fill="'+c+'" d="M6 3h12v3h3v2.5c0 2.2-1.8 4-4 4h-.4A5 5 0 0 1 13 15.4V18h3v3H8v-3h3v-2.6a5 5 0 0 1-3.6-2.9H7c-2.2 0-4-1.8-4-4V6h3V3zm0 5H5v.5c0 1 .8 1.8 1.8 1.9A9 9 0 0 1 6 8zm12 0c0 .9-.1 1.7-.3 2.4 1-.1 1.8-.9 1.8-1.9V8H18z"/></svg> '; }
+// Vergleichszeitraum im Gesamtbild (1 bis 5 Jahre, Standard 5); gilt nur für diesen Tab
+var VGL_N = 5, VGL = null; try{ VGL_N = Math.min(5, Math.max(1, +sessionStorage.getItem("blJahre")||5)); }catch(e){}
+function jahreT(n){ return n===1 ? "1 Jahr" : n+" Jahren"; }
+function vergleichen(){ VGL = window.blVergleich(B, B.indikatoren, B.bilanz, VGL_N); }
+if(B && B.bilanz) vergleichen();
+document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("[data-vj]"); if(!b) return; VGL_N = +b.getAttribute("data-vj"); try{ sessionStorage.setItem("blJahre", VGL_N); }catch(x){}
+  vergleichen(); var y = window.scrollY; seite(); window.scrollTo(0,y); var q = document.querySelector('[data-vj="'+VGL_N+'"]'); if(q) q.focus({preventScroll:true}); });
 function gesamt(){
-  var n = B.bilanz.length ? B.bilanz[0].n : 0;
-  var h = '<div class="card" id="gesamtbild"><h2>Gesamtbild'+infoIcon("Ø = durchschnittlicher Platz über alle "+n+" Kennzahlen mit Wertung, ähnliche zählen als eine. Je niedriger, desto weiter vorne. ▲ und ▼ zeigen den Platz gegenüber vor fünf Jahren, ↑ und ↓ rechts, wie viele Kennzahlen sich in fünf Jahren verbessert oder verschlechtert haben. Das bewertet nicht die Landesregierung: Die meisten Werte hängen nur teilweise von ihr ab.")+'</h2>';
-  h += '<div class="gz gzh" aria-hidden="true"><span></span><span class="note">Heute</span><span class="gzs note">Seit 5 Jahren</span></div>';
+  var n = B.bilanz.length ? B.bilanz[0].n : 0, seitT = "Seit "+jahreT(VGL_N), vorT = "vor "+(VGL_N===1 ? "einem Jahr" : jahreT(VGL_N));
+  var h = '<div class="card" id="gesamtbild"><h2>Gesamtbild'+infoIcon("Ø = durchschnittlicher Platz über alle "+n+" Kennzahlen mit Wertung, ähnliche zählen als eine. Je niedriger, desto weiter vorne. Rechts steht der Vergleich mit früher, den Zeitraum wählst du selbst. Dafür zählen nur Kennzahlen, die für den ganzen Zeitraum Daten haben. Das bewertet nicht die Landesregierung: Die meisten Werte hängen nur teilweise von ihr ab.")+'</h2>';
+  h += '<div class="vjw" role="group" aria-label="Vergleichszeitraum in Jahren"><span class="note">Jahre zurück</span>'+[1,2,3,4,5].map(function(k){ return '<button type="button" data-vj="'+k+'" aria-pressed="'+(k===VGL_N)+'"'+(k===VGL_N?' class="on"':'')+'>'+k+'</button>'; }).join("")+'</div>';
+  h += '<div class="gz gzh" aria-hidden="true"><span></span><span class="note">Heute</span><span class="gzs note">'+seitT+'</span></div>';
   h += '<div class="gz gzh gzh2" aria-hidden="true"><span></span><span class="note gzo">Ø-Platz</span><span class="note gzp">Platz</span><span class="note gzk">Kennzahlen</span></div>';
   h += B.bilanz.filter(function(b,ix){ return AUF.ges || ix===0; }).map(function(b){ var l = B.laender.filter(function(x){return x.code===b.code})[0];
     var key = "gesamt|"+b.code, klick = !!b.besserListe, offen = klick && SA_OFFEN===key;
-    var z = '<div class="gz'+(klick?" sg":"")+(hl===b.code?" at":"")+'"'+(klick?' data-sa="'+key+'" tabindex="0" role="button" aria-expanded="'+offen+'"':'')+'><span><b>'+gleichZeichen(B.bilanz,'platz',b.platz)+b.platz+'.</b> '+pokal(b.platz)+b.name+'</span><span class="note">Ø '+b.durchschnittsrang.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+'</span><span class="note gzpl'+(b.platzVor!=null&&b.platzVor!==b.platz?(b.platzVor>b.platz?' up':' dn'):'')+'">'+(b.platzVor!=null?(b.platzVor===b.platz?'±0':(b.platzVor>b.platz?'▲ ':'▼ ')+Math.abs(b.platzVor-b.platz)):'')+'</span><span class="gzc"><span class="good">'+b.besser+' ↑</span> <span class="bad">'+b.schlechter+' ↓</span></span></div>';
+    var z = '<div class="gz'+(klick?" sg":"")+(hl===b.code?" at":"")+'"'+(klick?' data-sa="'+key+'" tabindex="0" role="button" aria-expanded="'+offen+'"':'')+'><span><b>'+gleichZeichen(B.bilanz,'platz',b.platz)+b.platz+'.</b> '+pokal(b.platz)+b.name+'</span><span class="note">Ø '+b.durchschnittsrang.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+'</span><span class="note gzpl'+(b.platzVor!=null&&b.platzVor!==b.platzJetzt?(b.platzVor>b.platzJetzt?' up':' dn'):'')+'">'+(b.platzVor!=null?(b.platzVor===b.platzJetzt?'±0':(b.platzVor>b.platzJetzt?'▲ ':'▼ ')+Math.abs(b.platzVor-b.platzJetzt)):'')+'</span><span class="gzc"><span class="good">'+b.besser+' ↑</span> <span class="bad">'+b.schlechter+' ↓</span></span></div>';
     if(offen){ var lk = function(l,t){ return l.length ? l.map(function(i){ return kmLink(i,t); }).join(", ") : "keine"; };
-      z += '<p class="note sad"><b>Letzte fünf Jahre, '+b.n+' Kennzahlen ('+b.unveraendert+' unverändert).</b><br><b>Verbessert:</b> '+lk(b.besserListe,"gut")+'<br><b>Verschlechtert:</b> '+lk(b.schlechterListe,"schlecht")+'</p>'; }
+      z += '<p class="note sad"><b>'+(b.platzVor===b.platzJetzt ? 'Platz '+b.platzJetzt+' wie '+vorT : 'Von Platz '+b.platzVor+' auf Platz '+b.platzJetzt)+'.</b> '+b.nVergleich+' Kennzahlen, '+b.unveraendert+' unverändert.<br><b>Verbessert:</b> '+lk(b.besserListe,"gut")+'<br><b>Verschlechtert:</b> '+lk(b.schlechterListe,"schlecht")+'</p>'; }
     return z;
   }).join("");
   if(AUF.ges) (function(){ var c={}, n=0; B.indikatoren.forEach(function(i){ if(!i.typ||i.typ==="neutral"||i.ausgeblendet||i.sichtAus) return; var y=String(i.periode||"").slice(0,4); if(!y) return; c[y]=(c[y]||0)+1; n++; });
     var ys=Object.keys(c).sort(); if(ys.length) h += '<p class="note gslegende"><b>Datenjahre:</b> Das Gesamtbild beruht auf '+n+' Kennzahlen mit Wertung. Ihr jeweils jüngster Stand reicht von '+ys[0]+' bis '+ys[ys.length-1]+' ('+ys.map(function(y){ return c[y]+'× '+y; }).join(", ")+'). Es mischt daher unterschiedlich aktuelle Werte.</p>'; })();
-  if(AUF.ges) h += '<p class="note gslegende"><b>Seit 5 Jahren, Spalte „Platz“:</b> ▲/▼ = so viele Plätze besser/schlechter im Gesamtbild als vor fünf Jahren. <b>Spalte „Kennzahlen“:</b> ↑/↓ = bei so vielen einzelnen Kennzahlen hat sich das Land verbessert/verschlechtert.</p>';
+  if(AUF.ges) h += '<p class="note gslegende"><b>'+seitT+':</b> Damals und heute zählen dieselben '+VGL.dabei.length+' Kennzahlen, der Platz kann daher vom heutigen Gesamtbild abweichen. Die Pfeile zeigen, wie viele besser oder schlechter wurden, ähnliche zählen als eine.</p>'
+    + (VGL.fehlt.length ? '<p class="note gslegende"><b>Nicht im Vergleich</b> (keine Daten für genau diesen Zeitraum): '+VGL.fehlt.map(function(i){ return i.name; }).join(", ")+'.</p>' : '');
   return h + '<p class="note gshint">Zeigt, wo ein Land steht, nicht die Arbeit der Landesregierung.</p>' + zbtn("ges",0,"Alle "+B.bilanz.length) + '</div>';
 }
 var SA_OFFEN = "";

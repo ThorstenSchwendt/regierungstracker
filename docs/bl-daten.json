@@ -1,8 +1,15 @@
 {
- "aktualisiert": "2026-12-28",
+ "aktualisiert": "2027-01-01",
  "beispiel": false,
  "quelle": "Eurostat (Regionaldaten, NUTS 2)",
  "jahreTrend": 5,
+ "inflation": {
+  "2020": 1.4,
+  "2021": 2.8,
+  "2022": 8.6,
+  "2023": 7.8,
+  "2024": 2.9
+ },
  "gruppen": [
   "Wirtschaft und Arbeit",
   "Wohnen und Kosten",
@@ -568,6 +575,7 @@
    "erklaerung": "Wie viel Wirtschaftsleistung pro Einwohner im Bundesland erbracht wird. Ohne Wertung: Die Wirtschaftsleistung zählt dort, wo gearbeitet wird, nicht, wo die Menschen wohnen. Was Pendler aus Niederösterreich oder dem Burgenland in Wien erwirtschaften, steht in Wien. Das hebt Wien an und drückt die Nachbarländer, der Wert sagt deshalb nicht direkt etwas über das Einkommen der Menschen im Land aus. Für den Vergleich dient die Wirtschaftsleistung je Erwerbstätigem (Produktivität) und das Haushaltseinkommen pro Kopf am Wohnort. Die Werte sind nominal und nicht um Preisunterschiede bereinigt.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2019",
@@ -894,6 +902,7 @@
    "erklaerung": "Der Anteil der Menschen ohne Arbeit, die aktiv eine suchen, nach der Erhebung der Statistik Austria für Eurostat. Die Zahl liegt tiefer als die AMS-Quote, weil sie anders gezählt wird. Hier ohne Wertung, weil die Stichprobe pro Bundesland klein ist und die AMS-Quote (Vollerhebung) schon gewertet wird, damit Arbeitslosigkeit nicht doppelt zählt.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2020",
@@ -1179,6 +1188,7 @@
    "erklaerung": "Wie viele Menschen zwischen 20 und 64 Jahren erwerbstätig sind. Teilzeit zählt voll mit.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2020",
@@ -1464,6 +1474,7 @@
    "erklaerung": "Wie viele Frauen zwischen 20 und 64 Jahren erwerbstätig sind. Teilzeit zählt voll mit. Das Angebot an Kinderbetreuung spielt dabei eine Rolle. Ohne Wertung, weil die allgemeine Beschäftigungsquote schon gewertet wird und viele persönliche Entscheidungen dahinterstehen.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2020",
@@ -1749,6 +1760,7 @@
    "erklaerung": "Wie viele Erwachsene sich aktuell weiterbilden, etwa in Kursen oder Lehrgängen.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2020",
@@ -2034,6 +2046,7 @@
    "erklaerung": "Wie viele Menschen zwischen 55 und 64 Jahren erwerbstätig sind. Zeigt, wie lange Menschen im Berufsleben bleiben. Teilzeit zählt voll mit.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -2319,6 +2332,7 @@
    "erklaerung": "Wie viel Geld den Haushalten nach Steuern und Sozialleistungen pro Kopf zur Verfügung steht, nach dem Wohnort der Haushalte (nicht dem Arbeitsort). Die Werte sind nominal und nicht um regionale Preisunterschiede bereinigt: In teureren Regionen reicht dasselbe Einkommen weniger weit. Für Österreichs Bundesländer liegt kein aktueller regionaler Preisindex vor.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": "real",
    "trendInfo": "Pfeil und Farbe zeigen die Veränderung nach Abzug der Teuerung (2019 bis 2024: 25,6 %, Statistik Austria). Grün: mehr als 3 % stärker gestiegen als die Preise. Rot: mehr als 3 % schwächer.",
    "periode": "2024",
    "vorPeriode": "2019",
@@ -2613,6 +2627,7 @@
    "erklaerung": "Der Anteil der Bevölkerung, der von Armut oder sozialer Ausgrenzung bedroht ist (AROPE-Kennzahl). Sie stammt aus einer Haushaltsbefragung, die Werte pro Bundesland sind daher ungenau.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2021",
@@ -2838,6 +2853,7 @@
    "erklaerung": "Wie alt ein neugeborenes Kind im Schnitt würde, wenn die heutigen Sterberaten dauerhaft gelten.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2019",
@@ -3123,6 +3139,7 @@
    "erklaerung": "Wie viele Jahre ein 65-jähriger Mensch im Schnitt noch leben würde, wenn die heutigen Sterberaten gelten. Sie zeigt, wie es um die Gesundheit im Alter steht, und ist weniger von früher Sterblichkeit abhängig.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2019",
@@ -3408,6 +3425,7 @@
    "erklaerung": "Um wie viel Prozent die Einwohnerzahl in fünf Jahren gewachsen oder gesunken ist. Darunter steht die aktuelle Einwohnerzahl. Ohne Wertung.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": "Die Zahl selbst ist die Veränderung von 2020 bis 2025, deshalb gibt es keinen Pfeil.",
    "periode": "2025",
    "vorPeriode": "2020",
@@ -3743,6 +3761,7 @@
    "erklaerung": "Um wie viel Prozent die Einwohnerzahl im letzten Jahr gewachsen oder gesunken ist. Darunter steht die aktuelle Einwohnerzahl. Ohne Wertung.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": "Die Zahl selbst ist die Veränderung von 2024 bis 2025, deshalb gibt es keinen Pfeil.",
    "periode": "2025",
    "vorPeriode": "2024",
@@ -4078,6 +4097,7 @@
    "erklaerung": "Das Alter, bei dem die Hälfte der Bevölkerung jünger und die andere Hälfte älter ist. Ohne Wertung: Ein niedriges Alter steht für viele junge Menschen und Zuzug, ein hohes für viele Ältere. Das hat Vor- und Nachteile.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2020",
@@ -4363,6 +4383,7 @@
    "erklaerung": "Wie viele Menschen ab 65 Jahren auf 100 Menschen zwischen 15 und 64 Jahren kommen. Ein hoher Wert bedeutet, dass weniger Menschen im Erwerbsalter für Pensionen und Pflege aufkommen. Ohne Wertung, weil er vor allem Folge der Alterung und der Zu- und Abwanderung ist.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2020",
@@ -4648,6 +4669,7 @@
    "erklaerung": "Wie viele junge Menschen weder einen Job haben noch eine Schule, Lehre oder Weiterbildung besuchen. Die Stichprobe ist pro Bundesland klein, die Werte schwanken deshalb von Jahr zu Jahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2020",
@@ -4933,6 +4955,7 @@
    "erklaerung": "Wie dicht ein Bundesland besiedelt ist. Wien ist als Großstadt weit vorne, die Alpenländer liegen niedrig, weil viel Fläche unbewohnbar ist.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2019",
@@ -5259,6 +5282,7 @@
    "erklaerung": "Wie viele Kinder eine Frau im Schnitt bekommen würde, wenn die heutigen Geburtenraten ihr Leben lang gelten. Etwa 2,1 wären nötig, um die Bevölkerung ohne Zuwanderung stabil zu halten.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2019",
@@ -5544,6 +5568,7 @@
    "erklaerung": "Wie viele Erwachsene einen Abschluss auf Hochschulniveau haben. In Städten ist der Anteil höher, weil Studierte dorthin ziehen. Ob ein hoher Anteil besser ist, ist Ansichtssache, etwa weil Lehre und Meisterprüfungen nicht mitzählen. Deshalb ohne Wertung.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2020",
@@ -5829,6 +5854,7 @@
    "erklaerung": "Wie viele junge Menschen nach der Pflichtschule keine Ausbildung mehr machen. Die Stichprobe ist klein, die Werte schwanken deshalb von Jahr zu Jahr. Ohne Wertung, weil nicht für alle neun Länder Werte vorliegen.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2019",
@@ -6005,6 +6031,7 @@
    "erklaerung": "Wie viel öffentliche Stellen und Unternehmen im Land für Forschung ausgeben, gemessen an seiner Wirtschaftsleistung. Die Erhebung findet nur alle zwei Jahre statt.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2023",
    "vorPeriode": "2019",
@@ -6230,6 +6257,7 @@
    "erklaerung": "Wie viele Menschen bei Verkehrsunfällen sterben, bezogen auf die Einwohnerzahl. Die Zahlen sind klein und schwanken von Jahr zu Jahr stark.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2019",
@@ -6515,6 +6543,7 @@
    "erklaerung": "Wie viele Menschen mehr zu- als wegziehen, pro 1.000 Einwohner. Zählt Zuzug aus dem Ausland und aus anderen Bundesländern. Ein negativer Wert heißt mehr Wegzug als Zuzug. Ohne Wertung.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2019",
@@ -6800,6 +6829,7 @@
    "erklaerung": "Wie viele von 1.000 lebend geborenen Kindern das erste Lebensjahr nicht überleben. Die Zahlen sind klein und schwanken von Jahr zu Jahr stark, in kleinen Bundesländern besonders. Gewertet wird: niedriger ist besser.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2019",
@@ -7085,6 +7115,7 @@
    "erklaerung": "Wie viele Krankenhausbetten auf 100.000 Einwohner kommen. Ohne Wertung: Viele Betten können gute Versorgung heißen, aber auch viele stationäre Aufnahmen statt ambulanter Behandlung.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2021",
@@ -7300,6 +7331,7 @@
    "erklaerung": "Der Durchschnitt aus dem mittleren Kaufpreis pro Quadratmeter bei Wohnungen und bei Häusern (ohne Grundstück), aus allen Kaufverträgen im Grundbuch. Beide Werte einzeln siehst du über die Auswahl oben. Ohne Wertung: Niedrige Preise sind für Kaufinteressierte gut, hohe für Eigentümer, ein Urteil hängt also vom Blickwinkel ab. Pfeil = Veränderung zum Vorjahr, Vorjahreswerte werden von Statistik Austria revidiert.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -7450,6 +7482,7 @@
    "erklaerung": "Der mittlere Kaufpreis pro Quadratmeter bei Wohnungen. Ohne Wertung, weil niedrige Preise für Kaufinteressierte gut und für Eigentümer schlecht sind. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -7600,6 +7633,7 @@
    "erklaerung": "Der mittlere Kaufpreis pro Quadratmeter bei Wohnhäusern, ohne Grundstücksfläche. Ohne Wertung, weil niedrige Preise für Kaufinteressierte gut und für Eigentümer schlecht sind. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -7750,6 +7784,7 @@
    "erklaerung": "Wie viele Unternehmen pro 1.000 Unternehmen insolvent wurden (eröffnete Verfahren und mangels Vermögen nicht eröffnete). Als Zahl der Unternehmen dienen die Kammermitgliedschaften der Wirtschaftskammern, das ist eine Näherung: Freie Berufe und Landwirtschaft fehlen, und manche Unternehmen haben mehrere Mitgliedschaften. Darunter steht die Gesamtzahl. Ohne Wertung, wie im EU-Vergleich: Insolvenzen hängen stark von Konjunktur und Branchen ab, und manche holen nur Pleiten aus früheren Jahren nach. Pfeil = Veränderung zum Vorjahr. Die Zahl pro Einwohner siehst du über die Auswahl oben.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -7909,6 +7944,7 @@
    "erklaerung": "Wie viele Unternehmen pro 100.000 Einwohner insolvent wurden. Ohne Wertung. Länder mit vielen Unternehmen haben auch mehr Insolvenzen, besser vergleichbar ist deshalb die Zahl pro Unternehmen. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -8068,6 +8104,7 @@
    "erklaerung": "Wie viele Unternehmen es pro 1.000 Einwohner gibt, gemessen an den Mitgliedschaften in der Wirtschaftskammer (aktiv und ruhend). Das ist eine Näherung: Freie Berufe und Landwirtschaft fehlen, und manche Unternehmen haben mehrere Mitgliedschaften. Ohne Wertung: Die Höhe hängt von der Wirtschaftsstruktur ab (viele Ein-Personen-Unternehmen oder wenige große), gewertet wird deshalb das Wachstum der Unternehmenszahl, siehe Unternehmenswachstum. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -8227,6 +8264,7 @@
    "erklaerung": "Wie viele Straftaten pro 100.000 Einwohner angezeigt wurden, alle Delikte zusammen. Darunter steht die Gesamtzahl. Ohne Wertung: Angezeigte Straftaten je Einwohner hängen stark von Touristen, Pendlern und dem Anzeigeverhalten ab und sind zwischen Stadt und Land kaum vergleichbar. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -8363,7 +8401,91 @@
      "zus": "194.625 Anzeigen"
     }
    ],
-   "reihe": null,
+   "reihe": {
+    "jahre": [
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      2702.45,
+      3110.71,
+      5555.09,
+      4506.22,
+      3899.97,
+      3984.89
+     ],
+     "AT12": [
+      3643.32,
+      3505.04,
+      4043.92,
+      4513.34,
+      4427.51,
+      4447.89
+     ],
+     "AT13": [
+      7978.17,
+      7505.82,
+      8713.17,
+      9407.97,
+      9721.05,
+      9595.53
+     ],
+     "AT21": [
+      3738.87,
+      3736.77,
+      4348.17,
+      4496.61,
+      4633.31,
+      4478.55
+     ],
+     "AT22": [
+      3756.83,
+      3690.39,
+      4388.78,
+      4515.97,
+      4597.41,
+      4825.92
+     ],
+     "AT31": [
+      4014.82,
+      3721.9,
+      4235.69,
+      4502.88,
+      4425.98,
+      4349.28
+     ],
+     "AT32": [
+      5029.1,
+      4601.67,
+      5628.09,
+      6037.34,
+      5882.46,
+      5709.74
+     ],
+     "AT33": [
+      4747.28,
+      4127.06,
+      5151.54,
+      5485.13,
+      5409.36,
+      5511.41
+     ],
+     "AT34": [
+      5116.34,
+      4618.06,
+      5253.76,
+      5534.52,
+      5614.27,
+      6292.38
+     ]
+    }
+   },
    "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025 (Tabellen 31 bis 39)",
    "quelleUrl": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
    "zustaendig": "kaum",
@@ -8386,6 +8508,7 @@
    "erklaerung": "Wie viele der angezeigten Straftaten aufgeklärt wurden. Gewertet wird: höher ist besser. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -8513,7 +8636,91 @@
      "prozent": 2.8
     }
    ],
-   "reihe": null,
+   "reihe": {
+    "jahre": [
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      59.1,
+      52.6,
+      35,
+      45,
+      53.9,
+      55.9
+     ],
+     "AT12": [
+      55.5,
+      56.5,
+      53.6,
+      52.7,
+      54.6,
+      54.6
+     ],
+     "AT13": [
+      44.8,
+      45.9,
+      43.9,
+      44.3,
+      43.4,
+      44.6
+     ],
+     "AT21": [
+      61.8,
+      63.3,
+      59,
+      59.3,
+      61.6,
+      61.3
+     ],
+     "AT22": [
+      58.8,
+      58.1,
+      56.7,
+      56.3,
+      57.9,
+      58.7
+     ],
+     "AT31": [
+      61.7,
+      63.4,
+      59.5,
+      59.4,
+      61,
+      60.7
+     ],
+     "AT32": [
+      56.8,
+      59.4,
+      56.3,
+      55.7,
+      55.8,
+      58.2
+     ],
+     "AT33": [
+      62,
+      65.1,
+      61.7,
+      59.6,
+      60.1,
+      59.5
+     ],
+     "AT34": [
+      62.2,
+      63.3,
+      61.4,
+      62.5,
+      64.2,
+      63.6
+     ]
+    }
+   },
    "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025 (Tabellen 31 bis 39)",
    "quelleUrl": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
    "zustaendig": "kaum",
@@ -8536,6 +8743,7 @@
    "erklaerung": "Die Arbeitslosenquote, wie sie das AMS meldet und wie sie in den Nachrichten genannt wird. Sie ist höher als die internationale Quote von Eurostat, weil sie anders gezählt wird: Es zählen nur beim AMS vorgemerkte Arbeitslose im Verhältnis zu den unselbständig Beschäftigten plus Arbeitslosen. Sie beruht auf einer Vollerhebung und ist deshalb pro Bundesland verlässlicher als die Stichprobe von Eurostat. Gewertet wird: weniger ist besser. Pfeil = Veränderung zum Vorjahr, im Verlauf siehst du alle Jahre seit 2020.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -8770,6 +8978,7 @@
    "erklaerung": "Wie viele Menschen aus dem Ausland pro 1.000 Einwohner zugezogen sind (Hauptwohnsitz). Darunter steht die Gesamtzahl. Ohne Wertung. Für diesen Wert liegt nur ein Jahr vor, deshalb gibt es keinen Pfeil.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": null,
@@ -8929,6 +9138,7 @@
    "erklaerung": "Wie viele Menschen pro 1.000 Einwohner ins Ausland weggezogen sind (Hauptwohnsitz abgemeldet). Darunter steht die Gesamtzahl. Ohne Wertung. Für diesen Wert liegt nur ein Jahr vor, deshalb gibt es keinen Pfeil.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": null,
@@ -9088,6 +9298,7 @@
    "erklaerung": "Um wie viel Prozent die Zahl der Unternehmen in fünf Jahren gewachsen oder gesunken ist, gemessen an den Mitgliedschaften in der Wirtschaftskammer (aktiv und ruhend). Darunter steht die aktuelle Gesamtzahl. Gewertet wird: stärkeres Wachstum gilt als besser, als Zeichen für eine lebendige Wirtschaft. Das ist eine vereinfachte Einordnung: Freie Berufe und Landwirtschaft fehlen, manche Unternehmen haben mehrere Mitgliedschaften, und das Wachstum kann auch aus vielen kleinen Gründungen kommen.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": "Die Zahl selbst ist die Veränderung von 2020 bis 2025, deshalb gibt es keinen Pfeil.",
    "periode": "2025",
    "vorPeriode": "2020",
@@ -9331,6 +9542,7 @@
    "erklaerung": "Wie viele stationäre Aufenthalte in Spitälern es pro 1.000 Einwohner gab (Aufnahmen, Entlassungen und Verstorbene gemittelt, alle Krankenanstalten). Darunter steht die Gesamtzahl. Ohne Wertung: Mehr Aufenthalte können für einen schlechteren Gesundheitszustand stehen, aber auch für ein dichteres Angebot oder mehr Patienten aus anderen Bundesländern, denn gezählt wird nach dem Standort des Spitals, nicht nach dem Wohnort. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -9490,6 +9702,7 @@
    "erklaerung": "Wie viele Übernachtungen von Gästen es im Jahr je Einwohner gibt. Ein Maß für die Bedeutung des Tourismus. Ohne Wertung: Viel Tourismus bringt Einkommen, kann aber auch Verkehr und hohe Wohnkosten bedeuten. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -9640,6 +9853,7 @@
    "erklaerung": "Wie viele Erwerbstätige zwischen 20 und 64 Jahren in Teilzeit arbeiten. Ohne Wertung: Teilzeit kann ein Wunsch sein (Familie, Gesundheit) oder aus Mangel an Vollzeitstellen oder Kinderbetreuung entstehen. Pfeil = Veränderung zum Vorjahr, die Stichprobe pro Bundesland ist klein.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -9790,6 +10004,7 @@
    "erklaerung": "Um wie viele Prozentpunkte die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Ohne Wertung. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -9940,6 +10155,7 @@
    "erklaerung": "Wie viel in einem Land im Jahr investiert wird (Maschinen, Anlagen, Gebäude, Bauten, Infrastruktur), im Verhältnis zur Wirtschaftsleistung. Enthalten sind Investitionen von Unternehmen, Staat und Haushalten (zum Beispiel Wohnbau). Ohne Wertung: In Wien ist die Wirtschaftsleistung wegen der Einpendler hoch, das drückt die Quote, und Großprojekte lassen die Quote einzelner Jahre stark schwanken. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2023",
    "vorPeriode": "2022",
@@ -10090,6 +10306,7 @@
    "erklaerung": "Wie viel Wirtschaftsleistung ein Erwerbstätiger im Land im Jahr erbringt (Produktivität), Bruttoregionalprodukt geteilt durch alle Erwerbstätigen am Arbeitsort. Beide Größen werden dort gezählt, wo gearbeitet wird, der Pendlereffekt hebt sich deshalb weitgehend auf, anders als bei der Wirtschaftsleistung pro Kopf. Gewertet wird: höher ist besser. Der Wert hängt stark von der Branchenstruktur ab (Industrie, Finanzwirtschaft und Energie erzielen mehr als Tourismus) und ist nominal, nicht um Preisunterschiede bereinigt. Pfeil und Farbe zeigen den Vergleich mit dem Schnitt, weil die Werte nominal überall steigen.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": "schnitt",
    "trendInfo": "Die Teuerung ist nicht abgezogen, deshalb steigt der Wert überall. Pfeil und Farbe vergleichen mit dem Schnitt seit 2023 (3,4 %). Grün: mehr als 2 Prozentpunkte stärker gewachsen. Rot: mehr als 2 schwächer.",
    "periode": "2024",
    "vorPeriode": "2023",
@@ -10217,7 +10434,91 @@
      "prozent": 4.3
     }
    ],
-   "reihe": null,
+   "reihe": {
+    "jahre": [
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      73057.29,
+      71565.25,
+      74477.23,
+      80212.02,
+      87132.07,
+      90897.68
+     ],
+     "AT12": [
+      85373.03,
+      81270.16,
+      84744.32,
+      91318.3,
+      97378.64,
+      100889.62
+     ],
+     "AT13": [
+      92719.68,
+      91268.65,
+      96600.52,
+      100100.92,
+      106406.42,
+      109658.22
+     ],
+     "AT21": [
+      81633.15,
+      81425.07,
+      84812.03,
+      94027.82,
+      103664.99,
+      103818.33
+     ],
+     "AT22": [
+      79910.45,
+      77753.48,
+      80688.16,
+      87307.77,
+      92430.93,
+      96927.69
+     ],
+     "AT31": [
+      89204.31,
+      87117.11,
+      91001.37,
+      97092.12,
+      101525.59,
+      103534.68
+     ],
+     "AT32": [
+      90602,
+      90056.51,
+      93935.96,
+      105086.34,
+      109365.97,
+      113407.2
+     ],
+     "AT33": [
+      83768.16,
+      81667.47,
+      82565.95,
+      92222.51,
+      98646.42,
+      103190.12
+     ],
+     "AT34": [
+      92921.53,
+      91862.98,
+      102841.7,
+      116419.8,
+      108409.46,
+      113126.36
+     ]
+    }
+   },
    "quelle": "Eurostat (nama_10r_2gdp durch nama_10r_3empers), Regionale Gesamtrechnungen",
    "quelleUrl": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table",
    "zustaendig": "kaum",
@@ -10240,6 +10541,7 @@
    "erklaerung": "Wie viele Kinder unter 3 Jahren in einem Kindertagesheim betreut werden (ohne Tageseltern). Ohne Wertung: Mehr Betreuung erleichtert Eltern die Arbeit, aber wie viele Kinder unter 3 außer Haus betreut werden sollen, wird unterschiedlich gesehen. Pfeil = Veränderung zum Vorjahr (Schuljahr 2024/25).",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2026",
    "vorPeriode": "2025",
@@ -10390,6 +10692,7 @@
    "erklaerung": "Wie viele der betreuten Kinder von 3 bis 5 Jahren einen Platz haben, dessen Öffnungszeiten zu einem Vollzeitjob der Eltern passen. Das heißt: mindestens 47 Wochen im Jahr und 45 Stunden pro Woche offen, an vier Tagen mindestens 9,5 Stunden, mit Mittagessen (Vereinbarkeitsindikator für Familie und Beruf, VIF). Ohne Wertung: Wie viel ganztägige Betreuung es geben soll, wird politisch unterschiedlich gesehen. Pfeil = Veränderung zum Schuljahr 2024/25.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2026",
    "vorPeriode": "2025",
@@ -10549,6 +10852,7 @@
    "erklaerung": "Wie viel Boden je Einwohner für Gebäude, Straßen, Betriebe, Freizeit und Energie genutzt wird und damit der Landwirtschaft und Natur fehlt. Nur ein Teil davon ist wirklich versiegelt, Gärten zählen zum Beispiel mit. Darunter steht, wie stark die gesamte Fläche von 2022 bis 2025 gewachsen ist. Ohne Wertung: Der Wert hängt vor allem davon ab, wie dicht ein Land besiedelt ist. Es gibt keinen Pfeil, weil die neue Messmethode erst zwei Erhebungen kennt und ein Teil der Änderungen technisch bedingt ist.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": null,
@@ -10708,6 +11012,7 @@
    "erklaerung": "Um wie viel die Einnahmen von Land und Gemeinden zusammen über oder unter ihren Ausgaben liegen, je Einwohner. Minus heißt Defizit. Land und Gemeinden sind zusammengezählt, damit Wien vergleichbar ist, das beides zugleich ist. Darunter steht der gesamte Betrag. Gewertet wird wie beim Defizit im EU-Vergleich: ein geringeres Defizit ist besser. In Krisen kann ein Defizit aber sinnvoll sein. Pfeil = Veränderung zum Vorjahr. Die Werte für 2025 können noch leicht geändert werden.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -10844,7 +11149,91 @@
      "zus": "-395 Mio. €"
     }
    ],
-   "reihe": null,
+   "reihe": {
+    "jahre": [
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      0,
+      -385.12,
+      -161.3,
+      -494.61,
+      -1026.66,
+      -1308.86
+     ],
+     "AT12": [
+      -415.61,
+      -58.55,
+      333.18,
+      -300.87,
+      -454.25,
+      -389.58
+     ],
+     "AT13": [
+      -343.24,
+      -535.15,
+      119.59,
+      -623.58,
+      -898.91,
+      -1216.79
+     ],
+     "AT21": [
+      -151.44,
+      -7.12,
+      467.66,
+      -79.09,
+      -463.37,
+      -315.74
+     ],
+     "AT22": [
+      -478.18,
+      -105.85,
+      318.46,
+      -180.21,
+      -874.15,
+      -777.69
+     ],
+     "AT31": [
+      -130.18,
+      -109.65,
+      483.01,
+      17.07,
+      -71.23,
+      -44.28
+     ],
+     "AT32": [
+      -268.62,
+      -112.36,
+      373.26,
+      -367.73,
+      -561.7,
+      -574.33
+     ],
+     "AT33": [
+      -628.27,
+      -623.6,
+      96.85,
+      -365.61,
+      -530.95,
+      -352.34
+     ],
+     "AT34": [
+      -652.16,
+      -390.75,
+      858.91,
+      -378.94,
+      -680.53,
+      -514.83
+     ]
+    }
+   },
    "quelle": "Statistik Austria (ESVG 2010), aus dem Jahresbericht des Fiskalrats, Dezember 2026, Tabelle 18",
    "quelleUrl": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
    "zustaendig": "teils",
@@ -10867,6 +11256,7 @@
    "erklaerung": "Wie viel Schulden Land und Gemeinden zusammen haben, je Einwohner und nach einer einheitlichen europäischen Methode. Ausgelagerte Gesellschaften, die zum Staat zählen, sind enthalten. Für Wien ist beides eins. Darunter steht der gesamte Betrag. Gewertet wird: niedriger ist besser. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -11003,7 +11393,91 @@
      "zus": "10.844 Mio. €"
     }
    ],
-   "reihe": null,
+   "reihe": {
+    "jahre": [
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      4822.78,
+      5361.31,
+      5413.62,
+      5739.42,
+      6607.03,
+      8201.07
+     ],
+     "AT12": [
+      6792.19,
+      6705.39,
+      6680.03,
+      6699.36,
+      7245.94,
+      7547.84
+     ],
+     "AT13": [
+      4445.4,
+      5157.87,
+      4992.25,
+      5514.36,
+      6318.8,
+      7398.85
+     ],
+     "AT21": [
+      6752.27,
+      7139.44,
+      6995.41,
+      7272.61,
+      7666.6,
+      8226.7
+     ],
+     "AT22": [
+      5826.4,
+      6189.67,
+      5902.2,
+      6734.12,
+      7567.33,
+      8527.06
+     ],
+     "AT31": [
+      2752.5,
+      3254.86,
+      3114.66,
+      3052.88,
+      3122.16,
+      3325.91
+     ],
+     "AT32": [
+      2686.2,
+      2841.04,
+      2547.08,
+      2904.92,
+      3651.93,
+      4294.35
+     ],
+     "AT33": [
+      2028.68,
+      2354.94,
+      2486.58,
+      2723.96,
+      2991.1,
+      3318.93
+     ],
+     "AT34": [
+      3049.31,
+      3584.34,
+      3500.35,
+      3695.91,
+      4305.16,
+      5107.05
+     ]
+    }
+   },
    "quelle": "Statistik Austria (ESVG 2010), aus dem Jahresbericht des Fiskalrats, Dezember 2026, Tabelle 21",
    "quelleUrl": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
    "zustaendig": "teils",
@@ -11023,12 +11497,13 @@
    "diffEinheit": "Euro",
    "einheit": "Schulden des Landes ohne Gemeinden zu Jahresende in Euro pro Einwohner (ESVG 2010, mit ausgelagerten Einheiten), darunter die Gesamtsumme",
    "rangText": "Platz 1 = niedrigste Schulden pro Einwohner",
-   "erklaerung": "Wie viel Schulden das Land allein hat, je Einwohner, ohne Gemeinden. Ohne Wertung: Aufgaben sind je nach Land anders zwischen Land und Gemeinden verteilt, und in Wien ist beides eins. Gewertet wird deshalb die Variante mit Land und Gemeinden. Es gibt keinen Pfeil, weil hier nur der Wert für 2025 erfasst ist.",
+   "erklaerung": "Wie viel Schulden das Land allein hat, je Einwohner, ohne Gemeinden. Ohne Wertung: Aufgaben sind je nach Land anders zwischen Land und Gemeinden verteilt, und in Wien ist beides eins. Gewertet wird deshalb die Variante mit Land und Gemeinden. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
-   "ohneTrend": true,
+   "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
-   "vorPeriode": null,
+   "vorPeriode": "2024",
    "schwelle": 140,
    "schwelleArt": "relativ",
    "dataset": "Handdaten",
@@ -11040,13 +11515,13 @@
      "name": "Oberösterreich",
      "kurz": "OÖ",
      "wert": 1726.4520986063994,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
+     "wertVor": 1581.3386358275138,
+     "diff": 145.11,
+     "richtung": "steigend",
      "urteil": null,
      "rang": 1,
-     "rangVor": null,
-     "prozent": null,
+     "rangVor": 1,
+     "prozent": 9.2,
      "zus": "2.651 Mio. €"
     },
     {
@@ -11054,13 +11529,13 @@
      "name": "Tirol",
      "kurz": "Tirol",
      "wert": 1905.7171514543631,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
+     "wertVor": 1693.3644341920435,
+     "diff": 212.35,
+     "richtung": "steigend",
      "urteil": null,
      "rang": 2,
-     "rangVor": null,
-     "prozent": null,
+     "rangVor": 2,
+     "prozent": 12.5,
      "zus": "1.482 Mio. €"
     },
     {
@@ -11068,13 +11543,13 @@
      "name": "Vorarlberg",
      "kurz": "Vbg.",
      "wert": 2277.893264429895,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
+     "wertVor": 1773.2875091774335,
+     "diff": 504.61,
+     "richtung": "steigend",
      "urteil": null,
      "rang": 3,
-     "rangVor": null,
-     "prozent": null,
+     "rangVor": 3,
+     "prozent": 28.5,
      "zus": "938 Mio. €"
     },
     {
@@ -11082,13 +11557,13 @@
      "name": "Salzburg",
      "kurz": "Sbg.",
      "wert": 3596.07992374914,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
+     "wertVor": 2981.736861721953,
+     "diff": 614.34,
+     "richtung": "steigend",
      "urteil": null,
      "rang": 4,
-     "rangVor": null,
-     "prozent": null,
+     "rangVor": 4,
+     "prozent": 20.6,
      "zus": "2.060 Mio. €"
     },
     {
@@ -11096,13 +11571,13 @@
      "name": "Steiermark",
      "kurz": "Stmk.",
      "wert": 5839.354069619318,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
+     "wertVor": 5053.547760633359,
+     "diff": 785.81,
+     "richtung": "steigend",
      "urteil": null,
      "rang": 5,
-     "rangVor": null,
-     "prozent": null,
+     "rangVor": 5,
+     "prozent": 15.5,
      "zus": "7.426 Mio. €"
     },
     {
@@ -11110,13 +11585,13 @@
      "name": "Niederösterreich",
      "kurz": "NÖ",
      "wert": 5907.332733627629,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
+     "wertVor": 5678.40656532401,
+     "diff": 228.93,
+     "richtung": "steigend",
      "urteil": null,
      "rang": 6,
-     "rangVor": null,
-     "prozent": null,
+     "rangVor": 7,
+     "prozent": 4,
      "zus": "10.205 Mio. €"
     },
     {
@@ -11124,13 +11599,13 @@
      "name": "Burgenland",
      "kurz": "Bgld.",
      "wert": 6789.489380032473,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
+     "wertVor": 5477.709959562975,
+     "diff": 1311.78,
+     "richtung": "steigend",
      "urteil": null,
      "rang": 7,
-     "rangVor": null,
-     "prozent": null,
+     "rangVor": 6,
+     "prozent": 23.9,
      "zus": "2.049 Mio. €"
     },
     {
@@ -11138,13 +11613,13 @@
      "name": "Wien",
      "kurz": "Wien",
      "wert": 7398.847008488436,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
+     "wertVor": 6318.80185067007,
+     "diff": 1080.05,
+     "richtung": "steigend",
      "urteil": null,
      "rang": 8,
-     "rangVor": null,
-     "prozent": null,
+     "rangVor": 8,
+     "prozent": 17.1,
      "zus": "15.007 Mio. €"
     },
     {
@@ -11152,17 +11627,101 @@
      "name": "Kärnten",
      "kurz": "Ktn.",
      "wert": 7551.373016777906,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
+     "wertVor": 7089.148810693926,
+     "diff": 462.22,
+     "richtung": "steigend",
      "urteil": null,
      "rang": 9,
-     "rangVor": null,
-     "prozent": null,
+     "rangVor": 9,
+     "prozent": 6.5,
      "zus": "4.305 Mio. €"
     }
    ],
-   "reihe": null,
+   "reihe": {
+    "jahre": [
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      3939.74,
+      4459.31,
+      4459.26,
+      4720.33,
+      5477.71,
+      6789.49
+     ],
+     "AT12": [
+      5448.6,
+      5382.41,
+      5339.66,
+      5286.98,
+      5678.41,
+      5907.33
+     ],
+     "AT13": [
+      4445.4,
+      5157.87,
+      4992.25,
+      5514.36,
+      6318.8,
+      7398.85
+     ],
+     "AT21": [
+      6173.25,
+      6447.38,
+      6324.04,
+      6710.21,
+      7089.15,
+      7551.37
+     ],
+     "AT22": [
+      3770.07,
+      4079.14,
+      3847.81,
+      4511.55,
+      5053.55,
+      5839.35
+     ],
+     "AT31": [
+      1227.29,
+      1735.75,
+      1591.88,
+      1553.03,
+      1581.34,
+      1726.45
+     ],
+     "AT32": [
+      2075.54,
+      2238.23,
+      1921.42,
+      2264.47,
+      2981.74,
+      3596.08
+     ],
+     "AT33": [
+      839.46,
+      1148.53,
+      1290.4,
+      1472.83,
+      1693.36,
+      1905.72
+     ],
+     "AT34": [
+      1080.23,
+      1628.11,
+      1438.98,
+      1444.41,
+      1773.29,
+      2277.89
+     ]
+    }
+   },
    "quelle": "Statistik Austria (ESVG 2010), aus dem Jahresbericht des Fiskalrats, Dezember 2026, Tabelle 21",
    "quelleUrl": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
    "zustaendig": "direkt",
@@ -11185,6 +11744,7 @@
    "erklaerung": "Wie viel Geld das Land je Einwohner an Parteien und Landtagsklubs zahlt, laut Anfragen der Nachrichtenagentur APA. Ohne Wertung: Die Förderung soll Parteien von Spenden unabhängiger machen, kostet aber Steuergeld. Die Länder grenzen sie unterschiedlich ab, Oberösterreich zählt zum Beispiel Zahlungen auf Gemeindeebene mit, Tirol nicht. Der Vergleich ist daher nur grob. Es gibt keinen Pfeil, weil das Vorjahr nicht für alle Länder vorliegt.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": null,
@@ -11344,6 +11904,7 @@
    "erklaerung": "Wie viele Einwohner im Jahr Mindestsicherung oder Sozialhilfe bezogen haben (Personen laut Statistik Austria, über die Wirtschaftskammer). Darunter steht die Personenzahl. Ohne Wertung: Ein niedriger Anteil kann für weniger Armut stehen, aber auch für strengere Regeln oder höhere Hürden. Zuwanderung und Städte treiben den Anteil unabhängig von der Landespolitik. Die Länder regeln die Leistung selbst, im Rahmen des Sozialhilfe-Grundsatzgesetzes des Bundes. In Wien bekommen zudem viele Personen ergänzende Leistungen, die anderswo anders organisiert sind, und seit März 2024 wurden Personen mit reiner Wohnbeihilfe herausgenommen. Der Vergleich ist daher nur grob. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2023",
@@ -11503,6 +12064,7 @@
    "erklaerung": "Wie viele Raubdelikte (Raub und schwerer Raub) je 100.000 Einwohner angezeigt wurden, laut Kriminalstatistik des Bundeskriminalamts. Darunter steht die Zahl der Anzeigen. Gewertet wird: weniger gilt als besser. Es zählen nur angezeigte Taten, und in Großstädten fällt die Zahl höher aus. Bei kleinen Zahlen schwankt der Wert von Jahr zu Jahr stark. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": "2024",
@@ -11662,6 +12224,7 @@
    "erklaerung": "Was das Stromnetz einen Haushalt mit 3.500 kWh im Jahr kostet: Pauschale (54 Euro) plus Arbeitspreis der E-Control für das jeweilige Netzgebiet, netto und ohne Messentgelt, Netzverluste, Steuern und Abgaben. Ohne Wertung: Die E-Control legt die Entgelte fest, sie hängen an Netzlänge, Gelände und Investitionen, nicht an der Landespolitik. Die Netzkosten stecken außerdem schon im „Strompreis Landesversorger“, der gewertet wird, sie würden sonst doppelt zählen. Es gilt das Netzgebiet des Landes, Graz, Linz, Innsbruck und Klagenfurt haben eigene Netzgebiete und sind hier nicht enthalten. Der Strompreis selbst (Energie) kommt zusätzlich vom Anbieter, siehe „Strompreis Landesversorger“. Stand 2026, ab 2027 gelten neue Entgelte.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2026",
    "vorPeriode": null,
@@ -11821,6 +12384,7 @@
    "erklaerung": "Was ein Haushalt mit 3.500 kWh im Jahr beim Versorger im Netzgebiet des Landes zahlt (E-Control Strompreismonitor, Oktober 2026, inklusive Netz, Steuern und Abgaben). Darunter steht der Anbieter. Gewertet wird: niedrigere Kosten gelten als besser. Die Preise setzen allerdings die Unternehmen fest, auch wenn die meisten ganz oder großteils den Ländern oder Landeshauptstädten gehören. Darin sind die Netzkosten bereits enthalten. Wer den Anbieter wechselt, zahlt oft deutlich weniger, daher zeigt der Wert den Preis beim Landesversorger, nicht den günstigsten im Land. Der Preis kann sich im Lauf des Jahres ändern.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2026",
    "vorPeriode": null,
@@ -11980,6 +12544,7 @@
    "erklaerung": "Für wie viele Wohnungen im Jahr 2025 eine Baubewilligung erteilt wurde, je 1.000 Einwohner (Statistik Austria, vorläufige Zahlen). Enthalten sind Wohnungen in neuen Gebäuden und durch An-, Auf- und Umbauten. Darunter steht die Zahl der Wohnungen. Ohne Wertung, wie bei Österreich. Eine Bewilligung ist noch keine fertige Wohnung. Es gibt keinen Pfeil, weil das Vorjahr in anderer Abgrenzung veröffentlicht wurde.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": null,
@@ -12139,6 +12704,7 @@
    "erklaerung": "Für wie viele Wohnungen in neuen Gebäuden (Ein- und Zweifamilienhäuser, Wohnbauten mit drei oder mehr Wohnungen, andere neue Gebäude) 2025 eine Baubewilligung erteilt wurde, je 1.000 Einwohner (Statistik Austria, vorläufige Zahlen). Darunter steht die Zahl der Wohnungen. Ohne Wertung, wie bei Österreich. Es gibt keinen Pfeil, weil das Vorjahr in anderer Abgrenzung veröffentlicht wurde.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": null,
@@ -12298,6 +12864,7 @@
    "erklaerung": "Wie viel Prozent der Hauptmietwohnungen Gemeindewohnungen sind, also Wohnungen in Miethäusern, die einer Gemeinde gehören (Mikrozensus Wohnen 2025, Statistik Austria). Darunter steht die Zahl der Hauptmietwohnungen insgesamt. Ohne Wertung: Ein hoher Anteil ist eine Wohnpolitik, die nicht jeder gleich beurteilt. Im Burgenland ist der Wert statistisch nicht mehr interpretierbar und fehlt, es werden daher acht Länder gereiht. Es gibt keinen Pfeil, weil nur ein Jahr vorliegt.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": null,
@@ -12443,6 +13010,7 @@
    "erklaerung": "Wie viel Prozent der Hauptmietwohnungen Genossenschaftswohnungen sind, also von Genossenschaften oder gemeinnützigen Bauvereinigungen vermietet werden (Mikrozensus Wohnen 2025, Statistik Austria). Darunter steht die Zahl der Hauptmietwohnungen insgesamt. Ohne Wertung: Ein hoher Anteil ist eine Wohnpolitik, die nicht jeder gleich beurteilt. Es gibt keinen Pfeil, weil nur ein Jahr vorliegt.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": null,
@@ -12602,6 +13170,7 @@
    "erklaerung": "Was die Jahreskarte kostet, mit der man alle Öffis im jeweiligen Land nutzen kann (Vollpreis, ohne Ermäßigungen). Darunter steht das Ticket. Für Wien gilt die Jahreskarte der Wiener Linien, für Niederösterreich und das Burgenland das gemeinsame VOR KlimaTicket Region. Ohne Wertung: Die Netze sind unterschiedlich groß, ein dichtes Stadtnetz und ein Landesnetz mit langen Strecken sind nicht dasselbe. Die Länder finanzieren die Verkehrsverbünde mit und legen die Tarife mit fest, der Preis sagt aber nichts über das Angebot. Rabatte einzelner Städte (zum Beispiel Graz) sind nicht eingerechnet. Stand Dezember 2026, ab 2027 steigen unter anderem Wien (483,10 Euro), das VOR KlimaTicket Region (570 Euro) und Oberösterreich (717 Euro).",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2026",
    "vorPeriode": null,
@@ -12761,6 +13330,7 @@
    "erklaerung": "Wie viel Prozent der Haushalte mindestens eine Öffi-Jahreskarte haben (zum Beispiel ein Klimaticket oder eine Jahreskarte der Verkehrsverbünde). Die Zahlen stammen aus einer Auswertung des VCÖ vom März 2026 auf Basis von Daten der Statistik Austria, das Erhebungsjahr nennt der VCÖ nicht. Deshalb steht als Stand das Jahr der Veröffentlichung. Ohne Wertung: Der Anteil hängt vor allem davon ab, wie dicht das Angebot ist, ob es in Stadt oder Land geht und wie viele Haushalte ein Auto brauchen.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2026",
    "vorPeriode": null,
@@ -12911,6 +13481,7 @@
    "erklaerung": "Wie viele Menschen unter 75 Jahren an Krankheiten sterben, die bei rechtzeitiger und guter medizinischer Behandlung nicht tödlich enden müssten (Definition von OECD und Eurostat), je 100.000 Einwohner, altersstandardisiert, damit unterschiedliche Altersstrukturen der Länder die Reihung nicht verzerren. Niedriger gilt als besser. Das Wetter, der Lebensstil und die soziale Lage der Bevölkerung wirken mit, die Versorgung ist nur ein Teil der Erklärung. Pfeil = Veränderung zum Vorjahr; einzelne Jahre schwanken stark, vor allem in kleinen Ländern.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2023",
@@ -13038,7 +13609,111 @@
      "prozent": 0.4
     }
    ],
-   "reihe": null,
+   "reihe": {
+    "jahre": [
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      73.89,
+      73.2,
+      74.3,
+      66.9,
+      70.88,
+      69.42,
+      67.1,
+      72.9
+     ],
+     "AT12": [
+      78.43,
+      81.22,
+      77.85,
+      74.85,
+      76.5,
+      74.59,
+      72.32,
+      68.7
+     ],
+     "AT13": [
+      92.76,
+      90.87,
+      81.5,
+      84.33,
+      85.67,
+      81.57,
+      79.79,
+      80.1
+     ],
+     "AT21": [
+      75.27,
+      70.55,
+      71.32,
+      69.69,
+      66.73,
+      66.26,
+      68.7,
+      61.7
+     ],
+     "AT22": [
+      74.09,
+      74.54,
+      72.71,
+      68.45,
+      69.58,
+      69.42,
+      67.76,
+      62.8
+     ],
+     "AT31": [
+      72.62,
+      69.56,
+      73.55,
+      68.7,
+      68.98,
+      65.77,
+      66.77,
+      62.8
+     ],
+     "AT32": [
+      65.12,
+      64.03,
+      62.75,
+      62.04,
+      64.88,
+      60.37,
+      55.96,
+      61
+     ],
+     "AT33": [
+      57.79,
+      60.17,
+      61.27,
+      58.84,
+      53.23,
+      54.87,
+      58.88,
+      55.6
+     ],
+     "AT34": [
+      66.71,
+      60.04,
+      62.62,
+      59.35,
+      61.72,
+      55.64,
+      46.14,
+      53
+     ]
+    }
+   },
    "quelle": "Zielsteuerung-Gesundheit, Monitoringbericht mit Stichtag 31.12.2025 (Bund, Länder, Sozialversicherung), Tabellen 34 und 49; Datenbasis Todesursachenstatistik, Statistik Austria",
    "quelleUrl": "https://www.sozialministerium.gv.at/dam/jcr:7458c8ce-ad7f-42e0-b44d-03188dcc3a61/Zielsteuerung-Gesundheit%20-%20Monitoringbericht%20mit%20Stichtag%2031.12.2025.pdf",
    "zustaendig": "teils",
@@ -13061,6 +13736,7 @@
    "erklaerung": "Wie viele Menschen unter 75 Jahren an Ursachen sterben, die sich durch Vorbeugung (Gesundheitsförderung, Rauch- und Alkoholprävention, Verkehrssicherheit, Umwelt) weitgehend vermeiden ließen (Definition von OECD und Eurostat), je 100.000 Einwohner, altersstandardisiert. Niedriger gilt als besser. Stark von Lebensstil, Bildung und Einkommen der Bevölkerung geprägt, die Länder können nur einen Teil beeinflussen. Pfeil = Veränderung zum Vorjahr; einzelne Jahre schwanken, vor allem in kleinen Ländern.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2023",
@@ -13188,7 +13864,111 @@
      "prozent": -2.3
     }
    ],
-   "reihe": null,
+   "reihe": {
+    "jahre": [
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      155.52,
+      161.16,
+      155.23,
+      142.99,
+      159.44,
+      154.02,
+      138.28,
+      155.9
+     ],
+     "AT12": [
+      156.33,
+      157.2,
+      155.08,
+      166.51,
+      181.93,
+      169.08,
+      157.78,
+      147.7
+     ],
+     "AT13": [
+      187.09,
+      195.31,
+      179.82,
+      200.59,
+      212.64,
+      196.79,
+      171.48,
+      167.6
+     ],
+     "AT21": [
+      168.67,
+      176.96,
+      164.17,
+      176.02,
+      188.65,
+      169.19,
+      162.19,
+      155
+     ],
+     "AT22": [
+      160.15,
+      150.75,
+      147.09,
+      173.16,
+      167.65,
+      163.92,
+      151.44,
+      141.5
+     ],
+     "AT31": [
+      148.47,
+      143.02,
+      142.92,
+      161.59,
+      162.41,
+      150.32,
+      138.74,
+      134.4
+     ],
+     "AT32": [
+      141.56,
+      135.79,
+      136.36,
+      140.85,
+      165.87,
+      144.05,
+      143.03,
+      133.7
+     ],
+     "AT33": [
+      129.97,
+      138.21,
+      144.08,
+      147.57,
+      141.6,
+      147.97,
+      132.39,
+      128.7
+     ],
+     "AT34": [
+      144.24,
+      131.3,
+      123.98,
+      148.22,
+      148.97,
+      146.45,
+      130.86,
+      142.6
+     ]
+    }
+   },
    "quelle": "Zielsteuerung-Gesundheit, Monitoringbericht mit Stichtag 31.12.2025 (Bund, Länder, Sozialversicherung), Tabellen 34 und 49; Datenbasis Todesursachenstatistik, Statistik Austria",
    "quelleUrl": "https://www.sozialministerium.gv.at/dam/jcr:7458c8ce-ad7f-42e0-b44d-03188dcc3a61/Zielsteuerung-Gesundheit%20-%20Monitoringbericht%20mit%20Stichtag%2031.12.2025.pdf",
    "zustaendig": "kaum",
@@ -13211,6 +13991,7 @@
    "erklaerung": "Wie viele Tonnen Treibhausgase im Bundesland je Einwohner ausgestoßen werden (nach dem Ort der Emission, einschließlich der Industrie im Emissionshandel). Ohne Wertung: Der Wert hängt stark von der Industrie ab (Stahl, Chemie, Zement), deshalb liegt Oberösterreich weit vorn, auch wenn viele Produkte in andere Länder gehen. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2023",
@@ -13361,6 +14142,7 @@
    "erklaerung": "Um wie viel Prozent die Treibhausgas-Emissionen im Bundesland seit 2005 gesunken sind. Ohne Wertung: Der Rückgang hängt stark davon ab, wo große Anlagen stehen und ob sie geschlossen oder umgestellt wurden, und lässt sich dem Land kaum zuordnen. Wer 2005 viel ausgestoßen hat, kann außerdem leichter viel einsparen. Für diesen Wert liegt nur ein Vergleich vor, deshalb gibt es keinen Pfeil.",
    "relativ": false,
    "ohneTrend": false,
+   "regel": null,
    "trendInfo": null,
    "periode": "2024",
    "vorPeriode": "2023",
@@ -13511,6 +14293,7 @@
    "erklaerung": "Wie viel Prozent des Energieverbrauchs der Endverbraucher direkt aus erneuerbaren Quellen stammt, zum Beispiel Holz, Pellets, Solar- und Umgebungswärme. Darunter steht die Menge in Terajoule. Wichtig: Strom und Fernwärme zählen in dieser Statistik nicht als erneuerbar, auch wenn sie zum Teil aus Wasserkraft, Wind, Sonne oder Biomasse stammen. Deshalb liegt der Wert niedriger als der EU-Anteil erneuerbarer Energie für Österreich, und Länder mit viel Strom und Fernwärme, vor allem Wien, schneiden schlechter ab, als es ihrem tatsächlichen Anteil entspricht. Ohne Wertung. Für diesen Wert liegt nur ein Jahr vor, deshalb gibt es keinen Pfeil.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": null,
@@ -13670,6 +14453,7 @@
    "erklaerung": "Der Mittelwert der Schülerinnen und Schüler der 4. Schulstufe im Bundesland, Österreich = 500 Punkte. Es sind drei Erhebungsjahre (2023 bis 2025) zusammengefasst, deshalb gibt es keinen Pfeil. Unterschiede von weniger als etwa 13 Punkten gelten laut IQS nicht als praktisch bedeutsam, die Mitte der Länder liegt also gleichauf. Gewertet wird: höher ist besser. Wie weit das Land selbst dafür sorgt, ist nur teilweise klar: Pflichtschulen sind Landessache, Lehrpläne und Gesetze kommen vom Bund, und die soziale Zusammensetzung der Schüler spielt stark mit.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": null,
@@ -13820,6 +14604,7 @@
    "erklaerung": "Der Mittelwert der Schülerinnen und Schüler der 4. Schulstufe im Bundesland, Österreich = 500 Punkte. Es sind drei Erhebungsjahre (2023 bis 2025) zusammengefasst, deshalb gibt es keinen Pfeil. Unterschiede von weniger als etwa 13 Punkten gelten laut IQS nicht als praktisch bedeutsam, die Mitte der Länder liegt also gleichauf. Gewertet wird: höher ist besser. Wie weit das Land selbst dafür sorgt, ist nur teilweise klar: Pflichtschulen sind Landessache, Lehrpläne und Gesetze kommen vom Bund, und die soziale Zusammensetzung der Schüler spielt stark mit.",
    "relativ": false,
    "ohneTrend": true,
+   "regel": null,
    "trendInfo": null,
    "periode": "2025",
    "vorPeriode": null,
@@ -14087,9 +14872,9 @@
    "kurz": "Tirol",
    "n": 14,
    "durchschnittsrang": 3.04,
-   "besser": 7,
-   "schlechter": 2,
-   "unveraendert": 3,
+   "besser": 6,
+   "schlechter": 3,
+   "unveraendert": 0,
    "erste": 3,
    "letzte": 0,
    "besserListe": [
@@ -14106,10 +14891,6 @@
      "name": "Einkommen und Produktivität"
     },
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
      "id": "lebenserwartung",
      "name": "Lebenserwartung und Gesundheit"
     },
@@ -14124,17 +14905,24 @@
    ],
    "schlechterListe": [
     {
-     "id": "schulden",
-     "name": "Schulden"
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
     },
     {
-     "id": "raub",
-     "name": "Kriminalität"
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 3.8,
-   "platzVor": 2,
-   "platz": 1
+   "durchschnittsrangVor": 3.5,
+   "platzVor": 1,
+   "platz": 1,
+   "platzJetzt": 1,
+   "durchschnittsrangJetzt": 2.8,
+   "nVergleich": 9
   },
   {
    "code": "AT31",
@@ -14142,12 +14930,16 @@
    "kurz": "OÖ",
    "n": 14,
    "durchschnittsrang": 4.3,
-   "besser": 4,
-   "schlechter": 4,
-   "unveraendert": 4,
+   "besser": 5,
+   "schlechter": 3,
+   "unveraendert": 1,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -14167,12 +14959,8 @@
    ],
    "schlechterListe": [
     {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "einkommen",
+     "name": "Einkommen und Produktivität"
     },
     {
      "id": "saeuglingssterblichkeit",
@@ -14183,9 +14971,12 @@
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 3.66,
-   "platzVor": 1,
-   "platz": 2
+   "durchschnittsrangVor": 4.1,
+   "platzVor": 4,
+   "platz": 2,
+   "platzJetzt": 4,
+   "durchschnittsrangJetzt": 4.1,
+   "nVergleich": 9
   },
   {
    "code": "AT34",
@@ -14194,11 +14985,15 @@
    "n": 14,
    "durchschnittsrang": 4.32,
    "besser": 5,
-   "schlechter": 4,
+   "schlechter": 1,
    "unveraendert": 3,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -14214,33 +15009,20 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
-    },
-    {
-     "id": "raub",
-     "name": "Kriminalität"
     }
    ],
    "schlechterListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "lebenserwartung",
-     "name": "Lebenserwartung und Gesundheit"
-    },
     {
      "id": "schulden",
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 4.14,
-   "platzVor": 4,
-   "platz": 2
+   "durchschnittsrangVor": 3.5,
+   "platzVor": 1,
+   "platz": 2,
+   "platzJetzt": 3,
+   "durchschnittsrangJetzt": 3.7,
+   "nVergleich": 9
   },
   {
    "code": "AT32",
@@ -14248,9 +15030,9 @@
    "kurz": "Sbg.",
    "n": 14,
    "durchschnittsrang": 4.34,
-   "besser": 6,
-   "schlechter": 2,
-   "unveraendert": 4,
+   "besser": 4,
+   "schlechter": 3,
+   "unveraendert": 2,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
@@ -14269,14 +15051,6 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
-    },
-    {
-     "id": "aufklaerung",
-     "name": "Aufklärungsquote"
-    },
-    {
-     "id": "raub",
-     "name": "Kriminalität"
     }
    ],
    "schlechterListe": [
@@ -14285,13 +15059,20 @@
      "name": "Säuglingssterblichkeit"
     },
     {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
      "id": "schulden",
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 3.95,
+   "durchschnittsrangVor": 3.7,
    "platzVor": 3,
-   "platz": 2
+   "platz": 2,
+   "platzJetzt": 2,
+   "durchschnittsrangJetzt": 3.4,
+   "nVergleich": 9
   },
   {
    "code": "AT21",
@@ -14299,9 +15080,9 @@
    "kurz": "Ktn.",
    "n": 14,
    "durchschnittsrang": 4.75,
-   "besser": 6,
+   "besser": 5,
    "schlechter": 2,
-   "unveraendert": 4,
+   "unveraendert": 2,
    "erste": 1,
    "letzte": 2,
    "besserListe": [
@@ -14314,35 +15095,34 @@
      "name": "Weiterbildung Erwachsener"
     },
     {
+     "id": "einkommen",
+     "name": "Einkommen und Produktivität"
+    },
+    {
      "id": "lebenserwartung",
      "name": "Lebenserwartung und Gesundheit"
     },
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "budgetsaldo",
-     "name": "Budgetsaldo pro Einwohner"
-    },
-    {
-     "id": "raub",
-     "name": "Kriminalität"
     }
    ],
    "schlechterListe": [
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
      "id": "schulden",
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 4.95,
+   "durchschnittsrangVor": 5.2,
    "platzVor": 5,
-   "platz": 5
+   "platz": 5,
+   "platzJetzt": 5,
+   "durchschnittsrangJetzt": 4.8,
+   "nVergleich": 9
   },
   {
    "code": "AT12",
@@ -14350,19 +15130,19 @@
    "kurz": "NÖ",
    "n": 14,
    "durchschnittsrang": 5.25,
-   "besser": 7,
+   "besser": 6,
    "schlechter": 2,
-   "unveraendert": 3,
+   "unveraendert": 1,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
     {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
     },
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
     },
     {
      "id": "lebenserwartung",
@@ -14379,25 +15159,24 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
-    },
-    {
-     "id": "raub",
-     "name": "Kriminalität"
     }
    ],
    "schlechterListe": [
     {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
+     "id": "einkommen",
+     "name": "Einkommen und Produktivität"
     },
     {
      "id": "schulden",
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 5.98,
-   "platzVor": 7,
-   "platz": 6
+   "durchschnittsrangVor": 6.9,
+   "platzVor": 9,
+   "platz": 6,
+   "platzJetzt": 6,
+   "durchschnittsrangJetzt": 5.8,
+   "nVergleich": 9
   },
   {
    "code": "AT22",
@@ -14405,12 +15184,16 @@
    "kurz": "Stmk.",
    "n": 14,
    "durchschnittsrang": 5.61,
-   "besser": 6,
-   "schlechter": 4,
-   "unveraendert": 2,
+   "besser": 5,
+   "schlechter": 3,
+   "unveraendert": 1,
    "erste": 0,
    "letzte": 1,
    "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -14426,37 +15209,28 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
     },
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
     },
     {
-     "id": "raub",
-     "name": "Kriminalität"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
      "id": "schulden",
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 5.34,
+   "durchschnittsrangVor": 5.7,
    "platzVor": 6,
-   "platz": 7
+   "platz": 7,
+   "platzJetzt": 7,
+   "durchschnittsrangJetzt": 6,
+   "nVergleich": 9
   },
   {
    "code": "AT11",
@@ -14465,36 +15239,36 @@
    "n": 14,
    "durchschnittsrang": 5.93,
    "besser": 4,
-   "schlechter": 5,
-   "unveraendert": 3,
+   "schlechter": 4,
+   "unveraendert": 1,
    "erste": 3,
    "letzte": 3,
    "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
     },
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "einkommen",
+     "name": "Einkommen und Produktivität"
     },
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
-    },
-    {
-     "id": "aufklaerung",
-     "name": "Aufklärungsquote"
     }
    ],
    "schlechterListe": [
     {
-     "id": "lebenserwartung",
-     "name": "Lebenserwartung und Gesundheit"
-    },
-    {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
     },
     {
      "id": "budgetsaldo",
@@ -14503,15 +15277,14 @@
     {
      "id": "schulden",
      "name": "Schulden"
-    },
-    {
-     "id": "raub",
-     "name": "Kriminalität"
     }
    ],
-   "durchschnittsrangVor": 6.06,
+   "durchschnittsrangVor": 6,
    "platzVor": 8,
-   "platz": 8
+   "platz": 8,
+   "platzJetzt": 9,
+   "durchschnittsrangJetzt": 7.2,
+   "nVergleich": 9
   },
   {
    "code": "AT13",
@@ -14521,7 +15294,7 @@
    "durchschnittsrang": 6.79,
    "besser": 3,
    "schlechter": 5,
-   "unveraendert": 4,
+   "unveraendert": 1,
    "erste": 2,
    "letzte": 5,
    "besserListe": [
@@ -14534,14 +15307,14 @@
      "name": "Weiterbildung Erwachsener"
     },
     {
-     "id": "raub",
-     "name": "Kriminalität"
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung und Gesundheit"
     }
    ],
    "schlechterListe": [
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "einkommen",
+     "name": "Einkommen und Produktivität"
     },
     {
      "id": "verkehrstote",
@@ -14560,9 +15333,12 @@
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 6.73,
-   "platzVor": 9,
-   "platz": 9
+   "durchschnittsrangVor": 5.8,
+   "platzVor": 7,
+   "platz": 9,
+   "platzJetzt": 8,
+   "durchschnittsrangJetzt": 6.2,
+   "nVergleich": 9
   }
  ],
  "staedteBilanz": [
@@ -14615,15 +15391,19 @@
    "koalitionSeit": "März 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 9,
    "zuKurz": false,
-   "besser": 2,
-   "schlechter": 1,
+   "besser": 3,
+   "schlechter": 3,
    "unveraendert": 3,
    "besserListe": [
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung und Gesundheit"
     },
     {
      "id": "verkehrstote",
@@ -14634,6 +15414,14 @@
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -14657,10 +15445,10 @@
    "koalitionSeit": "April 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 9,
    "zuKurz": false,
-   "besser": 3,
-   "schlechter": 3,
+   "besser": 4,
+   "schlechter": 5,
    "unveraendert": 0,
    "besserListe": [
     {
@@ -14674,6 +15462,10 @@
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
     }
    ],
    "schlechterListe": [
@@ -14688,6 +15480,14 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -14711,11 +15511,11 @@
    "koalitionSeit": "Oktober 2021",
    "basis": 2021,
    "bis": 2025,
-   "n": 6,
+   "n": 9,
    "zuKurz": false,
-   "besser": 3,
-   "schlechter": 3,
-   "unveraendert": 0,
+   "besser": 4,
+   "schlechter": 4,
+   "unveraendert": 1,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
@@ -14728,6 +15528,10 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     }
    ],
    "schlechterListe": [
@@ -14742,6 +15546,10 @@
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
     }
    ]
   },
@@ -14751,15 +15559,23 @@
    "koalitionSeit": "Juni 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 9,
    "zuKurz": false,
-   "besser": 1,
-   "schlechter": 4,
-   "unveraendert": 1,
+   "besser": 3,
+   "schlechter": 6,
+   "unveraendert": 0,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung und Gesundheit"
+    },
+    {
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
     }
    ],
    "schlechterListe": [
@@ -14778,6 +15594,14 @@
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -14787,15 +15611,19 @@
    "koalitionSeit": "November 2022",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 9,
    "zuKurz": false,
-   "besser": 2,
-   "schlechter": 3,
-   "unveraendert": 1,
+   "besser": 3,
+   "schlechter": 6,
+   "unveraendert": 0,
    "besserListe": [
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung und Gesundheit"
     },
     {
      "id": "saeuglingssterblichkeit",
@@ -14814,6 +15642,18 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -14839,142 +15679,15 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": false,
-   "besser": 0,
-   "schlechter": 3,
-   "unveraendert": 0,
-   "besserListe": [],
-   "schlechterListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ]
-  },
-  {
-   "code": "AT12",
-   "name": "Niederösterreich",
-   "koalitionSeit": "März 2025",
-   "basis": 2024,
-   "bis": 2025,
-   "n": 3,
-   "zuKurz": false,
-   "besser": 0,
-   "schlechter": 3,
-   "unveraendert": 0,
-   "besserListe": [],
-   "schlechterListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ]
-  },
-  {
-   "code": "AT13",
-   "name": "Wien",
-   "koalitionSeit": "März 2025",
-   "basis": 2024,
-   "bis": 2025,
-   "n": 3,
-   "zuKurz": false,
-   "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
-   "besserListe": [],
-   "schlechterListe": [
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ]
-  },
-  {
-   "code": "AT21",
-   "name": "Kärnten",
-   "koalitionSeit": "März 2025",
-   "basis": 2024,
-   "bis": 2025,
-   "n": 3,
-   "zuKurz": false,
-   "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
-   "besserListe": [],
-   "schlechterListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ]
-  },
-  {
-   "code": "AT22",
-   "name": "Steiermark",
-   "koalitionSeit": "März 2025",
-   "basis": 2024,
-   "bis": 2025,
-   "n": 3,
-   "zuKurz": false,
-   "besser": 0,
-   "schlechter": 3,
-   "unveraendert": 0,
-   "besserListe": [],
-   "schlechterListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ]
-  },
-  {
-   "code": "AT31",
-   "name": "Oberösterreich",
-   "koalitionSeit": "März 2025",
-   "basis": 2024,
-   "bis": 2025,
-   "n": 3,
+   "n": 6,
    "zuKurz": false,
    "besser": 1,
-   "schlechter": 2,
+   "schlechter": 5,
    "unveraendert": 0,
    "besserListe": [
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
     }
    ],
    "schlechterListe": [
@@ -14985,6 +15698,189 @@
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ]
+  },
+  {
+   "code": "AT12",
+   "name": "Niederösterreich",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 6,
+   "zuKurz": false,
+   "besser": 1,
+   "schlechter": 4,
+   "unveraendert": 1,
+   "besserListe": [
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ]
+  },
+  {
+   "code": "AT13",
+   "name": "Wien",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 6,
+   "zuKurz": false,
+   "besser": 0,
+   "schlechter": 4,
+   "unveraendert": 2,
+   "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ]
+  },
+  {
+   "code": "AT21",
+   "name": "Kärnten",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 6,
+   "zuKurz": false,
+   "besser": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
+   "besserListe": [
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ]
+  },
+  {
+   "code": "AT22",
+   "name": "Steiermark",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 6,
+   "zuKurz": false,
+   "besser": 1,
+   "schlechter": 4,
+   "unveraendert": 1,
+   "besserListe": [
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ]
+  },
+  {
+   "code": "AT31",
+   "name": "Oberösterreich",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 6,
+   "zuKurz": false,
+   "besser": 2,
+   "schlechter": 3,
+   "unveraendert": 1,
+   "besserListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -14994,12 +15890,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
+   "n": 6,
    "zuKurz": false,
-   "besser": 0,
-   "schlechter": 3,
-   "unveraendert": 0,
-   "besserListe": [],
+   "besser": 1,
+   "schlechter": 4,
+   "unveraendert": 1,
+   "besserListe": [
+    {
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
+    }
+   ],
    "schlechterListe": [
     {
      "id": "beschaeftigung",
@@ -15012,6 +15913,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -15021,12 +15926,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
+   "n": 6,
    "zuKurz": false,
-   "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
-   "besserListe": [],
+   "besser": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
+   "besserListe": [
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
    "schlechterListe": [
     {
      "id": "beschaeftigung",
@@ -15035,6 +15945,10 @@
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -15044,16 +15958,25 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
+   "n": 6,
    "zuKurz": false,
-   "besser": 0,
-   "schlechter": 1,
-   "unveraendert": 2,
-   "besserListe": [],
+   "besser": 1,
+   "schlechter": 2,
+   "unveraendert": 3,
+   "besserListe": [
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
    "schlechterListe": [
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   }
@@ -15065,9 +15988,9 @@
    "kurz": "Tirol",
    "n": 10,
    "durchschnittsrang": 2.38,
-   "besser": 6,
+   "besser": 5,
    "schlechter": 1,
-   "unveraendert": 1,
+   "unveraendert": 0,
    "erste": 3,
    "letzte": 0,
    "besserListe": [
@@ -15080,10 +16003,6 @@
      "name": "Weiterbildung Erwachsener"
     },
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
     },
@@ -15102,9 +16021,12 @@
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 3.29,
-   "platzVor": 2,
-   "platz": 1
+   "durchschnittsrangVor": 3.1,
+   "platzVor": 1,
+   "platz": 1,
+   "platzJetzt": 1,
+   "durchschnittsrangJetzt": 2.2,
+   "nVergleich": 6
   },
   {
    "code": "AT31",
@@ -15112,12 +16034,16 @@
    "kurz": "OÖ",
    "n": 10,
    "durchschnittsrang": 3.98,
-   "besser": 4,
-   "schlechter": 3,
-   "unveraendert": 1,
+   "besser": 5,
+   "schlechter": 1,
+   "unveraendert": 0,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -15137,21 +16063,16 @@
    ],
    "schlechterListe": [
     {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
      "id": "schulden",
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 2.96,
-   "platzVor": 1,
-   "platz": 2
+   "durchschnittsrangVor": 3.8,
+   "platzVor": 3,
+   "platz": 2,
+   "platzJetzt": 2,
+   "durchschnittsrangJetzt": 3.6,
+   "nVergleich": 6
   },
   {
    "code": "AT32",
@@ -15161,7 +16082,7 @@
    "durchschnittsrang": 4.4,
    "besser": 3,
    "schlechter": 2,
-   "unveraendert": 3,
+   "unveraendert": 1,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
@@ -15180,17 +16101,20 @@
    ],
    "schlechterListe": [
     {
-     "id": "schulden",
-     "name": "Schulden"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Lebenserwartung und Gesundheit"
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 3.54,
-   "platzVor": 3,
-   "platz": 3
+   "durchschnittsrangVor": 3.5,
+   "platzVor": 2,
+   "platz": 3,
+   "platzJetzt": 2,
+   "durchschnittsrangJetzt": 3.6,
+   "nVergleich": 6
   },
   {
    "code": "AT34",
@@ -15198,12 +16122,16 @@
    "kurz": "Vbg.",
    "n": 10,
    "durchschnittsrang": 4.47,
-   "besser": 3,
-   "schlechter": 4,
-   "unveraendert": 1,
+   "besser": 5,
+   "schlechter": 1,
+   "unveraendert": 0,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -15215,29 +16143,24 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     },
     {
      "id": "sterblichkeitBehandelbar",
      "name": "Lebenserwartung und Gesundheit"
     }
    ],
-   "durchschnittsrangVor": 4.29,
+   "schlechterListe": [
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ],
+   "durchschnittsrangVor": 4.3,
    "platzVor": 4,
-   "platz": 4
+   "platz": 4,
+   "platzJetzt": 4,
+   "durchschnittsrangJetzt": 3.9,
+   "nVergleich": 6
   },
   {
    "code": "AT21",
@@ -15245,9 +16168,9 @@
    "kurz": "Ktn.",
    "n": 10,
    "durchschnittsrang": 5.33,
-   "besser": 4,
+   "besser": 3,
    "schlechter": 2,
-   "unveraendert": 2,
+   "unveraendert": 1,
    "erste": 0,
    "letzte": 2,
    "besserListe": [
@@ -15260,27 +16183,26 @@
      "name": "Weiterbildung Erwachsener"
     },
     {
-     "id": "budgetsaldo",
-     "name": "Budgetsaldo pro Einwohner"
-    },
-    {
      "id": "sterblichkeitBehandelbar",
      "name": "Lebenserwartung und Gesundheit"
     }
    ],
    "schlechterListe": [
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
      "id": "schulden",
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 6.21,
-   "platzVor": 8,
-   "platz": 5
+   "durchschnittsrangVor": 5.6,
+   "platzVor": 7,
+   "platz": 5,
+   "platzJetzt": 6,
+   "durchschnittsrangJetzt": 5.5,
+   "nVergleich": 6
   },
   {
    "code": "AT12",
@@ -15289,18 +16211,18 @@
    "n": 10,
    "durchschnittsrang": 5.38,
    "besser": 5,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 1,
+   "unveraendert": 0,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
     {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
     },
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
     },
     {
      "id": "verkehrstote",
@@ -15317,17 +16239,16 @@
    ],
    "schlechterListe": [
     {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
      "id": "schulden",
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 5.96,
-   "platzVor": 7,
-   "platz": 6
+   "durchschnittsrangVor": 7.3,
+   "platzVor": 9,
+   "platz": 6,
+   "platzJetzt": 7,
+   "durchschnittsrangJetzt": 5.8,
+   "nVergleich": 6
   },
   {
    "code": "AT22",
@@ -15336,11 +16257,15 @@
    "n": 10,
    "durchschnittsrang": 5.63,
    "besser": 4,
-   "schlechter": 3,
-   "unveraendert": 1,
+   "schlechter": 2,
+   "unveraendert": 0,
    "erste": 0,
    "letzte": 1,
    "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -15350,31 +16275,26 @@
      "name": "Verkehrstote"
     },
     {
-     "id": "budgetsaldo",
-     "name": "Budgetsaldo pro Einwohner"
-    },
-    {
      "id": "sterblichkeitBehandelbar",
      "name": "Lebenserwartung und Gesundheit"
     }
    ],
    "schlechterListe": [
     {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
      "id": "schulden",
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 5.61,
-   "platzVor": 5,
-   "platz": 7
+   "durchschnittsrangVor": 5.4,
+   "platzVor": 6,
+   "platz": 7,
+   "platzJetzt": 8,
+   "durchschnittsrangJetzt": 6,
+   "nVergleich": 6
   },
   {
    "code": "AT13",
@@ -15383,8 +16303,8 @@
    "n": 10,
    "durchschnittsrang": 6.25,
    "besser": 2,
-   "schlechter": 4,
-   "unveraendert": 2,
+   "schlechter": 3,
+   "unveraendert": 1,
    "erste": 2,
    "letzte": 3,
    "besserListe": [
@@ -15399,10 +16319,6 @@
    ],
    "schlechterListe": [
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
     },
@@ -15415,9 +16331,12 @@
      "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 5.93,
-   "platzVor": 6,
-   "platz": 8
+   "durchschnittsrangVor": 4.9,
+   "platzVor": 5,
+   "platz": 8,
+   "platzJetzt": 5,
+   "durchschnittsrangJetzt": 5.4,
+   "nVergleich": 6
   },
   {
    "code": "AT11",
@@ -15426,18 +16345,18 @@
    "n": 10,
    "durchschnittsrang": 6.5,
    "besser": 3,
-   "schlechter": 3,
-   "unveraendert": 2,
+   "schlechter": 2,
+   "unveraendert": 1,
    "erste": 2,
    "letzte": 3,
    "besserListe": [
     {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
     },
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
     },
     {
      "id": "verkehrstote",
@@ -15452,15 +16371,14 @@
     {
      "id": "schulden",
      "name": "Schulden"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Lebenserwartung und Gesundheit"
     }
    ],
-   "durchschnittsrangVor": 6.67,
-   "platzVor": 9,
-   "platz": 9
+   "durchschnittsrangVor": 6.4,
+   "platzVor": 8,
+   "platz": 9,
+   "platzJetzt": 9,
+   "durchschnittsrangJetzt": 7.9,
+   "nVergleich": 6
   }
  ],
  "seitAntrittLand": [
@@ -15484,10 +16402,10 @@
    "koalitionSeit": "März 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 4,
+   "n": 7,
    "zuKurz": false,
-   "besser": 2,
-   "schlechter": 0,
+   "besser": 3,
+   "schlechter": 2,
    "unveraendert": 2,
    "besserListe": [
     {
@@ -15497,9 +16415,22 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Lebenserwartung und Gesundheit"
     }
    ],
-   "schlechterListe": []
+   "schlechterListe": [
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ]
   },
   {
    "code": "AT13",
@@ -15521,15 +16452,19 @@
    "koalitionSeit": "April 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 4,
+   "n": 7,
    "zuKurz": false,
-   "besser": 1,
-   "schlechter": 3,
+   "besser": 2,
+   "schlechter": 5,
    "unveraendert": 0,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Lebenserwartung und Gesundheit"
     }
    ],
    "schlechterListe": [
@@ -15544,6 +16479,14 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -15567,11 +16510,11 @@
    "koalitionSeit": "Oktober 2021",
    "basis": 2021,
    "bis": 2025,
-   "n": 4,
+   "n": 7,
    "zuKurz": false,
-   "besser": 2,
+   "besser": 4,
    "schlechter": 2,
-   "unveraendert": 0,
+   "unveraendert": 1,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
@@ -15580,6 +16523,14 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Lebenserwartung und Gesundheit"
     }
    ],
    "schlechterListe": [
@@ -15599,11 +16550,11 @@
    "koalitionSeit": "Juni 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 4,
+   "n": 7,
    "zuKurz": false,
    "besser": 1,
-   "schlechter": 3,
-   "unveraendert": 0,
+   "schlechter": 5,
+   "unveraendert": 1,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
@@ -15622,6 +16573,14 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -15631,11 +16590,11 @@
    "koalitionSeit": "November 2022",
    "basis": 2022,
    "bis": 2025,
-   "n": 4,
+   "n": 7,
    "zuKurz": false,
    "besser": 1,
-   "schlechter": 3,
-   "unveraendert": 0,
+   "schlechter": 5,
+   "unveraendert": 1,
    "besserListe": [
     {
      "id": "armut",
@@ -15654,6 +16613,14 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -15679,10 +16646,10 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
+   "n": 5,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 3,
+   "schlechter": 5,
    "unveraendert": 0,
    "besserListe": [],
    "schlechterListe": [
@@ -15697,6 +16664,14 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -15706,115 +16681,15 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": false,
-   "besser": 0,
-   "schlechter": 3,
-   "unveraendert": 0,
-   "besserListe": [],
-   "schlechterListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ]
-  },
-  {
-   "code": "AT13",
-   "name": "Wien",
-   "koalitionSeit": "März 2025",
-   "basis": 2024,
-   "bis": 2025,
-   "n": 3,
-   "zuKurz": false,
-   "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
-   "besserListe": [],
-   "schlechterListe": [
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ]
-  },
-  {
-   "code": "AT21",
-   "name": "Kärnten",
-   "koalitionSeit": "März 2025",
-   "basis": 2024,
-   "bis": 2025,
-   "n": 3,
-   "zuKurz": false,
-   "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
-   "besserListe": [],
-   "schlechterListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ]
-  },
-  {
-   "code": "AT22",
-   "name": "Steiermark",
-   "koalitionSeit": "März 2025",
-   "basis": 2024,
-   "bis": 2025,
-   "n": 3,
-   "zuKurz": false,
-   "besser": 0,
-   "schlechter": 3,
-   "unveraendert": 0,
-   "besserListe": [],
-   "schlechterListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Arbeitsmarkt"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ]
-  },
-  {
-   "code": "AT31",
-   "name": "Oberösterreich",
-   "koalitionSeit": "März 2025",
-   "basis": 2024,
-   "bis": 2025,
-   "n": 3,
+   "n": 5,
    "zuKurz": false,
    "besser": 1,
-   "schlechter": 2,
+   "schlechter": 4,
    "unveraendert": 0,
    "besserListe": [
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     }
    ],
    "schlechterListe": [
@@ -15825,21 +16700,97 @@
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
   {
-   "code": "AT32",
-   "name": "Salzburg",
+   "code": "AT13",
+   "name": "Wien",
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
+   "n": 5,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 3,
-   "unveraendert": 0,
+   "schlechter": 4,
+   "unveraendert": 1,
    "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ]
+  },
+  {
+   "code": "AT21",
+   "name": "Kärnten",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 5,
+   "zuKurz": false,
+   "besser": 1,
+   "schlechter": 3,
+   "unveraendert": 1,
+   "besserListe": [
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ]
+  },
+  {
+   "code": "AT22",
+   "name": "Steiermark",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 5,
+   "zuKurz": false,
+   "besser": 1,
+   "schlechter": 4,
+   "unveraendert": 0,
+   "besserListe": [
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
    "schlechterListe": [
     {
      "id": "beschaeftigung",
@@ -15852,19 +16803,59 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
   {
-   "code": "AT33",
-   "name": "Tirol",
+   "code": "AT31",
+   "name": "Oberösterreich",
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
+   "n": 5,
+   "zuKurz": false,
+   "besser": 2,
+   "schlechter": 3,
+   "unveraendert": 0,
+   "besserListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ]
+  },
+  {
+   "code": "AT32",
+   "name": "Salzburg",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 5,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
+   "schlechter": 4,
    "unveraendert": 1,
    "besserListe": [],
    "schlechterListe": [
@@ -15875,6 +16866,46 @@
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ]
+  },
+  {
+   "code": "AT33",
+   "name": "Tirol",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 5,
+   "zuKurz": false,
+   "besser": 1,
+   "schlechter": 3,
+   "unveraendert": 1,
+   "besserListe": [
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   },
@@ -15884,16 +16915,25 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
+   "n": 5,
    "zuKurz": false,
-   "besser": 0,
-   "schlechter": 1,
+   "besser": 1,
+   "schlechter": 2,
    "unveraendert": 2,
-   "besserListe": [],
+   "besserListe": [
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
    "schlechterListe": [
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ]
   }
