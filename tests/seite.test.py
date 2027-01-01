@@ -41,6 +41,12 @@ try:
         if sum(z0.values()) != sum(z1.values()): fehler.append(f"Summe ändert sich durch Auswahl: {sum(z0.values())} -> {sum(z1.values())}")
         if z1.get("eigen", 0) != 3 and z1.get("besser", 0) + z1.get("schlechter", 0) + z1.get("gleich", 0) < z0.get("besser", 0) + z0.get("schlechter", 0) + z0.get("gleich", 0) + 3 - z1.get("kein", 0): fehler.append(f"Eigene Auswahl wird nicht gezählt: {z1}")
         if errs: fehler.append(f"JavaScript-Fehler: {errs}")
+        # Englische Fassung: alle Seiten ohne Skriptfehler, Übersetzung greift
+        en = b.new_context(); pe = en.new_page(); ee = []; pe.on("pageerror", lambda e: ee.append(str(e)[:120])); pe.add_init_script("localStorage.setItem('lang','en')")
+        for s in ("index.html", "bundeslaender.html", "massnahmen.html", "indikator.html?id=inflation", "methodik.html", "daten.html", "impressum.html"):
+            pe.goto("http://localhost:8799/" + s); pe.wait_for_timeout(900)
+            if "Decisions" not in pe.text_content(".obenav"): fehler.append(f"Englisch: {s} ist nicht übersetzt")
+        if ee: fehler.append(f"JavaScript-Fehler in der englischen Fassung: {ee}")
         b.close()
 finally:
     srv.terminate()

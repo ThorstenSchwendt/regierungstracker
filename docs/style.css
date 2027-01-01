@@ -64,7 +64,7 @@ svg{width:100%;height:auto;display:block}
 .kw{display:contents}
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .filter button{font:inherit;font-size:.85rem;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
-.filter button.on{border-color:var(--at);font-weight:700}
+.filter button.on{border-color:var(--eu);font-weight:700}
 
 .altdaten{border-left:4px solid var(--muted,#999);padding-left:10px;color:var(--muted,#666);font-size:.85rem;margin:8px 0}
 
@@ -114,7 +114,7 @@ svg{width:100%;height:auto;display:block}
 
 .suche{margin:0 0 10px}
 .suche input{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
-.suche input:focus{outline:2px solid var(--at);outline-offset:1px}
+.suche input:focus{outline:2px solid var(--eu);outline-offset:1px}
 @media (min-width:701px){.suche{max-width:340px}}
 .tabs{display:flex;gap:8px;margin:0 0 12px}
 .tabs a{font-size:.9rem;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none}
@@ -221,7 +221,7 @@ svg{width:100%;height:auto;display:block}
 .kmpanel h3{margin:0 0 4px}.kmpanel h4{margin:6px 0 2px;font-size:.8rem}.kmpanel ul{margin:0;padding-left:1.1em;font-size:.82rem}.kmsw{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:420px){.gz{gap:4px;grid-template-columns:1fr auto 2.6em 2.3em 2.3em;font-size:.86rem}.gz span:first-child{white-space:nowrap}}
 .kmst{fill:#1a202c;stroke:#fff;stroke-width:1;pointer-events:none}.kmsn{font-size:7px;font-weight:600;fill:#1a202c;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:2px;pointer-events:none}
-.kmpanel a.kmgo{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}.kmpanel a.kmgo:hover{color:var(--at)}
+.kmpanel a.kmgo{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}.kmpanel a.kmgo:hover{color:var(--eu)}
 .blitz-good{box-shadow:0 0 0 3px var(--good);transition:box-shadow .3s}.blitz-bad{box-shadow:0 0 0 3px var(--bad);transition:box-shadow .3s}
 .gz.sa{cursor:pointer}.gz.sa.kurz{opacity:.6;cursor:default;grid-template-columns:1fr auto auto}.sak{grid-column:auto}.sad{margin:4px 0 8px;line-height:1.5}#seitantritt a.kmgo{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
 .gz.sa .note{white-space:nowrap;font-size:.82rem}.gz.sa{grid-template-columns:1fr auto 2.6em 2.6em}.gz.sa.kurz{grid-template-columns:1fr auto auto}
@@ -297,8 +297,8 @@ svg{width:100%;height:auto;display:block}
 .n.vgl{cursor:help}
 
 /* ===== Modernisierung: ruhiger Stil, eine Symbolfarbe, Hero-Karte ===== */
-:root{--ic:#3a5fc8;--bg:#f2f4f9;--line:#dde2ee;--eu:#3a5fc8;--at:#c8334a}
-@media (prefers-color-scheme:dark){:root{--ic:#93acff;--bg:#0b1222;--card:#141d36;--line:#27345a;--eu:#93acff;--at:#ff7b8d}}
+:root{--ic:#3a5fc8;--bg:#f2f4f9;--line:#dde2ee;--eu:#3a5fc8;--at:#101828}
+@media (prefers-color-scheme:dark){:root{--ic:#93acff;--bg:#0b1222;--card:#141d36;--line:#27345a;--eu:#93acff;--at:#fff}}
 .ic,.fbtn svg{color:var(--ic)}
 .info{color:var(--ic);border-color:var(--ic);opacity:.85}
 .info:hover,.info:focus{opacity:1;color:var(--ic);border-color:var(--ic)}
@@ -477,7 +477,7 @@ h1 a.home{color:inherit;text-decoration:none}
 .avgr summary{cursor:pointer;list-style:none}.avgr summary::-webkit-details-marker{display:none}
 .avgl{list-style:none;margin:8px 0 0;padding:0}.avgl li{display:grid;grid-template-columns:2.2em 1fr auto;gap:2px 8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:.92rem}
 .avgl .p{color:var(--mut);font-variant-numeric:tabular-nums}.avgl small{grid-column:2/4;color:var(--mut);font-size:.75rem}
-.avgl li.at{font-weight:600;background:var(--bg2,rgba(127,127,127,.12));border-radius:6px;padding-left:6px;padding-right:6px}
+.avgl li>b{color:var(--mut)}.avgl li.at>.p,.avgl li.at>.n,.avgl li.at>b{color:var(--ink);font-weight:800}
 .avgr .avgl{padding:0 12px 8px;margin-top:10px}.avgr li:first-child{border-top:0}
 .avgl li.klick{cursor:pointer}.avgl li.klick:hover .n{text-decoration:underline}
 .avgl li .avgd{grid-column:1/4;margin:6px 0 2px;cursor:default;font-weight:400}
@@ -830,7 +830,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 /* Info-Symbol überall gleich groß und gleich ausgerichtet */
 .info:not(.pille),.lh .info:not(.pille),.hero .hk .info:not(.pille),.zst .info{text-transform:none!important;letter-spacing:0!important;width:17px!important;height:17px!important;font-size:11px!important;border-width:1.5px!important;margin-left:7px!important;vertical-align:middle!important;display:inline-flex!important;flex:none}
 
-.sichtrang{list-style:none;margin:6px 0;padding:0;font-size:.85rem}.sichtrang li{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--line)}.sichtrang .p{width:1.8em;text-align:right;font-weight:700}.sichtrang .n{flex:1}.sichtrang li.at{font-weight:700;color:var(--at,inherit)}
+.sichtrang{list-style:none;margin:6px 0;padding:0;font-size:.85rem}.sichtrang li{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--line)}.sichtrang .p{width:1.8em;text-align:right;font-weight:700}.sichtrang .n{flex:1}.sichtrang li.at{color:var(--ink);font-weight:700}
 
 .hb b .sichtstern{display:inline-flex;align-items:center;justify-content:center;margin:0 0 0 10px;padding:0;width:26px;height:26px;font-size:.9rem;font-weight:700;line-height:1;vertical-align:middle;border-radius:50%}
 .sichtgr{margin:6px 0 6px 10px;border-left:3px solid var(--line,#8884);padding-left:10px}
@@ -1076,7 +1076,7 @@ ul.sichtkl a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(min-width:601px) and (max-width:899px){.hero>.heroart.blart.bls{box-sizing:border-box;width:min(100%,440px);padding-left:25%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36%);mask-image:linear-gradient(90deg,transparent,#000 36%)}}
 @media(min-width:900px){.hero>.heroart.blart.bls{-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}}
 /* Österreich bleibt zugeklappt hervorgehoben (grau wie vorher), aufgeklappt sieht die Zeile aus wie bei den anderen Ländern */
-.avgl li.at[aria-expanded="true"]{background:none;font-weight:inherit;border-radius:0;padding-left:0;padding-right:0}
+
 
 /* Immer sichtbarer Zuklappen-Knopf in langen, aufgeklappten Abschnitten (links, damit er den Nach-oben-Knopf nicht verdeckt) */
 details.zuk{scroll-margin-top:70px}
