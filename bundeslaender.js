@@ -202,7 +202,7 @@ function mockDaten(ind) {
 }
 
 // Verbraucherpreise Österreich, Jahresinflation in % (Statistik Austria, laut WKÖ-Zusammenstellung), für die Inflationsbereinigung
-const INFLATION = { 2020: 1.4, 2021: 2.8, 2022: 8.6, 2023: 7.8, 2024: 2.9 };
+const INFLATION = { 2020: 1.4, 2021: 2.8, 2022: 8.6, 2023: 7.8, 2024: 2.9, 2025: 3.6 };
 // Beginn der aktuellen Koalition (nicht der Wechsel der Landeshauptperson)
 const KOALITION_SEIT = { AT11: { basis: 2024, text: "Februar 2025" }, AT12: { basis: 2022, text: "März 2023" }, AT13: { basis: 2024, text: "Juni 2025" }, AT21: { basis: 2022, text: "April 2023" }, AT22: { basis: 2024, text: "Dezember 2024" },
   AT31: { basis: 2021, text: "Oktober 2021" }, AT32: { basis: 2022, text: "Juni 2023" }, AT33: { basis: 2022, text: "November 2022" }, AT34: { basis: 2024, text: "Dezember 2024" } };
@@ -242,8 +242,8 @@ function auswerten(ind, daten) {
     ? Array.from({ length: ly - +vor }, (_, k) => 1 + INFLATION[+vor + 1 + k] / 100).reduce((a, b) => a * b, 1) : null;
   if (infl) { // real: Veränderung abzüglich der Preissteigerung, besser/schlechter ab 3 %
     laender.forEach(x => { if (x.prozent == null) return; const real = ((1 + x.prozent / 100) / infl - 1) * 100; x.real = runden(real, 1);
-      x.urteil = real > 3 ? "besser" : real < -3 ? "schlechter" : "unverändert"; x.richtung = x.urteil === "besser" ? "steigend" : x.urteil === "schlechter" ? "sinkend" : "stabil"; });
-    ind.trendInfo = "Pfeil und Farbe zeigen die Veränderung nach Abzug der Teuerung (" + vor + " bis " + letzt + ": " + runden((infl - 1) * 100, 1).toLocaleString("de-DE") + " %, Statistik Austria). Grün: mehr als 3 % stärker gestiegen als die Preise. Rot: mehr als 3 % schwächer.";
+      x.richtung = real > 3 ? "steigend" : real < -3 ? "sinkend" : "stabil"; x.urteil = x.richtung === "stabil" ? "unverändert" : ((x.richtung === "steigend") === (typ === "hoch") ? "besser" : "schlechter"); });
+    ind.trendInfo = "Pfeil und Farbe zeigen die Veränderung nach Abzug der Teuerung (" + vor + " bis " + letzt + ": " + runden((infl - 1) * 100, 1).toLocaleString("de-DE") + " %, Statistik Austria). " + (typ === "hoch" ? "Grün: mehr als 3 % stärker gestiegen als die Preise. Rot: mehr als 3 % schwächer." : "Rot: mehr als 3 % stärker gestiegen als die Preise. Grün: mehr als 3 % schwächer.");
   } else if (ind.gegenSchnitt) { // Nominale Werte steigen überall (Preissteigerung): besser/schlechter nur relativ zum Schnitt
     const prz = laender.map(x => x.prozent).filter(v => v != null);
     const schnitt = at != null && atVor ? (at - atVor) / Math.abs(atVor) * 100 : prz.reduce((a, b) => a + b, 0) / (prz.length || 1);
@@ -400,8 +400,8 @@ async function handIndikatoren(ctx) {
   const sd = raw.schulden;
   if (sd) {
     const jeEw = (c, y, n) => n * 1e6 / pop[y][c], gesamt = w => (code, y) => num(w[code][y === sd.jahr ? 0 : 1]) + " Mio. €";
-    out.push(mk({ id: "schulden", name: "Schulden pro Einwohner (Land und Gemeinden)", gruppe: 1, dez: 0, suffix: " €", typ: "niedrig", diffEinheit: "Euro", einheit: "Schulden von Land und Gemeinden zu Jahresende in Euro pro Einwohner (ESVG 2010, mit ausgelagerten Einheiten), darunter die Gesamtsumme", rangText: "Platz 1 = niedrigste Schulden pro Einwohner",
-      erklaerung: "Wie viel Schulden Land und Gemeinden zusammen haben, je Einwohner und nach einer einheitlichen europäischen Methode. Ausgelagerte Gesellschaften, die zum Staat zählen, sind enthalten. Für Wien ist beides eins. Darunter steht der gesamte Betrag. Gewertet wird: niedriger ist besser. Pfeil = Veränderung zum Vorjahr." }, sd.landUndGemeinden, { ...sd, reihe: sd.reiheLandUndGemeinden }, jeEw, gesamt(sd.landUndGemeinden)));
+    out.push(mk({ id: "schulden", realInflation: true, name: "Schulden pro Einwohner (Land und Gemeinden)", gruppe: 1, dez: 0, suffix: " €", typ: "niedrig", diffEinheit: "Euro", einheit: "Schulden von Land und Gemeinden zu Jahresende in Euro pro Einwohner (ESVG 2010, mit ausgelagerten Einheiten), darunter die Gesamtsumme", rangText: "Platz 1 = niedrigste Schulden pro Einwohner",
+      erklaerung: "Wie viel Schulden Land und Gemeinden zusammen haben, je Einwohner und nach einer einheitlichen europäischen Methode. Ausgelagerte Gesellschaften, die zum Staat zählen, sind enthalten. Für Wien ist beides eins. Darunter steht der gesamte Betrag. Gewertet wird: niedriger ist besser. Pfeil = Veränderung zum Vorjahr nach Abzug der Teuerung, sonst würden Schulden schon durch steigende Preise schlechter aussehen." }, sd.landUndGemeinden, { ...sd, reihe: sd.reiheLandUndGemeinden }, jeEw, gesamt(sd.landUndGemeinden)));
     out.push(mk({ id: "schuldenLand", rangAufsteigend: true, name: "Schulden pro Einwohner (nur Land)", gruppe: 1, dez: 0, suffix: " €", typ: "neutral", diffEinheit: "Euro", einheit: "Schulden des Landes ohne Gemeinden zu Jahresende in Euro pro Einwohner (ESVG 2010, mit ausgelagerten Einheiten), darunter die Gesamtsumme", rangText: "Platz 1 = niedrigste Schulden pro Einwohner",
       erklaerung: "Wie viel Schulden das Land allein hat, je Einwohner, ohne Gemeinden. Ohne Wertung: Aufgaben sind je nach Land anders zwischen Land und Gemeinden verteilt, und in Wien ist beides eins. Gewertet wird deshalb die Variante mit Land und Gemeinden. Pfeil = Veränderung zum Vorjahr." }, sd.land, { ...sd, reihe: sd.reiheLand }, jeEw, gesamt(sd.land)));
   }
@@ -615,10 +615,11 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
     const k = kf(l.code), basis = k.basis; let bis = null; const bes = [], sch = [], gl = [], eintr = [];
     erg.forEach(i => {
       if (i.typ === "neutral" || i.ausgeblendet || !i.reihe || i.gegenSchnitt || i.reihe.einheitText || ["bip", "einkommen", "bipErwerbstaetige"].includes(i.id)) return;
-      const R = i.reihe, ia = R.jahre.indexOf(String(basis)), ib = R.jahre.length - 1, a = R.laender[l.code]?.[ia], b = R.laender[l.code]?.[ib];
+      const R = i.reihe, ia = R.jahre.indexOf(String(basis)), ib = R.jahre.length - 1, a = R.laender[l.code]?.[ia]; let b = R.laender[l.code]?.[ib];
       if (ia < 0 || a == null || b == null || +R.jahre[ib] - basis < minJahre) return;
       bis = Math.max(bis || 0, +R.jahre[ib]);
-      const d = b - a, sw = i.relativ ? Math.abs(a) * 0.03 : i.schwelle, up = d > sw, down = d < -sw;
+      if (i.regel === "real") for (let y = +basis + 1; y <= +R.jahre[ib]; y++) b /= 1 + (INFLATION[y] || 0) / 100; // Schulden ohne Teuerung
+      const d = b - a, sw = i.relativ || i.regel === "real" ? Math.abs(a) * 0.03 : i.schwelle, up = d > sw, down = d < -sw;
       const u = !up && !down ? "unverändert" : (up === (i.typ === "hoch")) ? "besser" : "schlechter";
       eintr.push({ id: i.id, name: i.name, u });
     });

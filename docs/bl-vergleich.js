@@ -13,11 +13,11 @@
       (i.laender||[]).forEach(function(z){ if(z.wert!=null && z.wertVor!=null){ o[z.code] = [z.wertVor, z.wert]; n++; } }); }
     return n>=8 ? {o:o, bis:+(R ? R.jahre[R.jahre.length-1] : i.periode)} : null;
   }
-  // Urteil nach denselben Regeln wie bei der einzelnen Kennzahl (Einkommen: nach Abzug der Teuerung, Produktivität: gegen den Schnitt aller Länder)
+  // Urteil nach denselben Regeln wie bei der einzelnen Kennzahl (Einkommen und Schulden: nach Abzug der Teuerung, Produktivität: gegen den Schnitt aller Länder)
   function urteile(i, p, N, inflation){
     var u = {}, codes = Object.keys(p.o), wort = function(d, s){ return d>s ? "besser" : d<-s ? "schlechter" : "unverändert"; };
     if(i.regel==="real"){ var f = 1; for(var y=p.bis-N+1; y<=p.bis; y++){ if(!inflation || inflation[y]==null) return null; f *= 1+inflation[y]/100; }
-      codes.forEach(function(c){ u[c] = wort((p.o[c][1]/p.o[c][0]/f-1)*100, 3); }); return u; }
+      codes.forEach(function(c){ var d = (p.o[c][1]/p.o[c][0]/f-1)*100; u[c] = wort(i.typ==="hoch" ? d : -d, 3); }); return u; }
     if(i.regel==="schnitt"){ var w = {}; codes.forEach(function(c){ w[c] = (p.o[c][1]/p.o[c][0]-1)*100; }); var m = mittel(codes.map(function(c){ return w[c]; }));
       codes.forEach(function(c){ u[c] = wort(w[c]-m, 2); }); return u; }
     codes.forEach(function(c){ var a = p.o[c][0], d = p.o[c][1]-a, s = i.relativ ? Math.abs(a)*.03 : i.schwelle; u[c] = wort(i.typ==="hoch" ? d : -d, s); });

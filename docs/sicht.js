@@ -115,7 +115,7 @@ window.sichtInit = function(){
   var inhHtml = function(L){ var a = function(x){ return '<a href="indikator.html?id='+encodeURIComponent(x.m.id)+'">'+esc(x.m.name)+'</a>'+(x.eig?' <small class="note">(von dir gewählt)</small>':'')+(x.alt?' <small class="note">(Daten '+x.alt+', auf der Startseite ausgeblendet)</small>':''); };
     return '<ul class="gwu">'+(L||[]).map(function(g){ return '<li>'+(g.l.length>1 ? '<b>'+esc(g.n)+'</b> <small class="note">(zählt als eine)</small><ul>'+g.l.map(function(x){ return '<li>'+a(x)+'</li>'; }).join('')+'</ul>' : a(g.l[0]))+'</li>'; }).join('')+'</ul>'; };
   function antZeigen(){ var IN = inhalt(); box.querySelectorAll(".sichtz[data-bg]").forEach(function(z){ var u = z.querySelector(".gwu"); if(u) u.outerHTML = inhHtml(IN[z.dataset.bg]); }); var A = anteile(); box.querySelectorAll(".sichtz[data-bg]").forEach(function(z){ var m = z.querySelector(".sichtmass"); if(m) m.textContent = antTxt(A[z.dataset.bg]); }); var q = box.querySelector("details.sichtgwb > summary .note"); if(q) q.textContent = gwbTxt(); }
-  var gwbTxt = function(){ var n = gewN(); return n ? '('+n+' von '+BER.length+' geändert)' : gleich() ? '(alle gleich)' : '(alle normal)'; };
+  var gwbTxt = function(){ var n = gewN(); return n ? '('+n+' von '+BER.length+' geändert)' : gleich() ? '(alle gleich)' : '(normal)'; };
   var bw = function(b){ var d = b.dataset; return d.d!=null ? d.d : d.gd!=null ? d.gd : d.w!=null ? d.w : d.ex!=null ? d.ex : d.gex; };
   var NUR = false;
   var DIRTY = false;
@@ -167,7 +167,7 @@ window.sichtInit = function(){
             if(einz) offen = true;
             teile += '<div class="sichtgr"><div class="sichtz sichtall" data-gruppe="'+esc(gi)+'"'+(ds.every(function(x){ return x; })?' data-gew="1"':'')+'><span class="sichtgn"><b>'+esc(G.wahl||G.name)+'</b> <span class="note">(ganze Gruppe wählen: '+mem.length+' zusammengehörige Kennzahlen, die '+(G.wahl?'mit „'+esc(G.name)+'“ ':'')+'zusammen als eine Kennzahl zählen, mit dem Mittel ihrer Plätze)</span></span>'+knoepfe(gd==null?"?":gd,"data-gd")
               + (misch?'<span class="note sichtwarn">Achtung: In dieser Gruppe ist „höherer Wert besser“ und „niedrigerer Wert besser“ gemischt gewählt. Die Gruppe zählt als eine und wird im Mittel verrechnet, das kann sich widersprechen.</span>':'')+'</div>'
-              + '<details class="sichtein"><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zeile).join("")+'</details></div>'; return; } }
+              + '<details class="sichtein"><summary>Einzeln ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zeile).join("")+'</details></div>'; return; } }
         cnt++; teile += zeile(i); });
       h += '<details class="sichtg">'+'<summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; });
     h = h.slice(0,gi0) + '<details class="sichtg sichtgrk sichtauswahl"><summary><b>Kennzahlen ohne Wertung: selbst werten</b> <span class="note">('+cand.length+')</span></summary>' + h.slice(gi0) + '</details>';
@@ -183,7 +183,7 @@ window.sichtInit = function(){
         gw[g].forEach(function(i){ var gi = gid(i.id);
           if(gi){ if(gesG[gi]) return; var mem = candG.filter(function(c){ return gid(c.id)===gi; });
             if(mem.length>1){ gesG[gi] = 1; cnt++; var G = GRP.filter(function(x){ return x.id===gi; })[0], ds = mem.map(function(m){ return S[m.id]==="x"; }), gd = ds.every(function(x){ return x; }) ? true : (ds.some(function(x){ return x; }) ? null : false);
-              teile += '<div class="sichtgr"><div class="sichtz sichtall" data-gruppeex="'+esc(gi)+'"><span class="sichtgn"><b>'+esc(G.name)+'</b> <span class="note">(ganze Gruppe: '+mem.length+' zusammengehörige Kennzahlen, die zusammen als eine zählen)</span></span>'+exK(gd,"data-gex")+'</div><details class="sichtein"'+(gd===null?' open':'')+'><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zG).join("")+'</details></div>'; return; } }
+              teile += '<div class="sichtgr"><div class="sichtz sichtall" data-gruppeex="'+esc(gi)+'"><span class="sichtgn"><b>'+esc(G.name)+'</b> <span class="note">(ganze Gruppe: '+mem.length+' zusammengehörige Kennzahlen, die zusammen als eine zählen)</span></span>'+exK(gd,"data-gex")+'</div><details class="sichtein"'+(gd===null?' open':'')+'><summary>Einzeln ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zG).join("")+'</details></div>'; return; } }
           cnt++; teile += zG(i); });
         return '<details class="sichtein">'+'<summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; }).join("");
       if(!candG.length) return;
@@ -204,10 +204,10 @@ window.sichtInit = function(){
       var cn = atC.filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length;
       h += '<details class="sichtg sichtatbox"><summary><b>Nur Österreich: Entwicklung seit Amtsantritt selbst werten</b> <span class="note">('+atC.length+')</span></summary><p class="note">Diese Kennzahlen gibt es nur für Österreich, einen Platz im EU-Vergleich gibt es nicht. Deine Wertung bestimmt, ob die Entwicklung seit dem Amtsantritt für dich besser oder schlechter ist (Zähler oben, Farbe auf der Detailseite). Das Durchschnittsranking ändert sich dadurch nicht.</p>'+atC.map(zA).join("")+'</details>'; })();
     var ei = hMain.indexOf('<div class="sichtres">'); if(ei<0) ei = hMain.indexOf('<p class="note">„Höherer Wert besser“'); if(ei<0) ei = hMain.length; hMain = hMain.slice(0,ei) + GLOB + ERKL + hMain.slice(ei);
-    h = hMain + '<details class="sichterw"><summary><b>Erweiterte Einstellungen</b> <span class="note">– Bereiche gewichten, gewertete Kennzahlen ausschließen</span></summary>'+h+'</details>';
-    h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
-    h += '<p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
-    h += '<div class="sichtsicher" id="sichtsicher"><button type="button" class="csvb" id="sichtlink">Meine Sicht als Link sichern</button>'+infoIcon("Der Link enthält deine Auswahl und wird nirgends gespeichert. Schick ihn dir selbst: Damit stellst du sie später oder auf einem anderen Gerät wieder her.")+'</div>';
+    h = hMain + '<details class="sichterw"><summary><b>Erweiterte Einstellungen</b> <span class="note">– gewichten und ausschließen</span></summary>'+h+'</details>';
+    h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Gruppen einklappen</button></div>';
+    h += '<div class="sichtfuss"><p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
+    h += '<div class="sichtsicher" id="sichtsicher"><button type="button" class="csvb" id="sichtlink">Als Link sichern</button>'+infoIcon("Der Link enthält deine Auswahl und wird nirgends gespeichert. Schick ihn dir selbst: Damit stellst du sie später oder auf einem anderen Gerät wieder her.")+'</div></div>';
     box.innerHTML = h;
     if(typeof teaserRender==="function") teaserRender();
     if(DIRTY) dirtyBar();
@@ -224,7 +224,7 @@ window.sichtInit = function(){
     if(t.id==="sichtlink"){ var lk = window.sichtLink(), sp = document.getElementById("sichtsicher");
       if(!lk){ t.textContent = "Noch keine Auswahl getroffen"; return; }
       var zeige = function(){ var old = sp.querySelector("input"); if(old) old.remove(); sp.insertAdjacentHTML("beforeend",'<input type="text" readonly value="'+esc(lk)+'" aria-label="Link">'); var inp = sp.querySelector("input"); inp.focus(); inp.select(); };
-      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lk).then(function(){ t.textContent = "Link kopiert ✓"; setTimeout(function(){ t.textContent = "Meine Sicht als Link sichern"; },2500); }, zeige); } else zeige(); return; }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lk).then(function(){ t.textContent = "Link kopiert ✓"; setTimeout(function(){ t.textContent = "Als Link sichern"; },2500); }, zeige); } else zeige(); return; }
     if(t.id==="sichtreset"){ var rp=document.getElementById("sichtresetp"); if(rp) rp.innerHTML='Wirklich die ganze Auswahl zurücksetzen? <button type="button" class="csvb" id="sichtresetja">Ja, zurücksetzen</button> <button type="button" class="csvb" id="sichtresetnein">Abbrechen</button>'; return; }
     if(t.id==="sichtresetnein"){ var rq=document.getElementById("sichtresetp"); if(rq) rq.innerHTML='<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; return; }
     if(t.id==="sichtresetja"){ S = {}; save(); DIRTY = true; if(window.sichtGlobalAn&&window.sichtGlobalAn()){ box.querySelectorAll(".sichtw").forEach(function(w){ setzeKnoepfe(w, w.querySelector("[data-w]") ? "1" : w.querySelector("[data-ex],[data-gex]") ? "s" : "x"); }); var gl = document.getElementById("sichtgleich"); if(gl) gl.checked = false; antZeigen(); var rr = document.getElementById("sichtresetp"); if(rr) rr.innerHTML = '<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; dirtyBar(); return; } render(); return; }

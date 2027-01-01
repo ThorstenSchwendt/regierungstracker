@@ -9,17 +9,17 @@ video{display:block;margin:0 auto;background:#000;border-radius:12px;width:min(1
 <nav class="o"><a class="z" href="index.html"></a><a class="w" data-w="kurz" href="video.html?v=kurz"></a><a class="w" data-w="detail" href="video.html?v=detail"></a></nav>
 <main><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Erklärvideo</h1><div id="b"></div><p class="h" id="h" hidden></p><div class="k" id="k" hidden></div></main>
 <script>
-(function(){ var STAND="6", KAP=[[0, "Einführung", "Introduction"], [47.5, "Die Startseite", "The start page"], [111.5, "Bewegungen, Stärken, Schwächen", "Movements, strengths, weaknesses"], [142.9, "Durchschnittsranking", "Average ranking"], [219.6, "Kennzahlen", "Indicators"], [314.0, "Meine Sicht", "My view"], [378.1, "Bundesländer", "Federal states"], [408.7, "Beschlüsse", "Decisions"], [432.4, "Methodik und Quellen", "Methodology and sources"]];
+(function(){ var STAND="7", KAP=[[0, "Einführung", "Introduction"], [47.5, "Die Startseite", "The start page"], [111.5, "Bewegungen, Stärken, Schwächen", "Movements, strengths, weaknesses"], [142.9, "Durchschnittsranking", "Average ranking"], [219.6, "Kennzahlen", "Indicators"], [314.0, "Meine Sicht", "My view"], [378.1, "Bundesländer", "Federal states"], [408.7, "Beschlüsse", "Decisions"], [432.4, "Methodik und Quellen", "Methodology and sources"]];
   var en=false; try{ en=localStorage.getItem("lang")==="en"; }catch(e){} if(en){ document.documentElement.lang="en"; document.title="Explainer video | Regierungstracker Österreich"; document.querySelector("h1").textContent="Explainer video"; }
-  var kurz=!/[?&]v=detail/.test(location.search), hoch=window.matchMedia("(orientation:portrait)").matches, k=kurz?"-kurz":"", q="?v="+STAND, datei="erklaervideo"+k+(hoch?"-mobil":"");
-  document.querySelector(".z").textContent=en?"← Back":"← Zurück";
-  document.querySelectorAll(".w").forEach(function(a){ var i=a.dataset.w==="kurz"; a.textContent=i?(en?"In brief":"Kurz"):(en?"In detail":"Im Detail"); if(i===kurz){ a.className="w on"; a.setAttribute("aria-current","page"); } });
+  var teil=(/[?&]v=(bl|gesetze)/.exec(location.search)||[])[1], kurz=!teil&&!/[?&]v=detail/.test(location.search), detail=!teil&&!kurz, hoch=window.matchMedia("(orientation:portrait)").matches, k=teil?"-"+teil:kurz?"-kurz":"", q="?v="+STAND, datei="erklaervideo"+k+(hoch?"-mobil":"");
+  document.querySelector(".z").textContent=en?"← Back":"← Zurück"; if(teil) document.querySelector(".z").href=teil==="bl"?"bundeslaender.html":"massnahmen.html";
+  document.querySelectorAll(".w").forEach(function(a){ var i=a.dataset.w==="kurz"; a.textContent=i?(en?"In brief":"Kurz"):(en?"In detail":"Im Detail"); if(i?kurz:detail){ a.className="w on"; a.setAttribute("aria-current","page"); } });
   var box=document.getElementById("b"), h=document.getElementById("h"), kb=document.getElementById("k"), v=null, bereit=false, will=null, ohne={}, log=[], versuch=0;
   // Safari am iPhone hat das Video abgelehnt, wenn alles auf einmal gesetzt war. Darum: stumm und ohne Zubehör laden, dann Schritt für Schritt
   // Bedienleiste, Untertitel und Ton zuschalten. Scheitert ein Schritt, neuer Versuch ohne ihn; das Protokoll steht dann unter dem Video.
   var pb=document.createElement("button"); pb.type="button"; pb.id="p"; if(!hoch) pb.className="q"; pb.setAttribute("aria-label",en?"Play video":"Video abspielen"); pb.style.backgroundImage="url("+datei+"-poster.jpg"+q+")";
   function spur(l,n){ var s=document.createElement("track"); s.kind="subtitles"; s.srclang=l; s.label=n; s.src="untertitel"+k+"-"+l+".vtt"+q; v.appendChild(s); return s; }
-  var SCHRITTE=[["Leiste",function(){ v.controls=true; }],["Untertitel",function(){ if(en) spur("en","English").track.mode="showing"; else { spur("de","Deutsch"); spur("en","English"); } }],["Ton",function(){ v.muted=false; }]];
+  var SCHRITTE=[["Leiste",function(){ v.controls=true; }],["Untertitel",function(){ if(en) spur("en","English").track.mode="showing"; else { spur("de","Deutsch").track.mode="disabled"; spur("en","English").track.mode="disabled"; } }],["Ton",function(){ v.muted=false; }]];
   function zeige(){ h.innerHTML=(en?'The video is not starting? <a href="'+datei+'.mp4">Open the video file</a>':'Das Video startet nicht? <a href="'+datei+'.mp4">Videodatei direkt öffnen</a>')+"<br><small></small>"; h.querySelector("small").textContent=(en?"Log: ":"Protokoll: ")+log.join(" · "); h.hidden=false; }
   function spiele(){ if(ohne.Ton) v.muted=false; var x=v, p=v.play(); if(p&&p.catch) p.catch(function(e){ if(x===v){ log.push("Play: "+e.name); if(e.name!=="AbortError"){ pb.hidden=false; } } }); }
   function lade(){ versuch++; bereit=false; var x=document.createElement("video"), stufe="Laden", wo=versuch; if(v) v.remove(); v=x; x.muted=true; x.setAttribute("muted",""); x.setAttribute("playsinline",""); x.preload="auto"; if(!hoch) x.className="q"; box.insertBefore(x,pb);
@@ -32,6 +32,6 @@ video{display:block;margin:0 auto;background:#000;border-radius:12px;width:min(1
   function start(z){ if(bereit){ if(z!==null) v.currentTime=z; pb.hidden=true; spiele(); } else will=z||0; }
   pb.onclick=function(){ start(null); }; box.appendChild(pb); lade();
   setTimeout(function(){ if(!bereit&&h.hidden){ log.push("nach 15 s: Stand "+v.readyState+"/"+v.networkState); zeige(); } },15000);
-  if(!kurz){ kb.hidden=false; KAP.forEach(function(x){ var b=document.createElement("button"); b.type="button"; b.textContent=x[en?2:1]; b.onclick=function(){ start(x[0]); window.scrollTo(0,0); }; kb.appendChild(b); }); }
+  if(detail){ kb.hidden=false; KAP.forEach(function(x){ var b=document.createElement("button"); b.type="button"; b.textContent=x[en?2:1]; b.onclick=function(){ start(x[0]); window.scrollTo(0,0); }; kb.appendChild(b); }); }
 })();
 </script></body></html>

@@ -176,7 +176,8 @@ function teilPille(i){
     b.id="nachoben"; b.type="button"; b.setAttribute("aria-label","Zurück nach oben"); b.title="Nach oben"; b.textContent="↑";
     b.onclick=function(){ window.scrollTo({top:0,behavior:"smooth"}); };
     document.body.appendChild(b);
-    function pruefe(){ b.classList.toggle("an", (window.pageYOffset||document.documentElement.scrollTop)>600); }
+    function pruefe(){ var s=document.getElementById("sichtbox"), r=s&&s.offsetHeight?s.getBoundingClientRect():null, h=window.innerHeight; // bei offener „Meine Sicht“ hat diese unten eine eigene Leiste
+      b.classList.toggle("an", (window.pageYOffset||document.documentElement.scrollTop)>600 && !(r && r.top<h-70 && r.bottom>h-70 && window.innerWidth<=700)); }
     window.addEventListener("scroll",pruefe,{passive:true}); pruefe();
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();

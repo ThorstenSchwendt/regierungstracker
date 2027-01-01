@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://thorstenschwendt.github.io/regierungstracker/vorschau.png?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo Regierungstracker Österreich">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=6f449a6d">
+<link rel="stylesheet" href="style.css?v=da2eaa86">
 </head>
 <body>
 <header class="oben" id="oben"><div class="obeni"><a class="marke" href="index.html" title="Zur Startseite"><img src="favicon.svg" alt="" width="28" height="28"><span>Regierungstracker</span> <span class="oe">Österreich</span></a><nav class="obenav" aria-label="Seiten"><a href="index.html" class="on" aria-current="page">Österreich</a><a href="bundeslaender.html">Bundesländer</a><a href="massnahmen.html">Beschlüsse</a></nav><a class="lupe" id="lupe" href="index.html#suche" aria-label="Suchen" title="Suchen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a></div></header>
@@ -50,9 +50,9 @@
 <script src="daten.js"></script>
 <script src="deko.js?v=8737977c"></script>
 <script src="i18n.js?v=5c927d92"></script>
-<script src="common.js?v=010bcbc3"></script>
+<script src="common.js?v=e978c732"></script>
 <script src="suche.js?v=37fafb3d"></script>
-<script src="sicht.js?v=ad091ce2"></script>
+<script src="sicht.js?v=c61e3d43"></script>
 <script>
 var app = document.getElementById("app");
 // Kennzahlen ohne Daten ab 2025 sind ausgeblendet (sie erscheinen automatisch wieder, sobald es neuere Daten gibt)
@@ -312,7 +312,6 @@ else {
     var codes = Object.keys(ländern).sort(function(a,b){ return ländern[a].localeCompare(ländern[b],"de"); });
     var vb = document.createElement("div"); vb.className = "svgl";
     vb.innerHTML = '<label for="svl0">Land:</label> <select id="svl0">'+codes.map(function(c){ return '<option value="'+c+'"'+(c==="AT"?" selected":"")+'>'+ländern[c]+'</option>'; }).join('')+'</select> <label for="svl">vergleichen mit:</label> <select id="svl"><option value="">Kein Vergleich</option>'+codes.map(function(c){ return '<option value="'+c+'">'+ländern[c]+'</option>'; }).join('')+'</select>';
-    var lg=document.createElement("small"); lg.className="svlg"; lg.textContent="In Klammern: Anzahl der Stärken (+) und Schwächen (−) des Landes in der EU, dahinter das Saldo."; vb.appendChild(lg);
     box.insertBefore(vb, box.querySelector(".sustg"));
     box.querySelector(".svhint").addEventListener("click", function(){ setTimeout(function(){ var l=box.querySelector("#svl"); if(box.open && l){ l.focus({preventScroll:true}); l.scrollIntoView({block:"center",behavior:"smooth"}); } },50); });
     box.querySelector(".svhint").addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); this.click(); } });
@@ -335,8 +334,6 @@ else {
       return {a:sortier(a,true), b:sortier(b2,false), na:sortier(na,true), nb:sortier(nb,false), m:mitte};
     };
     // Anzahl Stärken/Schwächen je Land direkt in der Auswahl
-    codes.forEach(function(c){ var L0=listen(c), sd=L0.a.length-L0.b.length, t=ländern[c]+" (+"+L0.a.length+" / −"+L0.b.length+" = "+(sd>0?"+":sd<0?"−":"±")+Math.abs(sd)+")";
-      [sel0, sel].forEach(function(sl){ var o=sl && sl.querySelector('option[value="'+c+'"]'); if(o) o.textContent=t; }); });
     // Balken „Stärken – Mittelfeld – Schwächen“ je Land (nur Kennzahlen mit Wertung und Platz), reine Zählung
     var balkenBox=document.createElement("div"); balkenBox.className="svbars"; box.insertBefore(balkenBox, box.querySelector(".sustg"));
     var balken=function(c){
@@ -353,8 +350,6 @@ else {
       var fc = fokus==="AT" || fokus==="B" || !c ? basis : c, oc = !c ? null : (fokus==="AT" || fokus==="B") ? c : basis, on = oc ? ländern[oc] : "";
       var L=listen(fc), A=listen(basis), C=c ? listen(c) : null;
       var lst=function(l,ton){ return l.length ? '<ul>'+l.map(function(e){ var o=oc?rk(e.i,oc):null; return gwrap(e.i,'<span>'+e.i.name+(e.i.sub?' <small>(Ø aus '+e.i.sub+', antippen)</small>':'')+((e.i.ausgeblendet||altDaten(e.i))?' <small>(Daten bis '+periode(e.i.periode)+')</small>':'')+'</span><b class="'+ton+'">'+platzTxt(e.i,e.r,fc)+' <small>von '+e.n+'</small> '+(oc?'<small class="oth">('+on+': '+platzTxt(e.i,o,oc)+')</small>':'')+'</b>',function(x){ return rk(x,fc); }); }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
-      var sd=function(x,y){ var d=x-y; return (d>0?"+":d<0?"−":"±")+Math.abs(d); };
-      var saldo='<p class="svs">'+(C?'<b>'+ländern[c]+':</b> '+C.a.length+' Stärken, '+C.b.length+' Schwächen, Saldo <b>'+sd(C.a.length,C.b.length)+'</b><span class="svsep">&nbsp;&nbsp;·&nbsp;&nbsp;</span><br class="svbr">':'')+'<b>'+ländern[basis]+':</b> '+A.a.length+' Stärken, '+A.b.length+' Schwächen, Saldo <b>'+sd(A.a.length,A.b.length)+'</b>'+infoIcon("Das Saldo ist die Zahl der Stärken minus die Zahl der Schwächen, nach denselben Grenzen und für dieselben Kennzahlen mit Wertung. Es ist eine reine Zählung ohne Gewichtung: Jede Kennzahl zählt gleich viel. Das Saldo sagt deshalb wenig darüber aus, welches Land insgesamt besser dasteht.")+'</p>';
       var tog='';
       var on2=L.na.length+L.nb.length;
       if(c && fokus==="B"){
@@ -368,10 +363,10 @@ else {
           body+='<tr><td class="svn"><a href="indikator.html?id='+encodeURIComponent(m.i.id)+'">'+m.i.name+'</a>'+(m.i.sub?' <small>(Ø aus '+m.i.sub+')</small>':'')+(m.i.mem&&m.i.mem.length>1?' <button type="button" class="gtog" data-g="'+m.i.grp+'" aria-expanded="false">Einzelwerte ▸</button>':'')+'</td>'+cell(m.ra,m.s[0],m.n,m.i,basis)+cell(m.rc,m.s[1],m.n,m.i,c)+'</tr>';
           if(m.i.mem && m.i.mem.length>1) m.i.mem.forEach(function(x){ var q=rk(x,basis), w=rk(x,c), n=x.anzahlLaender, k=n>20?5:n>15?4:3, sg=function(r){ return r==null?0:r<=k?1:r>=n-k+1?-1:0; };
             body+='<tr class="svsub" data-g="'+m.i.grp+'" hidden><td class="svn"><a href="indikator.html?id='+encodeURIComponent(x.id)+'">'+x.name+'</a></td>'+cell(q,sg(q),n,x,basis)+cell(w,sg(w),n,x,c)+'</tr>'; }); });
-        svx.innerHTML = tog+saldo+'<table class="svt"><thead><tr><th></th><th>'+ländern[basis]+'</th><th>'+ländern[c]+'</th></tr></thead><tbody>'+body+'</tbody></table><p class="note">Gezeigt werden Kennzahlen mit Wertung, bei denen mindestens eines der beiden Länder eine Stärke oder Schwäche hat. Grün = Stärke, rot = Schwäche, grau = Mittelfeld. Hat ein Land keinen Platz, steht ein Strich.</p>';
+        svx.innerHTML = tog+'<table class="svt"><thead><tr><th></th><th>'+ländern[basis]+'</th><th>'+ländern[c]+'</th></tr></thead><tbody>'+body+'</tbody></table><p class="note">Gezeigt werden Kennzahlen mit Wertung, bei denen mindestens eines der beiden Länder eine Stärke oder Schwäche hat. Grün = Stärke, rot = Schwäche, grau = Mittelfeld. Hat ein Land keinen Platz, steht ein Strich.</p>';
         return;
       }
-      svx.innerHTML = tog+saldo+'<div class="svdesk"><div class="sustg"><div><h3 class="good">Stärken ('+L.a.length+')</h3>'+lst(L.a,"good")+'</div><div><h3 class="bad">Schwächen ('+L.b.length+')</h3>'+lst(L.b,"bad")+'</div>'+(on2?'<div class="sdrit"><h3 class="svh">Ohne Wertung ('+on2+')'+'<button type="button" class="sichtstern" aria-label="Meine Sicht: selbst entscheiden, was davon gewertet wird" title="Ohne Wertung: Du kannst selbst entscheiden, was davon gewertet werden soll. Tippen für „Meine Sicht“.">✦</button>'+infoIcon("Kennzahlen ohne Wertung: Ob ein hoher oder niedriger Platz gut ist, wird nicht bewertet. Platz 1 steht je nach Kennzahl für den höchsten oder den niedrigsten Wert.")+'</h3><div class="ow"><h3>Ganz vorne ('+L.na.length+')</h3>'+lst(L.na,"")+'<h3>Ganz hinten ('+L.nb.length+')</h3>'+lst(L.nb,"")+'</div></div>':'')+'</div></div><p class="note">Hat ein Land bei einer Kennzahl keinen Platz, steht dort ein Strich.</p>';
+      svx.innerHTML = tog+'<div class="svdesk"><div class="sustg"><div><h3 class="good">Stärken ('+L.a.length+')</h3>'+lst(L.a,"good")+'</div><div><h3 class="bad">Schwächen ('+L.b.length+')</h3>'+lst(L.b,"bad")+'</div>'+(on2?'<div class="sdrit"><h3 class="svh">Ohne Wertung ('+on2+')'+'<button type="button" class="sichtstern" aria-label="Meine Sicht: selbst entscheiden, was davon gewertet wird" title="Ohne Wertung: Du kannst selbst entscheiden, was davon gewertet werden soll. Tippen für „Meine Sicht“.">✦</button>'+infoIcon("Kennzahlen ohne Wertung: Ob ein hoher oder niedriger Platz gut ist, wird nicht bewertet. Platz 1 steht je nach Kennzahl für den höchsten oder den niedrigsten Wert.")+'</h3><div class="ow"><h3>Ganz vorne ('+L.na.length+')</h3>'+lst(L.na,"")+'<h3>Ganz hinten ('+L.nb.length+')</h3>'+lst(L.nb,"")+'</div></div>':'')+'</div></div><p class="note">Hat ein Land bei einer Kennzahl keinen Platz, steht dort ein Strich.</p>';
     };
     balken("");
     svx.addEventListener("click", function(e){ var gt=e.target.closest(".gtog"); if(gt){ var auf=gt.getAttribute("aria-expanded")!=="true"; gt.setAttribute("aria-expanded",auf); gt.textContent=auf?"Einzelwerte ▾":"Einzelwerte ▸"; svx.querySelectorAll("tr.svsub").forEach(function(r){ if(r.getAttribute("data-g")===gt.getAttribute("data-g")) r.hidden=!auf; }); return; } var b=e.target.closest(".svtog button"); if(!b) return; fokus = b.getAttribute("data-f")==="AT" ? "AT" : b.getAttribute("data-f")==="B" ? "B" : "X"; render(sel.value===basis ? "" : sel.value); });
@@ -834,6 +829,7 @@ else {
   })();
 })();
 </script>
+<script src="video.js?v=27fdefef"></script>
 <script src="zustand.js?v=e0d15147"></script>
 <script>
 // Immer sichtbarer „Zuklappen“-Knopf am unteren Rand aufgeklappter langer Abschnitte (Stärken/Schwächen, Durchschnittsranking)
@@ -846,21 +842,21 @@ else {
 })();
 </script>
 <script>
-// Erklärvideo: Am PC startet ein Klick das Video direkt hier (Querformat). Am Handy öffnet er die schlichte Seite video.html (Hochformat),
-// weil Safari am iPhone das Video auf dieser großen Seite abgelehnt hat. Kapitel nur im ausführlichen Video. VSTAND hier und STAND in video.html bei neuen Videodateien erhöhen.
-var VSTAND="6";
+// Erklärvideo: Am PC startet ein Klick das Video direkt hier (Querformat). Am Handy startet es sofort in einem Fenster über der Seite (Hochformat, video.js),
+// mit video.html als Ersatz, falls Safari es dort ablehnt. Kapitel nur im ausführlichen Video. VSTAND hier und STAND in video.html bei neuen Videodateien erhöhen.
+var VSTAND="7";
 (function(){ var d=document.getElementById("erklaervideo"); if(!d) return; var v=null, wahl="", box=d.querySelector(".erklvid"), kap=d.querySelector(".erklkap");
   function handy(){ return window.matchMedia("(max-width:700px), (max-height:500px) and (pointer:coarse)").matches; }
   function start(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
   function lade(){ var en=false; try{ en=localStorage.getItem("lang")==="en"; }catch(e){}
     var k=wahl==="kurz"?"-kurz":"", datei="erklaervideo"+k, q="?v="+VSTAND;
     if(v) v.pause();
-    box.innerHTML='<video controls playsinline preload="auto" width="1920" height="1080" poster="'+datei+'-poster.jpg'+q+'" src="'+datei+'.mp4'+q+'"><track kind="subtitles" srclang="de" label="Deutsch" src="untertitel'+k+'-de.vtt'+q+'"><track kind="subtitles" srclang="en" label="English" src="untertitel'+k+'-en.vtt'+q+'"></video><p class="note erklhilfe" hidden><a href="video.html?v='+wahl+'">'+(en?'Open the video on its own page':'Video auf eigener Seite öffnen')+'</a></p>';
+    box.innerHTML='<video controls playsinline preload="auto" width="1920" height="1080" poster="'+datei+'-poster.jpg'+q+'" src="'+datei+'.mp4'+q+'">'+(en?'':'<track kind="subtitles" srclang="de" label="Deutsch" src="untertitel'+k+'-de.vtt'+q+'">')+'<track kind="subtitles" srclang="en" label="English" src="untertitel'+k+'-en.vtt'+q+'"></video><p class="note erklhilfe" hidden><a href="video.html?v='+wahl+'">'+(en?'Open the video on its own page':'Video auf eigener Seite öffnen')+'</a></p>';
     var x=v=box.querySelector("video"); kap.hidden=wahl==="kurz";
     x.addEventListener("error", function(){ if(x===v) d.querySelector(".erklhilfe").hidden=false; });
-    x.addEventListener("loadedmetadata", function(){ if(en && x.textTracks.length>1) x.textTracks[1].mode="showing"; }); }
+    window.videoSpuren(x,en); }
   d.addEventListener("click", function(e){ var w=e.target.closest("button[data-v]");
-    if(w){ if(handy()){ location.href="video.html?v="+w.dataset.v; return; }
+    if(w){ if(handy()){ window.videoAuf(w.dataset.v); return; }
       if(w.dataset.v!==wahl){ wahl=w.dataset.v; d.querySelectorAll("button[data-v]").forEach(function(b){ b.classList.toggle("on",b===w); }); lade(); } start(); return; }
     var b=e.target.closest("button[data-t]"); if(!b||!v) return; var z=parseFloat(b.dataset.t), x=v;
     if(x.readyState>0) x.currentTime=z; else x.addEventListener("loadedmetadata",function(){ x.currentTime=z; },{once:true});
