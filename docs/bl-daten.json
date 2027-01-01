@@ -8,7 +8,8 @@
   "2021": 2.8,
   "2022": 8.6,
   "2023": 7.8,
-  "2024": 2.9
+  "2024": 2.9,
+  "2025": 3.6
  },
  "gruppen": [
   "Wirtschaft und Arbeit",
@@ -11253,11 +11254,11 @@
    "diffEinheit": "Euro",
    "einheit": "Schulden von Land und Gemeinden zu Jahresende in Euro pro Einwohner (ESVG 2010, mit ausgelagerten Einheiten), darunter die Gesamtsumme",
    "rangText": "Platz 1 = niedrigste Schulden pro Einwohner",
-   "erklaerung": "Wie viel Schulden Land und Gemeinden zusammen haben, je Einwohner und nach einer einheitlichen europäischen Methode. Ausgelagerte Gesellschaften, die zum Staat zählen, sind enthalten. Für Wien ist beides eins. Darunter steht der gesamte Betrag. Gewertet wird: niedriger ist besser. Pfeil = Veränderung zum Vorjahr.",
+   "erklaerung": "Wie viel Schulden Land und Gemeinden zusammen haben, je Einwohner und nach einer einheitlichen europäischen Methode. Ausgelagerte Gesellschaften, die zum Staat zählen, sind enthalten. Für Wien ist beides eins. Darunter steht der gesamte Betrag. Gewertet wird: niedriger ist besser. Pfeil = Veränderung zum Vorjahr nach Abzug der Teuerung, sonst würden Schulden schon durch steigende Preise schlechter aussehen.",
    "relativ": false,
    "ohneTrend": false,
-   "regel": null,
-   "trendInfo": null,
+   "regel": "real",
+   "trendInfo": "Pfeil und Farbe zeigen die Veränderung nach Abzug der Teuerung (2024 bis 2025: 3,6 %, Statistik Austria). Rot: mehr als 3 % stärker gestiegen als die Preise. Grün: mehr als 3 % schwächer.",
    "periode": "2025",
    "vorPeriode": "2024",
    "schwelle": 190,
@@ -11278,6 +11279,7 @@
      "rang": 1,
      "rangVor": 1,
      "prozent": 11,
+     "real": 7.1,
      "zus": "2.581 Mio. €"
     },
     {
@@ -11287,11 +11289,12 @@
      "wert": 3325.9113042560853,
      "wertVor": 3122.163637183414,
      "diff": 203.75,
-     "richtung": "steigend",
-     "urteil": "schlechter",
+     "richtung": "stabil",
+     "urteil": "unverändert",
      "rang": 2,
      "rangVor": 2,
      "prozent": 6.5,
+     "real": 2.8,
      "zus": "5.107 Mio. €"
     },
     {
@@ -11306,6 +11309,7 @@
      "rang": 3,
      "rangVor": 3,
      "prozent": 17.6,
+     "real": 13.5,
      "zus": "2.460 Mio. €"
     },
     {
@@ -11320,6 +11324,7 @@
      "rang": 4,
      "rangVor": 4,
      "prozent": 18.6,
+     "real": 14.5,
      "zus": "2.103 Mio. €"
     },
     {
@@ -11334,6 +11339,7 @@
      "rang": 5,
      "rangVor": 5,
      "prozent": 17.1,
+     "real": 13,
      "zus": "15.007 Mio. €"
     },
     {
@@ -11343,11 +11349,12 @@
      "wert": 7547.840422711481,
      "wertVor": 7245.943808837034,
      "diff": 301.9,
-     "richtung": "steigend",
-     "urteil": "schlechter",
+     "richtung": "stabil",
+     "urteil": "unverändert",
      "rang": 6,
      "rangVor": 7,
      "prozent": 4.2,
+     "real": 0.6,
      "zus": "13.039 Mio. €"
     },
     {
@@ -11362,6 +11369,7 @@
      "rang": 7,
      "rangVor": 6,
      "prozent": 24.1,
+     "real": 19.8,
      "zus": "2.475 Mio. €"
     },
     {
@@ -11376,6 +11384,7 @@
      "rang": 8,
      "rangVor": 9,
      "prozent": 7.3,
+     "real": 3.6,
      "zus": "4.690 Mio. €"
     },
     {
@@ -11390,6 +11399,7 @@
      "rang": 9,
      "rangVor": 8,
      "prozent": 12.7,
+     "real": 8.8,
      "zus": "10.844 Mio. €"
     }
    ],
@@ -14930,8 +14940,8 @@
    "kurz": "OÖ",
    "n": 14,
    "durchschnittsrang": 4.3,
-   "besser": 5,
-   "schlechter": 3,
+   "besser": 6,
+   "schlechter": 2,
    "unveraendert": 1,
    "erste": 1,
    "letzte": 0,
@@ -14955,6 +14965,10 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
    "schlechterListe": [
@@ -14965,10 +14979,6 @@
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ],
    "durchschnittsrangVor": 4.1,
@@ -15080,8 +15090,8 @@
    "kurz": "Ktn.",
    "n": 14,
    "durchschnittsrang": 4.75,
-   "besser": 5,
-   "schlechter": 2,
+   "besser": 6,
+   "schlechter": 1,
    "unveraendert": 2,
    "erste": 1,
    "letzte": 2,
@@ -15105,16 +15115,16 @@
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
    "schlechterListe": [
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ],
    "durchschnittsrangVor": 5.2,
@@ -15130,8 +15140,8 @@
    "kurz": "NÖ",
    "n": 14,
    "durchschnittsrang": 5.25,
-   "besser": 6,
-   "schlechter": 2,
+   "besser": 7,
+   "schlechter": 1,
    "unveraendert": 1,
    "erste": 0,
    "letzte": 0,
@@ -15159,16 +15169,16 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
    "schlechterListe": [
     {
      "id": "einkommen",
      "name": "Einkommen und Produktivität"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ],
    "durchschnittsrangVor": 6.9,
@@ -15394,8 +15404,8 @@
    "n": 9,
    "zuKurz": false,
    "besser": 3,
-   "schlechter": 3,
-   "unveraendert": 3,
+   "schlechter": 2,
+   "unveraendert": 4,
    "besserListe": [
     {
      "id": "armut",
@@ -15418,10 +15428,6 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ]
   },
@@ -15448,8 +15454,8 @@
    "n": 9,
    "zuKurz": false,
    "besser": 4,
-   "schlechter": 5,
-   "unveraendert": 0,
+   "schlechter": 4,
+   "unveraendert": 1,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
@@ -15484,10 +15490,6 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ]
   },
@@ -15513,9 +15515,9 @@
    "bis": 2025,
    "n": 9,
    "zuKurz": false,
-   "besser": 4,
+   "besser": 5,
    "schlechter": 4,
-   "unveraendert": 1,
+   "unveraendert": 0,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
@@ -15532,6 +15534,10 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
    "schlechterListe": [
@@ -15722,8 +15728,8 @@
    "n": 6,
    "zuKurz": false,
    "besser": 1,
-   "schlechter": 4,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [
     {
      "id": "budgetsaldo",
@@ -15742,10 +15748,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ]
   },
@@ -15857,8 +15859,8 @@
    "n": 6,
    "zuKurz": false,
    "besser": 2,
-   "schlechter": 3,
-   "unveraendert": 1,
+   "schlechter": 2,
+   "unveraendert": 2,
    "besserListe": [
     {
      "id": "armut",
@@ -15877,10 +15879,6 @@
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ]
   },
@@ -16034,8 +16032,8 @@
    "kurz": "OÖ",
    "n": 10,
    "durchschnittsrang": 3.98,
-   "besser": 5,
-   "schlechter": 1,
+   "besser": 6,
+   "schlechter": 0,
    "unveraendert": 0,
    "erste": 1,
    "letzte": 0,
@@ -16057,16 +16055,15 @@
      "name": "Budgetsaldo pro Einwohner"
     },
     {
+     "id": "schulden",
+     "name": "Schulden"
+    },
+    {
      "id": "sterblichkeitBehandelbar",
      "name": "Lebenserwartung und Gesundheit"
     }
    ],
-   "schlechterListe": [
-    {
-     "id": "schulden",
-     "name": "Schulden"
-    }
-   ],
+   "schlechterListe": [],
    "durchschnittsrangVor": 3.8,
    "platzVor": 3,
    "platz": 2,
@@ -16168,8 +16165,8 @@
    "kurz": "Ktn.",
    "n": 10,
    "durchschnittsrang": 5.33,
-   "besser": 3,
-   "schlechter": 2,
+   "besser": 4,
+   "schlechter": 1,
    "unveraendert": 1,
    "erste": 0,
    "letzte": 2,
@@ -16183,6 +16180,10 @@
      "name": "Weiterbildung Erwachsener"
     },
     {
+     "id": "schulden",
+     "name": "Schulden"
+    },
+    {
      "id": "sterblichkeitBehandelbar",
      "name": "Lebenserwartung und Gesundheit"
     }
@@ -16191,10 +16192,6 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ],
    "durchschnittsrangVor": 5.6,
@@ -16210,8 +16207,8 @@
    "kurz": "NÖ",
    "n": 10,
    "durchschnittsrang": 5.38,
-   "besser": 5,
-   "schlechter": 1,
+   "besser": 6,
+   "schlechter": 0,
    "unveraendert": 0,
    "erste": 0,
    "letzte": 0,
@@ -16233,16 +16230,15 @@
      "name": "Budgetsaldo pro Einwohner"
     },
     {
+     "id": "schulden",
+     "name": "Schulden"
+    },
+    {
      "id": "sterblichkeitBehandelbar",
      "name": "Lebenserwartung und Gesundheit"
     }
    ],
-   "schlechterListe": [
-    {
-     "id": "schulden",
-     "name": "Schulden"
-    }
-   ],
+   "schlechterListe": [],
    "durchschnittsrangVor": 7.3,
    "platzVor": 9,
    "platz": 6,
@@ -16405,8 +16401,8 @@
    "n": 7,
    "zuKurz": false,
    "besser": 3,
-   "schlechter": 2,
-   "unveraendert": 2,
+   "schlechter": 1,
+   "unveraendert": 3,
    "besserListe": [
     {
      "id": "armut",
@@ -16425,10 +16421,6 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ]
   },
@@ -16455,8 +16447,8 @@
    "n": 7,
    "zuKurz": false,
    "besser": 2,
-   "schlechter": 5,
-   "unveraendert": 0,
+   "schlechter": 4,
+   "unveraendert": 1,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
@@ -16483,10 +16475,6 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ]
   },
@@ -16512,9 +16500,9 @@
    "bis": 2025,
    "n": 7,
    "zuKurz": false,
-   "besser": 4,
+   "besser": 5,
    "schlechter": 2,
-   "unveraendert": 1,
+   "unveraendert": 0,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
@@ -16527,6 +16515,10 @@
     {
      "id": "budgetsaldo",
      "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     },
     {
      "id": "sterblichkeitBehandelbar",
@@ -16684,8 +16676,8 @@
    "n": 5,
    "zuKurz": false,
    "besser": 1,
-   "schlechter": 4,
-   "unveraendert": 0,
+   "schlechter": 3,
+   "unveraendert": 1,
    "besserListe": [
     {
      "id": "budgetsaldo",
@@ -16704,10 +16696,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ]
   },
@@ -16819,8 +16807,8 @@
    "n": 5,
    "zuKurz": false,
    "besser": 2,
-   "schlechter": 3,
-   "unveraendert": 0,
+   "schlechter": 2,
+   "unveraendert": 1,
    "besserListe": [
     {
      "id": "armut",
@@ -16839,10 +16827,6 @@
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "schulden",
-     "name": "Schulden"
     }
    ]
   },
