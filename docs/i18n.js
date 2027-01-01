@@ -1,3 +1,5 @@
+// Links, die aus der Seite hinausführen, öffnen immer einen neuen Tab (gilt auch für später eingefügte Links)
+document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("a[href]"); if(a && /^https?:$/.test(a.protocol) && a.host !== location.host){ a.target = "_blank"; a.rel = "noopener"; } }, true);
 /* Sprachauswahl Deutsch/Englisch.
    Die Seite wird auf Deutsch erzeugt. Für Englisch werden Texte nach dem Aufbau der Seite übersetzt
    (Wörterbuch + Regeln für wiederkehrende Satzmuster). Lange Erklärtexte sind noch deutsch (Stufe 2). */
