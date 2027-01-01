@@ -31,7 +31,7 @@ svg{width:100%;height:auto;display:block}
 .row{display:grid;grid-template-columns:8.6em 1fr var(--nw,3.4em) 1.2em;gap:8px;align-items:center;font-size:.9rem;padding:2px 0}
 .row .trk{position:relative;height:12px}
 .row .bb{position:absolute;top:0;height:12px;border-radius:6px;background:var(--bar)}
-.row.at{font-weight:700}.row.at .bb{background:var(--at)}
+.row.at{font-weight:700}.row.at .bb{background:var(--at)}.row.eu .bb{background:var(--eu)}
 .row .n{text-align:right;font-variant-numeric:tabular-nums}
 .row.ch{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px;color:var(--mut)}
 .row.ch .bb{background:none;display:flex;justify-content:space-between;align-items:stretch;border-radius:0;overflow:visible}
