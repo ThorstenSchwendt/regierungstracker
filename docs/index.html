@@ -849,7 +849,7 @@ else {
 <script>
 // Erklärvideo: Am PC startet ein Klick das Video direkt hier (Querformat). Am Handy öffnet er die schlichte Seite video.html (Hochformat),
 // weil Safari am iPhone das Video auf dieser großen Seite abgelehnt hat. Kapitel nur im ausführlichen Video. VSTAND hier und STAND in video.html bei neuen Videodateien erhöhen.
-var VSTAND="5";
+var VSTAND="6";
 (function(){ var d=document.getElementById("erklaervideo"); if(!d) return; var v=null, wahl="", box=d.querySelector(".erklvid"), kap=d.querySelector(".erklkap");
   function handy(){ return window.matchMedia("(max-width:700px), (max-height:500px) and (pointer:coarse)").matches; }
   function start(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
