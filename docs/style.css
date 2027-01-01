@@ -31,7 +31,7 @@ svg{width:100%;height:auto;display:block}
 .row{display:grid;grid-template-columns:8.6em 1fr var(--nw,3.4em) 1.2em;gap:8px;align-items:center;font-size:.9rem;padding:2px 0}
 .row .trk{position:relative;height:12px}
 .row .bb{position:absolute;top:0;height:12px;border-radius:6px;background:var(--bar)}
-.row.at{font-weight:700}.row.at .bb{background:var(--at)}.row.eu .bb{background:var(--eu)}
+.row.at{font-weight:700}.row.at .bb{background:var(--ink)}.row.eu .bb{background:var(--eu)}
 .row .n{text-align:right;font-variant-numeric:tabular-nums}
 .row.ch{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px;color:var(--mut)}
 .row.ch .bb{background:none;display:flex;justify-content:space-between;align-items:stretch;border-radius:0;overflow:visible}
@@ -48,7 +48,7 @@ svg{width:100%;height:auto;display:block}
 .rt th{text-align:left;color:var(--mut);font-weight:600;font-size:.8rem;padding:4px 6px;border-bottom:1px solid var(--line)}
 .rt td{padding:5px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .rt td:first-child{color:var(--mut);width:2.2em}
-.rt tr.at td{font-weight:700;color:var(--at)}
+.rt tr.at td{font-weight:700;color:var(--ink)}
 .rt tr.ch td{color:var(--mut);border-top:2px dashed var(--line)}
 .trend,.rtrend{font-weight:700;margin-top:6px}.trend .note,.rtrend .note{font-weight:400}
 .ar{display:inline-block;font-size:1.25em;line-height:1;font-weight:800}
