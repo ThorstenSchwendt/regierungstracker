@@ -1322,3 +1322,4 @@ select{-webkit-appearance:none!important;appearance:none!important;padding-right
 }
 @media(max-width:375px){#sichtbox .sichtbar .csvb,#sichtbox .sichtfuss .csvb{font-size:.74rem;padding-left:3px;padding-right:3px}}
 @media(max-width:375px){.kopf .seiten a{padding-left:8px;padding-right:8px}}
+#quizmount .qstart{vertical-align:middle}

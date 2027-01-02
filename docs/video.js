@@ -33,5 +33,5 @@
   document.addEventListener("keydown",function(e){ if(!f) return; if(e.key==="Escape") zu(); else if(e.key==="Tab"){ var L=[].filter.call(f.querySelectorAll("button,video"),function(b){ return b.offsetParent; }), a=L.indexOf(document.activeElement); if(e.shiftKey&&a<=0){ e.preventDefault(); L[L.length-1].focus(); } else if(!e.shiftKey&&a===L.length-1){ e.preventDefault(); L[0].focus(); } } });
   document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-video]"); if(b) window.videoAuf(b.getAttribute("data-video")); });
   // Knopf für die Seiten Bundesländer und Beschlüsse
-  window.videoKnopf=function(wahl, sek){ var e=en(); return '<button type="button" class="qstart vstart" data-video="'+wahl+'"><svg class="qc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span class="qt">'+(e?"Video ("+sek+" sec)":"Video ("+sek+" Sek.)")+'</span></button>'; };
+  window.videoKnopf=function(wahl, sek){ var e=en(); return '<button type="button" class="qstart vstart" data-video="'+wahl+'" title="Video, '+sek+(e?" seconds":" Sekunden")+'"><svg class="qc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span class="qt">'+(e?"In brief":"Kurz erklärt")+'</span></button>'; };
 })();
